@@ -115,6 +115,7 @@
     const video = slideVideos[next];
     if (next !== state.slide && video && video.currentTime > 0) video.currentTime = 0;
     state.slide = next;
+    hero.dataset.activeSlide = String(next + 1);
     if (soundButton) soundButton.hidden = !video;
     if (expandButton) expandButton.hidden = !video;
     slides.forEach((slide, i) => {

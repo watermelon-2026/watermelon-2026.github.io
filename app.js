@@ -4,7 +4,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const routes = ['home', 'about', 'experience', 'things', 'recognition', 'scholarship'];
-  const titles = { home: '个人手记', about: '关于我', experience: '我的经历', things: '我做过的事', recognition: '一些过往的认可', scholarship: '永超奖学金' };
+  const titles = { about: '关于我', experience: '我的经历', things: '我做过的事', recognition: '一些过往的认可', scholarship: '永超奖学金' };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const state = { route: 'home', slide: 0, soundOn: false, paused: motion.matches, intro: false, menu: false };
   const header = $('#header');
@@ -191,7 +191,7 @@
     closeMenu();
     $$('dialog[open]').forEach(dialog => dialog.close());
     window.scrollTo({ top: 0, behavior: 'instant' });
-    document.title = titles[route] + ' · YONGCHAO';
+    document.title = titles[route] ? titles[route] + ' · LYC.space' : 'LYC.space';
     updateScroll();
     startCarousel();
     if (focus) {

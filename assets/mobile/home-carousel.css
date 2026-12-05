@@ -34,3 +34,9 @@
   .hero .carousel-sound-mobile,.hero .carousel-sound[aria-pressed="true"] .carousel-sound-mobile-on{display:inline}
   .hero .carousel-sound[aria-pressed="true"] .carousel-sound-mobile-muted{display:none}
 }
+
+/* Where both icons are shown, compensate for the different visible right insets:
+   19px inside the fullscreen tap box, 2px inside the header gutter. */
+@media (max-width:760px) and (orientation:portrait), (max-width:760px) and (max-height:520px) and (pointer:coarse){
+  .hero .hero-bottom{right:max(0px,calc(var(--gutter) - 17px))}
+}

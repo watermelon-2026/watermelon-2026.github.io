@@ -6,7 +6,7 @@
   const routes = ['home', 'about', 'experience', 'things', 'recognition', 'scholarship'];
   const titles = { home: '个人手记', about: '关于我', experience: '我的经历', things: '我做过的事', recognition: '一些过往的认可', scholarship: '永超奖学金' };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const state = { route: 'home', slide: 0, paused: motion.matches, intro: false, menu: false };
+  const state = { route: 'home', slide: 0, soundOn: false, paused: motion.matches, intro: false, menu: false };
   const header = $('#header');
   const main = $('#main');
   const footer = $('.site-footer');
@@ -17,6 +17,7 @@
   const skip = $('#intro-skip');
   const slides = $$('.hero-image');
   const slideVideos = slides.map(slide => $('video', slide));
+  const soundButton = $('#carousel-sound');
   const menu = $('#menu');
   let carouselTimer = null;
   let whiteAnimation = null;
@@ -65,6 +66,13 @@
       });
     }
   }
+  function setCarouselSound(enabled) {
+    state.soundOn = enabled;
+    slideVideos.forEach(video => { if (video) video.muted = !enabled; });
+    if (!soundButton) return;
+    soundButton.setAttribute('aria-pressed', String(enabled));
+    soundButton.title = enabled ? '静音' : '开启声音';
+  }
   function stopCarousel() {
     window.clearTimeout(carouselTimer);
     carouselTimer = null;
@@ -87,8 +95,15 @@
       if (carouselTimer !== loadTimer || !Number.isFinite(video.duration)) return;
       const remaining = (video.duration - video.currentTime) * 1000;
       scheduleNextSlide(remaining + videoEndGrace);
-    }, () => {
-      if (carouselTimer === loadTimer) scheduleNextSlide(photoDuration);
+    }, error => {
+      if (carouselTimer !== loadTimer) return;
+      // Some mobile browsers require a new gesture for another video with sound.
+      if (error?.name === 'NotAllowedError' && !video.muted) {
+        setCarouselSound(false);
+        startCarousel();
+      } else {
+        scheduleNextSlide(photoDuration);
+      }
     });
   }
   function showSlide(index) {
@@ -248,6 +263,15 @@
   $('#previous-slide').addEventListener('click', () => showSlide(state.slide - 1));
   $('#next-slide').addEventListener('click', () => showSlide(state.slide + 1));
   $('#pause-slides').addEventListener('click', () => { state.paused = !state.paused; updatePauseButton(); startCarousel(); });
+  if (soundButton) {
+    setCarouselSound(false);
+    soundButton.hidden = false;
+    soundButton.addEventListener('click', () => {
+      setCarouselSound(!state.soundOn);
+      const video = slideVideos[state.slide];
+      if (state.soundOn && video && !state.paused) startCarousel();
+    });
+  }
   slideVideos.forEach(video => {
     video?.addEventListener('ended', () => {
       if (carouselTimer !== null && slideVideos[state.slide] === video) showSlide(state.slide + 1);

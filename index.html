@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026120501">
+  <meta name="personal-site-version" content="2026120502">
   <meta name="theme-color" content="#F5F3EE">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
   <meta property="og:title" content="YONGCHAO · 个人手记">
@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205-logo">
-  <script src="app.js?v=20261205-logo" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2026120502">
+  <script src="app.js?v=2026120502" defer></script>
   <script>
     (() => {
       "use strict";
@@ -112,6 +112,13 @@
             <button id="next-slide" aria-label="下一张影像">→</button>
             <button id="pause-slides" class="pause-button" aria-label="暂停轮播" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
           </div>
+          <button type="button" id="carousel-sound" class="carousel-sound" aria-label="轮播声音" aria-pressed="false" title="开启声音" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M11 5 6 9H3v6h3l5 4z"/>
+              <path class="sound-wave" d="M15 9a4 4 0 0 1 0 6m2.7-8.7a8 8 0 0 1 0 11.4"/>
+              <path class="sound-slash" d="M3 3l18 18"/>
+            </svg>
+          </button>
         </div>
       </section>
       <section class="hello-section reading-wrap" id="hello">

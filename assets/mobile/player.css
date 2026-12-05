@@ -8,17 +8,18 @@
 .viewer-chrome[data-visible]{visibility:visible;opacity:1}
 .viewer-chrome[data-visible] :is(button,input,.viewer-danmaku-form:not([hidden])){pointer-events:auto}
 .carousel-viewer-close{position:absolute;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top))}
-.carousel-viewer-controls{position:absolute;inset:0;color:#fff;text-shadow:0 1px 4px #000,0 0 6px #000;pointer-events:none}
-.viewer-action-row{position:absolute;right:max(8px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;max-height:calc(100% - 28px)}
-.viewer-icon,.carousel-viewer-switch button{box-sizing:border-box;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;text-shadow:0 1px 4px #000;touch-action:manipulation}
+/* Measure the gap from the contained video's edge, not the screen edge. */
+.carousel-viewer-controls{--viewer-side-space:calc((100% - var(--viewer-frame-width,100%)) / 2);--viewer-side-gap:6px;--viewer-source-width:36px;--viewer-tool-width:42px;position:absolute;inset:0;color:#fff;text-shadow:0 1px 4px #000,0 0 6px #000;pointer-events:none}
+.viewer-action-row{position:absolute;right:max(8px,env(safe-area-inset-right),calc(var(--viewer-side-space) - var(--viewer-tool-width) - var(--viewer-side-gap)));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;max-height:calc(100% - 28px)}
+.viewer-icon,.carousel-viewer-switch button{box-sizing:border-box;display:grid;place-items:center;width:var(--viewer-tool-width,42px);height:42px;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;text-shadow:0 1px 4px #000;touch-action:manipulation}
 .viewer-icon[hidden]{display:none}
 .viewer-glyph{width:20px;height:20px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #0009)}
 #viewer-play[data-viewer-playing="true"] .glyph-play,#viewer-play[data-viewer-playing="false"] .glyph-pause,#viewer-sound[data-viewer-muted="true"] .viewer-sound-waves,#viewer-sound[data-viewer-muted="false"] .viewer-sound-cross{display:none}
 /* The left rail selects videos; the play button follows the actual picture corner. */
-.carousel-viewer-switch{position:absolute;left:max(8px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0;max-height:min(32vh,146px, max(32px,calc(100% - 2 * var(--viewer-frame-bottom,8px) - 110px)));overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.carousel-viewer-switch{position:absolute;left:max(8px,env(safe-area-inset-left),calc(var(--viewer-side-space) - var(--viewer-source-width) - var(--viewer-side-gap)));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0;max-height:min(32vh,146px, max(32px,calc(100% - 2 * var(--viewer-frame-bottom,8px) - 110px)));overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 .viewer-chrome[data-visible] .carousel-viewer-switch{pointer-events:auto}
 #viewer-play{position:absolute;left:max(env(safe-area-inset-left),calc((100% - var(--viewer-frame-width,100%)) / 2 + 4px));bottom:max(env(safe-area-inset-bottom),calc(var(--viewer-frame-bottom,8px) + 12px))}
-.carousel-viewer-switch button{flex:0 0 32px;width:36px;height:32px;font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums}
+.carousel-viewer-switch button{flex:0 0 32px;width:var(--viewer-source-width);height:32px;font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums}
 .carousel-viewer-switch button[aria-current="true"]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .viewer-icon:hover,.carousel-viewer-switch button:hover{background:#0003}
 .viewer-chrome :focus-visible,.viewer-reveal:focus-visible{outline:2px solid #fff;outline-offset:-3px}

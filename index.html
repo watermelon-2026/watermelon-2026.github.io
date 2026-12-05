@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026120512">
+  <meta name="personal-site-version" content="2026120513">
   <meta name="theme-color" content="#F5F3EE">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
   <meta property="og:title" content="lyc space">
@@ -18,10 +18,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=2026120511">
-  <link rel="stylesheet" href="assets/mobile/player.css?v=2026120511">
+  <link rel="stylesheet" href="assets/mobile/player.css?v=2026120513">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120512">
   <script src="app.js?v=2026120511" defer></script>
-  <script src="assets/mobile/player-controls.js?v=2026120511" defer></script>
+  <script src="assets/mobile/player-controls.js?v=2026120513" defer></script>
   <meta name="danmaku-api" content="https://lyc-space-danmaku.lycgosh.workers.dev">
   <script src="viewer-danmaku.js?v=2026120511" defer></script>
   <script>
@@ -104,10 +104,10 @@
           <img src="assets/carousel/banner1.png" width="1843" height="839" alt="山间步道上背着徒步包的人们" fetchpriority="high">
         </div>
         <div class="hero-image hero-video" aria-hidden="true">
-          <video src="assets/carousel/banner1.mp4?v=d9ac51ee0602" poster="assets/carousel/banner1-poster.jpg" muted playsinline preload="none" aria-label="夜间演出现场"></video>
+          <video width="2560" height="1440" src="assets/carousel/banner1.mp4?v=d9ac51ee0602" poster="assets/carousel/banner1-poster.jpg" muted playsinline preload="none" aria-label="夜间演出现场"></video>
         </div>
         <div class="hero-image hero-video" aria-hidden="true">
-          <video src="assets/carousel/banner4.mp4?v=e153357e27af" poster="assets/carousel/banner4-poster.jpg" muted playsinline preload="none" aria-label="商场中庭的舞蹈表演现场"></video>
+          <video width="1920" height="1088" src="assets/carousel/banner4.mp4?v=e153357e27af" poster="assets/carousel/banner4-poster.jpg" muted playsinline preload="none" aria-label="商场中庭的舞蹈表演现场"></video>
         </div>
         <div class="hero-shade"></div>
         <div class="hero-bottom">
@@ -348,6 +348,10 @@
       <div class="carousel-viewer-media"></div>
       <div id="viewer-danmaku-layer" class="viewer-danmaku-layer" aria-hidden="true"></div>
       <button type="button" id="viewer-reveal" class="viewer-reveal" aria-controls="viewer-chrome" aria-expanded="false" aria-label="显示播放控件" autofocus></button>
+      <div class="viewer-progress-row" id="viewer-progress-row">
+        <input type="range" id="viewer-progress" min="0" max="0" step="0.1" value="0" aria-label="播放进度" tabindex="-1" disabled>
+        <span id="viewer-time" class="sr-only" aria-hidden="true">0:00 / 0:00</span>
+      </div>
       <div id="viewer-chrome" class="viewer-chrome" inert>
         <button type="button" class="viewer-icon carousel-viewer-close" aria-label="退出全屏" title="退出全屏" data-close><svg class="viewer-glyph glyph-exit" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button>
         <div class="carousel-viewer-controls">
@@ -358,10 +362,6 @@
             <small class="viewer-danmaku-notice">匿名公开发布，请勿填写个人信息。</small>
             <small id="viewer-danmaku-status" role="status"></small>
           </form>
-          <div class="viewer-progress-row">
-            <input type="range" id="viewer-progress" min="0" max="0" step="0.1" value="0" aria-label="播放进度" disabled>
-            <span id="viewer-time" aria-hidden="true">0:00 / 0:00</span>
-          </div>
           <div class="viewer-action-row">
             <button type="button" class="viewer-icon" id="viewer-play" aria-label="播放" title="播放" data-viewer-playing="false"><svg class="viewer-glyph glyph-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></svg><svg class="viewer-glyph glyph-pause" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14" stroke-width="2.2"/></svg></button>
             <div class="carousel-viewer-switch" id="viewer-videos" role="group" aria-label="切换视频"></div>

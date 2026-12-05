@@ -8,6 +8,8 @@
   const track = viewer.querySelector('#viewer-progress');
   const time = viewer.querySelector('#viewer-time');
   const media = viewer.querySelector('.carousel-viewer-media');
+  const surface = viewer.querySelector('.carousel-viewer-surface');
+  const progressRow = viewer.querySelector('#viewer-progress-row');
   let timer = 0;
   let video = null;
   let seeking = false;
@@ -16,19 +18,24 @@
     if (returnFocus) reveal.focus({ preventScroll: true });
     chrome.removeAttribute('data-visible');
     chrome.setAttribute('inert', '');
+    progressRow.removeAttribute('data-seekable');
+    track.tabIndex = -1;
     reveal.setAttribute('aria-expanded', 'false');
     reveal.setAttribute('aria-label', '显示播放控件');
   }
   function arm() {
     clearTimeout(timer);
     if (!chrome.hasAttribute('data-visible') || !viewer.open || !composer.hidden || seeking || !video || video.paused) return;
-    if (chrome.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return;
-    timer = setTimeout(() => hide(chrome.contains(document.activeElement)), 3500);
+    const focused = document.activeElement;
+    if ((chrome.contains(focused) || focused === track) && focused.matches(':focus-visible')) return;
+    timer = setTimeout(() => hide(chrome.contains(document.activeElement) || document.activeElement === track), 3500);
   }
   function show() {
     if (!viewer.open) return;
     chrome.removeAttribute('inert');
     chrome.setAttribute('data-visible', '');
+    progressRow.setAttribute('data-seekable', '');
+    track.tabIndex = 0;
     reveal.setAttribute('aria-expanded', 'true');
     reveal.setAttribute('aria-label', '隐藏播放控件');
     arm();
@@ -43,8 +50,22 @@
     track.style.setProperty('--played', Number.isFinite(total) && total > 0 ? Math.min(100, pos / total * 100) + '%' : '0%');
     time.textContent = stamp(pos) + ' / ' + stamp(total);
   }
+  function layoutFrame() {
+    if (!viewer.open || !video) return;
+    const ratio = video.videoWidth && video.videoHeight
+      ? video.videoWidth / video.videoHeight
+      : Number(video.getAttribute('width')) / Number(video.getAttribute('height'));
+    const aspect = Number.isFinite(ratio) && ratio > 0 ? ratio : 16 / 9;
+    const box = media.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const width = Math.min(box.width, box.height * aspect);
+    const bottom = Math.max(0, surface.getBoundingClientRect().bottom - (box.top + (box.height + width / aspect) / 2));
+    surface.style.setProperty('--viewer-frame-width', width + 'px');
+    surface.style.setProperty('--viewer-frame-bottom', bottom + 'px');
+  }
   function videoEvent(event) {
     paint();
+    if (event.type === 'loadedmetadata') layoutFrame();
     if (event.type === 'play' || event.type === 'pause' || event.type === 'ended') arm();
   }
   function bindVideo() {
@@ -54,6 +75,7 @@
     events.forEach(event => video?.removeEventListener(event, videoEvent));
     video = next;
     events.forEach(event => video?.addEventListener(event, videoEvent));
+    layoutFrame();
     paint();
     arm();
   }
@@ -72,6 +94,8 @@
   new MutationObserver(() => { seeking = false; hide(); bindVideo(); }).observe(viewer, { attributes:true, attributeFilter:['open'] });
   new MutationObserver(bindVideo).observe(media, { childList:true });
   new MutationObserver(arm).observe(composer, { attributes:true, attributeFilter:['hidden'] });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(layoutFrame).observe(media);
+  else window.addEventListener('resize', layoutFrame);
   hide();
   bindVideo();
 })();

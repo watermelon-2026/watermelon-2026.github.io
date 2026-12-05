@@ -17,6 +17,16 @@
   const skip = $('#intro-skip');
   const slides = $$('.hero-image');
   const slideVideos = slides.map(slide => $('video', slide));
+  const slideButtons = slides.map((_, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'carousel-page';
+    button.textContent = String(index + 1);
+    button.setAttribute('aria-label', '切换到第 ' + (index + 1) + ' 张影像');
+    button.addEventListener('click', () => showSlide(index));
+    return button;
+  });
+  $('#carousel-pagination').replaceChildren(...slideButtons);
   const soundButton = $('#carousel-sound');
   const expandButton = $('#carousel-expand');
   const viewer = $('#carousel-viewer');
@@ -122,7 +132,10 @@
       slide.classList.toggle('is-active', i === state.slide);
       slide.setAttribute('aria-hidden', String(i !== state.slide));
     });
-    $('#slide-number').textContent = String(state.slide + 1).padStart(2, '0');
+    slideButtons.forEach((button, i) => {
+      if (i === next) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
     startCarousel();
   }
   function finishFullscreen() {
@@ -308,8 +321,6 @@
       if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
     });
   });
-  $('#previous-slide').addEventListener('click', () => showSlide(state.slide - 1));
-  $('#next-slide').addEventListener('click', () => showSlide(state.slide + 1));
   $('#pause-slides').addEventListener('click', () => { state.paused = !state.paused; updatePauseButton(); startCarousel(); });
   if (soundButton) {
     setCarouselSound(false);
@@ -376,7 +387,6 @@
     startCarousel();
   });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  $('#slide-total').textContent = String(slides.length).padStart(2, '0');
   readHash();
   showSlide(0);
   updatePauseButton();

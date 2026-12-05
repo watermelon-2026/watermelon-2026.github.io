@@ -18,6 +18,9 @@
   const slides = $$('.hero-image');
   const slideVideos = slides.map(slide => $('video', slide));
   const soundButton = $('#carousel-sound');
+  const expandButton = $('#carousel-expand');
+  const viewer = $('#carousel-viewer');
+  let fullscreen = null;
   const menu = $('#menu');
   let carouselTimer = null;
   let whiteAnimation = null;
@@ -83,6 +86,7 @@
     carouselTimer = window.setTimeout(() => showSlide(state.slide + 1), delay);
   }
   function startCarousel() {
+    if (fullscreen) return;
     stopCarousel();
     if (state.paused || state.intro || state.route !== 'home' || document.hidden) return;
     const video = slideVideos[state.slide];
@@ -112,12 +116,54 @@
     if (next !== state.slide && video && video.currentTime > 0) video.currentTime = 0;
     state.slide = next;
     if (soundButton) soundButton.hidden = !video;
+    if (expandButton) expandButton.hidden = !video;
     slides.forEach((slide, i) => {
       slide.classList.toggle('is-active', i === state.slide);
       slide.setAttribute('aria-hidden', String(i !== state.slide));
     });
     $('#slide-number').textContent = String(state.slide + 1).padStart(2, '0');
     startCarousel();
+  }
+  function finishFullscreen() {
+    const view = fullscreen;
+    if (!view) return;
+    fullscreen = null;
+    if (view.mode === 'dialog') view.parent.append(view.video);
+    view.video.controls = view.controls;
+    expandButton?.focus({ preventScroll: true });
+    startCarousel();
+  }
+  function showFullscreenFallback(view) {
+    if (fullscreen !== view) return;
+    if (typeof viewer?.showModal !== 'function') { finishFullscreen(); return; }
+    view.mode = 'dialog';
+    try {
+      $('.carousel-viewer-media', viewer).append(view.video);
+      openDialog(viewer);
+      if (view.wasPlaying) void view.video.play().catch(() => {});
+    } catch {
+      finishFullscreen();
+    }
+  }
+  function openVideoFullscreen() {
+    const video = slideVideos[state.slide];
+    if (!video || fullscreen) return;
+    const view = { video, parent: video.parentElement, controls: video.controls, wasPlaying: !video.paused, mode: 'native' };
+    fullscreen = view;
+    window.clearTimeout(carouselTimer);
+    carouselTimer = null;
+    video.controls = true;
+    try {
+      if (typeof video.webkitEnterFullscreen === 'function' && video.webkitSupportsFullscreen) {
+        video.webkitEnterFullscreen();
+      } else if (typeof video.requestFullscreen === 'function' && document.fullscreenEnabled !== false) {
+        Promise.resolve(video.requestFullscreen()).catch(() => showFullscreenFallback(view));
+      } else {
+        showFullscreenFallback(view);
+      }
+    } catch {
+      showFullscreenFallback(view);
+    }
   }
   function updatePauseButton() {
     const button = $('#pause-slides');
@@ -191,7 +237,7 @@
     closeMenu();
     $$('dialog[open]').forEach(dialog => dialog.close());
     window.scrollTo({ top: 0, behavior: 'instant' });
-    document.title = titles[route] ? titles[route] + ' · LYC.space' : 'LYC.space';
+    document.title = titles[route] ? titles[route] + ' · lyc space' : 'lyc space';
     updateScroll();
     startCarousel();
     if (focus) {
@@ -272,7 +318,15 @@
       if (state.soundOn && video && !state.paused) startCarousel();
     });
   }
+  expandButton?.addEventListener('click', openVideoFullscreen);
+  viewer?.addEventListener('close', () => { if (fullscreen?.mode === 'dialog') finishFullscreen(); });
+  document.addEventListener('fullscreenchange', () => {
+    if (fullscreen?.mode === 'native' && !document.fullscreenElement && !fullscreen.video.webkitDisplayingFullscreen) finishFullscreen();
+  });
   slideVideos.forEach(video => {
+    video?.addEventListener('webkitendfullscreen', () => {
+      if (fullscreen?.mode === 'native' && fullscreen.video === video) finishFullscreen();
+    });
     video?.addEventListener('ended', () => {
       if (carouselTimer !== null && slideVideos[state.slide] === video) showSlide(state.slide + 1);
     });

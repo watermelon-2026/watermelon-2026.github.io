@@ -11,6 +11,7 @@
   const main = $('#main');
   const footer = $('.site-footer');
   const brand = $('.brand');
+  const hero = $('.hero');
   const overlay = $('#intro-overlay');
   const mark = $('#intro-mark');
   const skip = $('#intro-skip');
@@ -19,7 +20,7 @@
   const menu = $('#menu');
   let carouselTimer = null;
   let whiteAnimation = null;
-  let redAnimation = null;
+  let brandAnimation = null;
   let scrollPending = false;
   const INTRO_TIMING = Object.freeze({ hold: 1000, fade: 2000, move: 3000 });
   const entranceKey = 'yongchao-first-entrance-seen';
@@ -47,7 +48,8 @@
   }
   function updateScroll() {
     scrollPending = false;
-    header.classList.toggle('has-scrolled', state.route !== 'home' || window.scrollY > 40);
+    const overHero = state.route === 'home' && hero.getBoundingClientRect().bottom > 0;
+    header.classList.toggle('has-scrolled', !overHero);
     if (state.route === 'scholarship') {
       const essay = $('#scholarship-essay');
       const top = essay.getBoundingClientRect().top + window.scrollY;
@@ -111,7 +113,7 @@
     const focusWasOnSkip = document.activeElement === skip;
     state.intro = false;
     if (whiteAnimation) { whiteAnimation.cancel(); whiteAnimation = null; }
-    if (redAnimation) { redAnimation.cancel(); redAnimation = null; }
+    if (brandAnimation) { brandAnimation.cancel(); brandAnimation = null; }
     overlay.hidden = true;
     skip.hidden = true;
     document.body.classList.remove('intro-playing');
@@ -150,15 +152,15 @@
       { offset: (INTRO_TIMING.hold + INTRO_TIMING.fade) / total, transform: origin, opacity: 0.13, filter: 'blur(3px)', easing: 'cubic-bezier(.42,0,.28,1)' },
       { offset: 1, transform: destination, opacity: 0, filter: 'blur(5px)' }
     ], { duration: total, fill: 'forwards' });
-    // A separate red signature appears in its stable position during the last second.
+    // The header logo fades in at its final position during the last second.
     // Navigation is released only after it is fully clear at 6 seconds.
-    redAnimation = brand.animate([
+    brandAnimation = brand.animate([
       { offset: 0, opacity: 0, filter: 'blur(7px)' },
       { offset: 0.82, opacity: 0, filter: 'blur(7px)', easing: 'ease-out' },
       { offset: 1, opacity: 1, filter: 'blur(0px)' }
     ], { duration: total, fill: 'forwards' });
     whiteAnimation.finished.then(finishIntro).catch(() => {});
-    redAnimation.finished.catch(() => {});
+    brandAnimation.finished.catch(() => {});
   }
   function renderRoute(route, focus = false) {
     if (!routes.includes(route)) route = 'home';

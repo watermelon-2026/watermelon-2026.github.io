@@ -9,14 +9,14 @@
   <meta property="og:description" content="我还在认识自己。">
   <meta property="og:url" content="https://watermelon-2026.github.io/">
   <title>YONGCHAO · 个人手记</title>
-  <link rel="icon" href="assets/logo.png" type="image/png">
-  <link rel="preload" href="assets/logo.png" as="image">
-  <link rel="preload" href="assets/mountains.png" as="image">
+  <link rel="icon" href="assets/logo/logo.png" type="image/png">
+  <link rel="preload" href="assets/logo/logo.png" as="image">
+  <link rel="preload" href="assets/carousel/banner1.png" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261205">
+  <script src="app.js?v=20261205" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -38,10 +38,24 @@
     <div class="page" id="page-home" data-page="home">
       <section class="hero" aria-roledescription="carousel" aria-label="我的世界 · 影像轮播">
         <h1 class="sr-only">永超的个人数字空间</h1>
-        <div class="hero-image is-active" data-slide="0"><img src="assets/mountains.png" width="1672" height="941" alt="晨雾中的山脊，暂用 AI 示意影像" fetchpriority="high"></div>
-        <div class="hero-image" data-slide="1" aria-hidden="true"><img src="assets/city.png" width="1672" height="941" alt="雨后的城市街道，暂用 AI 示意影像"></div>
+        <div class="hero-image is-active">
+          <img src="assets/carousel/banner1.png" width="1843" height="839" alt="山间步道上背着徒步包的人们" fetchpriority="high">
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <video src="assets/carousel/banner1.mp4" poster="assets/carousel/banner1-poster.jpg" muted playsinline preload="none" aria-label="夜间演出现场"></video>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <video src="assets/carousel/banner4.mp4" poster="assets/carousel/banner4-poster.jpg" muted playsinline preload="none" aria-label="商场中庭的舞蹈表演现场"></video>
+        </div>
         <div class="hero-shade"></div>
-        <div class="hero-bottom"><span class="image-credit">AI 示意影像 · 真实照片待补充</span><div class="carousel-controls"><button id="previous-slide" aria-label="上一张影像">←</button><span class="slide-number"><span id="slide-number">01</span><i></i>02</span><button id="next-slide" aria-label="下一张影像">→</button><button id="pause-slides" class="pause-button" aria-label="暂停轮播" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div></div>
+        <div class="hero-bottom">
+          <div class="carousel-controls">
+            <button id="previous-slide" aria-label="上一张影像">←</button>
+            <span class="slide-number"><span id="slide-number">01</span><i></i><span id="slide-total">03</span></span>
+            <button id="next-slide" aria-label="下一张影像">→</button>
+            <button id="pause-slides" class="pause-button" aria-label="暂停轮播" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+          </div>
+        </div>
       </section>
       <section class="hello-section reading-wrap" id="hello">
         <p class="section-index">01 / HELLO</p>

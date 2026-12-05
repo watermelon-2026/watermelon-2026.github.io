@@ -15,6 +15,7 @@
   const mark = $('#intro-mark');
   const skip = $('#intro-skip');
   const slides = $$('.hero-image');
+  const slideVideos = slides.map(slide => $('video', slide));
   const menu = $('#menu');
   let carouselTimer = null;
   let whiteAnimation = null;
@@ -22,6 +23,9 @@
   let scrollPending = false;
   const INTRO_TIMING = Object.freeze({ hold: 1000, fade: 2000, move: 3000 });
   const entranceKey = 'yongchao-first-entrance-seen';
+  const photoDuration = 7000;
+  const videoLoadTimeout = 12000;
+  const videoEndGrace = 5000;
 
   function hasSeenIntro() {
     try { return localStorage.getItem(entranceKey) === '1'; } catch { return false; }
@@ -60,21 +64,42 @@
     }
   }
   function stopCarousel() {
-    window.clearInterval(carouselTimer);
+    window.clearTimeout(carouselTimer);
     carouselTimer = null;
+    slideVideos.forEach(video => video?.pause());
+  }
+  function scheduleNextSlide(delay) {
+    window.clearTimeout(carouselTimer);
+    carouselTimer = window.setTimeout(() => showSlide(state.slide + 1), delay);
   }
   function startCarousel() {
     stopCarousel();
-    if (!state.paused && !state.intro && state.route === 'home' && !document.hidden) carouselTimer = window.setInterval(() => showSlide(state.slide + 1, false), 7000);
+    if (state.paused || state.intro || state.route !== 'home' || document.hidden) return;
+    const video = slideVideos[state.slide];
+    if (!video) { scheduleNextSlide(photoDuration); return; }
+
+    if (video.ended) video.currentTime = 0;
+    scheduleNextSlide(videoLoadTimeout);
+    const loadTimer = carouselTimer;
+    video.play().then(() => {
+      if (carouselTimer !== loadTimer || !Number.isFinite(video.duration)) return;
+      const remaining = (video.duration - video.currentTime) * 1000;
+      scheduleNextSlide(remaining + videoEndGrace);
+    }, () => {
+      if (carouselTimer === loadTimer) scheduleNextSlide(photoDuration);
+    });
   }
-  function showSlide(index, reset = true) {
-    state.slide = (index + slides.length) % slides.length;
+  function showSlide(index) {
+    const next = (index + slides.length) % slides.length;
+    const video = slideVideos[next];
+    if (next !== state.slide && video && video.currentTime > 0) video.currentTime = 0;
+    state.slide = next;
     slides.forEach((slide, i) => {
       slide.classList.toggle('is-active', i === state.slide);
       slide.setAttribute('aria-hidden', String(i !== state.slide));
     });
     $('#slide-number').textContent = String(state.slide + 1).padStart(2, '0');
-    if (reset) startCarousel();
+    startCarousel();
   }
   function updatePauseButton() {
     const button = $('#pause-slides');
@@ -221,6 +246,11 @@
   $('#previous-slide').addEventListener('click', () => showSlide(state.slide - 1));
   $('#next-slide').addEventListener('click', () => showSlide(state.slide + 1));
   $('#pause-slides').addEventListener('click', () => { state.paused = !state.paused; updatePauseButton(); startCarousel(); });
+  slideVideos.forEach(video => {
+    video?.addEventListener('ended', () => {
+      if (carouselTimer !== null && slideVideos[state.slide] === video) showSlide(state.slide + 1);
+    });
+  });
   menu.addEventListener('click', () => {
     if (state.menu) { closeMenu(); return; }
     state.menu = true;
@@ -265,6 +295,7 @@
     startCarousel();
   });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  $('#slide-total').textContent = String(slides.length).padStart(2, '0');
   readHash();
   showSlide(0);
   updatePauseButton();

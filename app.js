@@ -148,8 +148,13 @@
     const view = fullscreen;
     if (view?.mode !== 'dialog') return;
     const video = view.video;
-    viewerPlay.textContent = video.paused || video.ended ? '播放' : '暂停';
-    viewerSound.textContent = video.muted ? '开声' : '静音';
+    const playing = !video.paused && !video.ended;
+    viewerPlay.dataset.viewerPlaying = String(playing);
+    viewerPlay.title = playing ? '暂停' : '播放';
+    viewerPlay.setAttribute('aria-label', viewerPlay.title);
+    viewerSound.dataset.viewerMuted = String(video.muted);
+    viewerSound.title = video.muted ? '开声' : '静音';
+    viewerSound.setAttribute('aria-label', viewerSound.title);
     const duration = video.duration;
     const canSeek = Number.isFinite(duration) && duration > 0;
     viewerProgress.disabled = !canSeek;
@@ -385,9 +390,10 @@
     if (video) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = '视频 ' + (++videoNumber);
+      button.textContent = String(++videoNumber);
+      button.title = '视频 ' + videoNumber;
       button.dataset.slide = String(index);
-      button.setAttribute('aria-label', button.textContent + '：' + video.getAttribute('aria-label'));
+      button.setAttribute('aria-label', button.title + '：' + (video.getAttribute('aria-label') || '轮播影像'));
       button.addEventListener('click', () => selectViewerVideo(index));
       viewerList.append(button);
       for (const event of ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata', 'durationchange', 'volumechange']) {

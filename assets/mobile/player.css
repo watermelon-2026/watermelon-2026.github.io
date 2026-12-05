@@ -1,0 +1,39 @@
+/* Presentation for the mobile fullscreen player and its reveal controls. */
+.carousel-viewer{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden}
+.carousel-viewer-surface,.carousel-viewer-surface:fullscreen{position:relative;width:100%;height:100%;background:#000;color:#fff}
+.carousel-viewer-media{position:absolute;inset:0}
+.carousel-viewer-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#000}
+.viewer-reveal{position:absolute;inset:0;z-index:2;width:100%;padding:0;border:0;background:transparent;touch-action:manipulation}
+.viewer-chrome{position:absolute;inset:0;z-index:3;visibility:hidden;opacity:0;pointer-events:none;transition:opacity 160ms ease,visibility 160ms ease}
+.viewer-chrome[data-visible]{visibility:visible;opacity:1}
+.viewer-chrome[data-visible] :is(button,input,.viewer-danmaku-form:not([hidden])){pointer-events:auto}
+.carousel-viewer-close{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top))}
+.carousel-viewer-controls{position:absolute;inset:auto 0 0;display:grid;gap:3px;padding:0 max(14px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));color:#fff;text-shadow:0 1px 4px #000,0 0 6px #000}
+.viewer-action-row{display:grid;grid-template-columns:42px minmax(0,1fr) 42px auto;justify-items:center;align-items:center;gap:3px}
+.viewer-icon,.carousel-viewer-switch button{box-sizing:border-box;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;text-shadow:0 1px 4px #000;touch-action:manipulation}
+.viewer-icon[hidden]{display:none}
+.viewer-glyph{width:20px;height:20px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #0009)}
+#viewer-play[data-viewer-playing="true"] .glyph-play,#viewer-play[data-viewer-playing="false"] .glyph-pause,#viewer-sound[data-viewer-muted="true"] .viewer-sound-waves,#viewer-sound[data-viewer-muted="false"] .viewer-sound-cross{display:none}
+.carousel-viewer-switch{display:flex;max-width:100%;gap:0;overflow-x:auto;scrollbar-width:none}
+.carousel-viewer-switch button{flex:0 0 36px;width:36px;font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums}
+.carousel-viewer-switch button[aria-current="true"]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.viewer-icon:hover,.carousel-viewer-switch button:hover{background:#0003}
+.viewer-chrome :focus-visible,.viewer-reveal:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.viewer-progress-row{display:flex;align-items:center;gap:7px}
+#viewer-time{font:500 10px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+#viewer-progress{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:28px;margin:0;background:transparent;filter:drop-shadow(0 1px 2px #0008)}
+#viewer-progress::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(to right,#fff var(--played,0%),#fffa var(--played,0%))}
+#viewer-progress::-moz-range-track{height:2px;border-radius:2px;background:linear-gradient(to right,#fff var(--played,0%),#fffa var(--played,0%))}
+#viewer-progress::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:7px;height:7px;margin-top:-2.5px;border:0;border-radius:50%;background:#fff}
+#viewer-progress::-moz-range-thumb{width:7px;height:7px;border:0;border-radius:50%;background:#fff}
+.viewer-danmaku-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.viewer-danmaku-line{position:absolute;left:100%;max-width:95%;white-space:nowrap;color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000;font:600 clamp(14px,2.5vw,20px)/1.2 var(--sans);animation:viewer-danmaku-flow 6s linear forwards}
+@keyframes viewer-danmaku-flow{to{transform:translateX(calc(-100vw - 100%))}}
+.viewer-danmaku-form:not([hidden]){justify-self:center;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;width:min(100%,460px);padding:8px;border-radius:10px;background:#151515ce;color:#fff}
+.viewer-danmaku-form input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #aaa;border-radius:8px;padding:7px;background:#0006;color:#fff;font:16px var(--sans)}
+.viewer-danmaku-form button[type="submit"]{min-height:36px;padding:0 10px;border:1px solid #aaa;border-radius:8px;background:transparent;color:#fff}
+.viewer-danmaku-form small{grid-column:1 / -1;color:#fff;font-size:11px}
+@media(prefers-reduced-motion:reduce){.viewer-chrome{transition:none}.viewer-danmaku-line{left:12px;animation:none;overflow:hidden;text-overflow:ellipsis}}
+/* Use the same thin, unbadged enter-fullscreen glyph on the mobile carousel. */
+.carousel-expand{border:0;background:transparent;color:#fff}
+.carousel-expand svg{width:20px;height:20px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #0009)}

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F5F3EE">
+  <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
+  <meta property="og:title" content="YONGCHAO · 个人手记">
+  <meta property="og:description" content="我还在认识自己。">
+  <meta property="og:url" content="https://watermelon-2026.github.io/">
+  <title>YONGCHAO · 个人手记</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preload" href="assets/logo.png" as="image">
+  <link rel="preload" href="assets/mountains.png" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="header">
+    <a class="brand" href="#home" aria-label="永超 · 返回首页"><span class="logo-mark" aria-hidden="true"></span></a>
+    <nav class="main-nav" id="main-nav" aria-label="主导航">
+      <a href="#home" aria-current="page"><span>首页</span></a>
+      <a href="#about"><span>关于我</span></a>
+      <a href="#experience"><span>我的经历</span></a>
+      <a href="#things"><span>我做过的事</span></a>
+      <a href="#scholarship"><span>永超奖学金</span></a>
+    </nav>
+    <button class="menu-button" id="menu" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><span class="menu-word">Menu</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button>
+  </header>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <div class="intro-overlay" id="intro-overlay" hidden aria-hidden="true"><div class="intro-mark" id="intro-mark"></div></div>
+  <button class="intro-skip" id="intro-skip" hidden>跳过开场 ↗</button>
+  <main id="main" tabindex="-1">
+    <div class="page" id="page-home" data-page="home">
+      <section class="hero" aria-roledescription="carousel" aria-label="我的世界 · 影像轮播">
+        <h1 class="sr-only">永超的个人数字空间</h1>
+        <div class="hero-image is-active" data-slide="0"><img src="assets/mountains.png" width="1672" height="941" alt="晨雾中的山脊，暂用 AI 示意影像" fetchpriority="high"></div>
+        <div class="hero-image" data-slide="1" aria-hidden="true"><img src="assets/city.png" width="1672" height="941" alt="雨后的城市街道，暂用 AI 示意影像"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-bottom"><span class="image-credit">AI 示意影像 · 真实照片待补充</span><div class="carousel-controls"><button id="previous-slide" aria-label="上一张影像">←</button><span class="slide-number"><span id="slide-number">01</span><i></i>02</span><button id="next-slide" aria-label="下一张影像">→</button><button id="pause-slides" class="pause-button" aria-label="暂停轮播" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div></div>
+      </section>
+      <section class="hello-section reading-wrap" id="hello">
+        <p class="section-index">01 / HELLO</p>
+        <div class="hello-copy"><h2>嗨，我是永超。</h2><div class="hello-body"><p>我还在认识自己。</p><p>喜欢记录，喜欢折腾一些事情，也认真地走过一些别人眼中“应该走”的路。</p><p>这个网站用来留下我经历过、正在做，以及慢慢想明白的东西。</p></div></div>
+      </section>
+      <section class="bento-section wide-wrap" aria-labelledby="currently-title">
+        <div class="section-heading"><p class="section-index">02 / CURRENTLY</p><h2 id="currently-title">生活的几个片段。</h2></div>
+        <div class="editorial-bento">
+          <figure class="bento-photo"><img src="assets/mountains.png" width="1672" height="941" loading="lazy" alt="山野，AI 示意影像"><figcaption><span>IMAGE / 01</span><span>暂用示意影像</span></figcaption></figure>
+          <div class="bento-now"><p class="window-index">NOW</p><h3>给下一阶段，<br>留一点空间。</h3><p class="window-body">完成眼前的论文，<br>也开始认真想一想下一段生活。</p></div>
+          <article class="bento-made"><p class="window-index">MADE</p><h3>从脑中的想法，<br>到会场里的旗帜。</h3><a class="quiet-link" href="#things"><span>我做过的事</span><span>↗</span></a></article>
+          <div class="bento-outside"><p class="window-index">OUTSIDE</p><h3>一步一步走。</h3><p class="window-body">在山里，世界缩小到脚下这一步。</p></div>
+          <div class="bento-live"><p class="window-index">LIVE</p><p class="live-line">“还没蹦够，<br>现场就快结束了。”</p></div>
+          <figure class="bento-moment"><img src="assets/city.png" width="1672" height="941" loading="lazy" alt="城市的一个片刻，AI 示意影像"><figcaption><span>MOMENT</span><span>暂用示意影像</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="explore-section reading-wrap" aria-labelledby="explore-title">
+        <div class="section-heading"><p class="section-index" id="explore-title">03 / EXPLORE</p></div>
+        <div class="archive-index">
+          <a class="index-row" href="#experience"><span class="index-number">01</span><span class="index-copy"><strong>我的经历</strong><span>一些走过的地方与阶段</span></span><span class="index-arrow" aria-hidden="true">→</span></a>
+          <a class="index-row" href="#things"><span class="index-number">02</span><span class="index-copy"><strong>我做过的事</strong><span>一些认真投入过的事情</span></span><span class="index-arrow" aria-hidden="true">→</span></a>
+          <a class="index-row" href="#recognition"><span class="index-number">03</span><span class="index-copy"><strong>一些过往的认可</strong><span class="english-note">PAST RECOGNITION</span></span><span class="index-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <section class="reflective-pause reading-wrap" aria-label="此刻的想法"><p>只是现在，<br>我更想知道自己真正想成为怎样的人。</p></section>
+      <section class="scholarship-feature" aria-labelledby="feature-title">
+        <img src="assets/city.png" width="1672" height="941" loading="lazy" alt="暂用 AI 示意影像，永超奖学金真实配图待补充">
+        <div class="feature-shade"></div><div class="feature-copy reading-wrap"><p class="feature-index">04 / FEATURE STORY</p><h2 id="feature-title">永超奖学金</h2><p class="feature-subtitle">我也想留下些什么。</p><a class="feature-link" href="#scholarship" aria-label="进入永超奖学金故事"><span>读这个故事</span><span>↗</span></a></div><span class="feature-credit">FEATURE IMAGE / 配图待补充 · 暂用 AI 示意影像</span>
+      </section>
+    </div>
+    <div class="page" id="page-about" data-page="about" hidden>
+      <section class="page-heading reading-wrap"><p class="section-index">ABOUT</p><h1>我还在认识自己。</h1><p class="page-deck">一个持续更新的个人空间。</p></section>
+      <article class="personal-essay reading-wrap"><p class="essay-lead">嗨，我是永超。</p><p>目前是一名硕士研究生。学生时代正在接近尾声，我也开始为下一阶段留出空间。</p><p>过去做过科研、比赛、学生工作、志愿服务，也获得过一些认可。那些经历都真实地构成了我。只是最近，我开始更认真地分辨：哪些是我真正喜欢的，哪些是别人告诉我“应该”去做的。</p><p>喜欢记录，喜欢徒步，喜欢说唱现场里蹦、跳、喊、流汗的感觉。也喜欢动手，把脑中的东西一点点做出来。</p><p>这个网站会留下一些经历、尝试和还没有答案的问题。往后的我，也可以继续改变。</p><p class="essay-closing">只是现在，我更想知道自己真正想成为怎样的人。</p><a class="quiet-link" href="#experience"><span>我的经历</span><span>↗</span></a></article>
+    </div>
+    <div class="page" id="page-experience" data-page="experience" hidden>
+      <section class="page-heading reading-wrap"><p class="section-index">EXPERIENCES</p><h1>我的经历</h1><p class="page-deck">一些走过的地方与阶段。</p></section>
+      <div class="experience-chapters reading-wrap"><section><span class="window-index">BEFORE</span><div><h2>认真走过的路。</h2><p>科研、比赛、学生工作、志愿服务、大创。那时投入过很多事情，也曾很在意成绩、排名和外界的认可。</p></div></section><section><span class="window-index">NOW</span><div><h2>慢慢认识自己。</h2><p>过去一年左右，开始真正静下心来回看自己的选择。已经更清楚自己不想要什么，也还在寻找真正想要的生活。</p></div></section><section><span class="window-index">NEXT</span><div><h2>给探索留一点空间。</h2><p>完成眼前的论文，期待结束学生身份、经济独立，也准备认真探索下一阶段的方向。</p></div></section></div>
+      <section class="moments-section wide-wrap"><p class="section-index">MOMENTS / 生活中的记录</p><div class="moments-grid"><figure><button class="image-open" data-image="assets/mountains.png" data-caption="山野 · AI 示意影像" aria-label="放大山野示意影像"><img src="assets/mountains.png" width="1672" height="941" loading="lazy" alt="山野，暂用 AI 示意影像"><span>↗</span></button><figcaption>IMAGE / 01 · 真实照片待补充</figcaption></figure><figure><button class="image-open" data-image="assets/city.png" data-caption="城市 · AI 示意影像" aria-label="放大城市示意影像"><img src="assets/city.png" width="1672" height="941" loading="lazy" alt="城市，暂用 AI 示意影像"><span>↗</span></button><figcaption>IMAGE / 02 · 真实照片待补充</figcaption></figure></div></section>
+    </div>
+    <div class="page" id="page-things" data-page="things" hidden>
+      <section class="page-heading reading-wrap"><p class="section-index">THINGS I'VE DONE</p><h1>我做过的事</h1><p class="page-deck">一些认真投入过的事情。</p></section>
+      <section class="work-list reading-wrap" aria-label="做过的事情"><button class="work-row" data-dialog="design"><span class="index-number">01</span><span class="work-copy"><span class="window-index">MADE / 大四</span><strong>年会的视觉与物料设计</strong><span>中国土壤学会土壤侵蚀专业委员会年会</span></span><span class="index-arrow" aria-hidden="true">↗</span></button><div class="archive-space"><span class="window-index">TO BE CONTINUED</span><p>其他记录，慢慢整理。</p></div></section>
+    </div>
+    <div class="page" id="page-recognition" data-page="recognition" hidden>
+      <section class="page-heading reading-wrap"><p class="section-index">PAST RECOGNITION</p><h1>一些过往的认可</h1><p class="page-deck">那时的我真的很努力。</p></section>
+      <article class="recognition-essay reading-wrap"><p>那些成绩和认可依然存在，也依然珍惜。只是它们不再负责定义现在的我。</p><p class="recognition-line">只是现在，<br>我更想知道自己真正想成为怎样的人。</p><div class="archive-space"><span class="window-index">ARCHIVE / 待整理</span><p>具体条目，之后慢慢补全。</p></div><a class="quiet-link" href="#experience"><span>回到我的经历</span><span>↙</span></a></article>
+    </div>
+    <div class="page" id="page-scholarship" data-page="scholarship" hidden>
+      <section class="page-heading scholarship-heading reading-wrap"><p class="section-index">YONGCHAO SCHOLARSHIP / A PERSONAL STORY</p><h1>永超奖学金</h1><p class="scholarship-opening">我也想留下些什么。</p><div class="essay-meta"><span>个人手记</span><span>文字草稿 · 内容待确认</span></div></section>
+      <div class="essay-layout wide-wrap"><aside class="essay-toc"><p class="window-index">IN THIS STORY</p><nav aria-label="文章目录"><button data-scroll="scho-intro">01 / 题记</button><button data-scroll="scho-origin">02 / 设立初心</button><button data-scroll="scho-about">03 / 项目简介</button><button data-scroll="scho-evolution">04 / 演变与革新</button><button data-scroll="scho-view">05 / 我们怎么看</button><button data-scroll="scho-history">06 / 历届记录</button><button data-scroll="scho-letter">07 / 一封回信</button><button data-scroll="scho-end">08 / 结束语</button></nav><button class="back-top" data-top>返回顶部 ↑</button></aside><article class="essay" id="scholarship-essay"><section class="essay-section" id="scho-intro">
+        <h2 class="essay-heading">题记：这一问，最后落到我自己身上</h2>
+        <div class="card-body scho-text">
+          <a href="https://www.bilibili.com/video/BV1aQ4y1y74C/?spm_id_from=333.337.search-card.all.click&vd_source=898c9c76a58e82a32eadc6339f2fde55" target="_blank" rel="noopener noreferrer" class="source-link">查看相关访谈 ↗</a>
+          
+          <div class="scho-quote">"你如果是我，你有魄力把这 100 万拿出来吗？"<span class="scho-quote-src">—— GAI</span></div>
+          <p>我第一次听到这句话时，心里被狠狠击中了一下。</p>
+          <p>2017 年，GAI 在《中国有嘻哈》夺冠后不久，宣布将 100 万元奖金全额拿出，用于支持希望工程。打动我的，不只是"拿出 100 万"这个结果，而是一个曾经从底层一路走来的人，在终于握住第一颗果实时，如何面对这份来之不易的获得。</p>
+          <p>这很容易让人误以为，GAI 的经历就是"永超奖学金"的精神源头。但对我而言，并不是这样。</p>
+          <p>我把这句话放在开篇，不是为了把他当作项目的起点，而是因为我在他的表达里，看见了一种熟悉的心境：从并不轻松的处境里往上走，在学业、家庭、前途和自我证明的压力中，一点点向前。</p>
+          <p>当国家奖学金第一次真实地来到我手里，它也把一个问题摆在我面前：我是把它留作对过往辛苦的补偿，还是让它继续向外流动，去回应那些曾经托举过我的人，也去支持后来仍在路上的人？</p>
+          <p>所以，GAI 的这句话不是"永超奖学金"的源头，却是我表达自己的镜子。它像一声追问：你真的愿意吗？你真的舍得吗？你真的有这个魄力吗？</p>
+          <p>我的回答是：愿意。</p>
+        </div>
+      </section><section class="essay-section" id="scho-origin">
+        <h2 class="essay-heading">设立初心：郑强教授留下的精神引线</h2>
+        <div class="card-body scho-text">
+          <p>真正让我下定决心设立"永超奖学金"的，是郑强教授。</p>
+          <p>2017 年 11 月 12 日，郑强教授荣获"贵州省高等教育特别贡献奖"，并将 50 万元奖金悉数拿出，支持贵州大学教育事业。随后，这份善意迅速汇聚成更大的力量；截至 2022 年底，相关募筹资金已达 1117.5 万余元。</p>
+          <p>这件事最打动我的，从来不只是金额。真正让我久久不能忘记的，是他离开贵大时，给这片土地留下了一笔物质与精神并重的财富。</p>
+          <p>一个人真正重要的影响，不只是他在任时做了什么，更是他离开之后，还能让后来者记住什么、相信什么、继续做什么。郑强教授留下的，不只是一笔资金，更是一种风范：把个人所得转化为公共财富，把个人荣誉转化为后来者继续前行的火种。</p>
+          
+          
+          <p>后来，当我获得郑强奖学金，并真正站在这份精神传统面前时，我对"留下些什么"有了更具体的理解。它不是一句宏大的口号，而是在能力尚且有限的时候，也愿意先做一点能够做的事。</p>
+          
+          
+          <p>六年后，当我获得国家奖学金时，脑海里反复浮现的，正是这件事。</p>
+          <p class="essay-beat">我也想留下些什么。</p>
+          <p>我当然没有郑强教授那样的能力和影响力，也不敢把自己与他相提并论。但作为一个曾被国家、社会、家庭和学校托举、被老师照亮、被许多人善待过的学生，我希望在自己能力范围内，做一件同样指向"传承"的小事。</p>
+          <p>于是，我决定将国家奖学金转化为"永超奖学金"的初始资金。</p>
+          <p>这不是一时冲动，而是一次向前辈精神的追随；不是对财富的轻视，而是对财富意义的重新理解。钱被攥在手里时，它只是钱；当它被用来托举另一个年轻人时，它就变成了信任、鼓励和可能性。</p>
+        </div>
+      </section><section class="essay-section" id="scho-about">
+        <h2 class="essay-heading">"永超奖学金"项目简介</h2>
+        <div class="card-body scho-text">
+          <p>"永超奖学金"由我于 2023 年创立。它可以用三句话概括：来源是一笔国家奖学金，过去是一场从想法走向现场的尝试，未来是让善意继续流动，也让"学"的边界继续打开。</p>
+          <h3>来源：一笔国家奖学金，也是一份被托举后的回声</h3>
+          <p>这项奖学金的初始资金，不来自企业赞助，也不来自社会募筹，而是来自我在本科阶段获得的 2022—2023 学年度本科生国家奖学金。</p>
+          <p>这笔钱对我而言不只是一份个人荣誉。它背后有国家和学校的托举，有家人在漫长岁月里的承担，有本科导师韩珍老师的引导、鼓励与保护，也有一路走来许多人的善意。其中，也包括一位曾经陪我走过重要阶段的人：她曾在我低谷和犹疑的时候，给过我理解、信任和力量。</p>
+          <p>因此，我不希望它只停留在"我获得了一项奖励"这个层面。我更希望它继续流动，在另一些年轻人的人生中，产生一点微小但真实的作用。</p>
+          <h3>过去：从想法走向现场，从一个人走向一群人</h3>
+          <p>第一届项目启动时，它还只是一个朴素的想法：把自己收到的善意重新撒回母校，让更多人感受到被看见、被鼓励。后来，第一届颁奖现场让这件事从文字、通知和名单，变成了真实的人与人之间的相遇。</p>
+          
+          
+          <h3>未来：让这份善意继续流动，也让"学"的边界继续打开</h3>
+          <p>"永超奖学金"计划每年下放 2000 元，分 4 年进行评定。金额不大，却承载着一个朴素愿望：把一份我曾经收到的善意，转化为另一群学弟学妹能够真实感受到的支持。</p>
+          <p>我希望它不是冷冰冰的奖金，而是一种提醒：你正在走的路值得被看见，你正在经历的迷茫并不孤单，你身上那些尚未被标准答案定义的可能性，也同样珍贵。</p>
+          <p>也正因为如此，"永超奖学金"并没有停留在最初的形态里。它的名称、奖项设置和评选理念都在变化，而这些变化背后，是我们对"什么值得被奖励？"、"什么样的成长值得被看见？"、"奖学金究竟应该守护什么？"的持续追问。</p>
+        </div>
+      </section><section class="essay-section" id="scho-evolution">
+        <h2 class="essay-heading">项目的演变与革新：名称更迭背后的理念蜕变</h2>
+        <div class="card-body scho-text">
+          <p>从第一届到现在，"永超奖学金"的形式不断调整。每一次变化，表面上是项目设置的变化，背后其实都是对"优秀"、"成长"、"帮助"这些词的重新理解。</p>
+          <h3>第一届：2023 年——从"永超教育奖"开始，播下一颗感恩的种子</h3>
+          <p>第一届项目最初被命名为"永超教育奖"。那时，我希望尽可能广泛地反哺母校，所以项目设置较为丰富：既包括面向学生的奖学金、助学金，也包括面向教师的优秀教师奖和相关提名奖。它不只面向学生，也包含着对恩师的致敬与感恩。</p>
+          <p>这一阶段的关键词是：播种。它还不成熟，也不聚焦，但它表达了最初的愿望：把自己收到的善意重新撒回这片土地，让更多人感受到被看见、被鼓励、被感谢。</p>
+          <h3>第二届：2024 年——从宏大的"教育"回到具体的"学生"</h3>
+          <p>到了第二届，我们开始重新思考项目的边界。奖项过多，支持会被稀释；名称过大，表达容易变得抽象。于是，项目从"教育奖"收束为"永超奖学金"与"永超励志奖学金"，把支持对象重新落到具体的学生个体。</p>
+          <p>这一阶段的关键词是：聚焦。我们减少奖项数量，提高单项金额，希望让每一份鼓励更实在、更清晰，也更尊重被支持者的隐私与尊严。</p>
+          <h3>第三届：即将在 2026 年开启——继续坚守"永超奖学金"，但重新定义"学"</h3>
+          <p>第三届，我们决定进一步打破传统"优绩主义"的围墙。过去，一提到"奖学金"，人们很容易想到绩点、排名、学生干部经历、竞赛奖项和科研成果。这些当然重要，但它们并不能穷尽一个人的全部价值。</p>
+          <p>因此，第三届"永超奖学金"将更加重视真实的个人成长、独立的自我探索和对人生方向的勇敢寻找。我们最终继续坚守"永超奖学金"这个名字，是因为想重新解释"学"：它不只是课程、绩点、论文、竞赛和证书，也包括一个人在广阔人生中摸索未知、试错跌倒、重新站起，寻找真正属于自己的方向。</p>
+          <p>我们不再只是奖励世俗标准下已经完成的成功，而是希望守护那些仍在路上的探索。它不是为了复制标准答案，而是为了鼓励更多人勇敢写出自己的答案。</p>
+        </div>
+      </section><section class="essay-section" id="scho-view">
+        <h2 class="essay-heading">我们怎么看"永超奖学金"</h2>
+        <div class="card-body scho-text">
+          <p>我一直不希望"永超奖学金"被理解成一个简单的资助项目。</p>
+          <p>如果它只是几百元、几千元的流转，那它当然很小，小到很难真正改变一个人的现实处境。但我仍然愿意认真做这件小事，因为它背后藏着一种朴素的回应：我曾经被很多人托举过，所以当我手里终于有一点可以向外传递的东西时，我也想把它递出去。</p>
+          <p>王树国校长曾说："民办高校的兴起是一个国家、一个社会成熟的标志。"这句话给我的启发是：许多重要变化，一开始未必都以宏大的方式出现。它们有时只是从某个人愿意多做一点、愿意向外多走一步开始。</p>
+          <p>所以，我不想把"永超奖学金"说得太大。它不是足以代表时代的宣言，也不是一件需要被过度拔高的事。它只是一个曾经被帮助过的学生，在获得一份重要荣誉之后，尝试用自己的方式回应母校、师长、家人，也回应那些仍在路上的年轻人。</p>
+          <p>它不是自上而下的施予，而是平辈之间的相互看见；不是强者对弱者的怜悯，而是一个也曾迷茫、挣扎过的人，对另一些正在寻找方向的人说：我懂那种不容易，所以我愿意把手里的这点光，分给你一点。</p>
+          <p>在这一部分，我借用 GAI 作出那个决定时的三段心声。它们不是"永超奖学金"的来源，却几乎拼出了我对这件事的理解。</p>
+
+          <h3>第一，这是一种最朴素的初心与本能</h3>
+          <a href="https://www.bilibili.com/video/BV19x411j7ik/?spm_id_from=333.337.search-card.all.click&vd_source=898c9c76a58e82a32eadc6339f2fde55" target="_blank" rel="noopener noreferrer" class="source-link">查看相关访谈 ↗</a>
+          
+          <div class="scho-quote">"如果真有就捐了吧，就捐了吧，对，我觉得捐给重庆大山里的孩子，最好。"<span class="scho-quote-src">—— GAI</span></div>
+          <p>这句话最打动我的，是它没有修饰，也没有宏大论证。真正拥有的那一刻，他很自然地想到：这笔钱也许可以去到更需要它的地方。</p>
+          <p>我设立"永超奖学金"时，也是这样的心情。人生旷野上有很多年轻人，正在经历迷茫、拧巴、自我怀疑和现实压力。他们未必有漂亮的成绩单、响亮的头衔和标准化的成功履历，但他们仍然认真生活、认真寻找、认真和命运较劲。</p>
+          <p>我想把这笔钱给他们。不是因为我站得更高，而是因为我曾经也在那里。</p>
+
+          <h3>第二，这是一种面向未来的自我确立</h3>
+          <a href="https://www.bilibili.com/video/BV1aQ4y1y74C/?spm_id_from=333.337.search-card.all.click&vd_source=898c9c76a58e82a32eadc6339f2fde55" target="_blank" rel="noopener noreferrer" class="source-link">查看相关访谈 ↗</a>
+          
+          <div class="scho-quote">"这是我面对一个新的环境，给大家的一个态度吧，给我自己的一个态度。"<span class="scho-quote-src">—— GAI</span></div>
+          <p>对我来说，"永超奖学金"不仅是给别人的，也是给自己的。</p>
+          <p>一个人如何处理自己第一次真正意义上获得的荣誉与财富，往往会暴露他内心深处最真实的价值排序。国家奖学金当然可以改善我的生活，也可以成为个人努力的证明。但我更希望，它成为一个锚点，提醒我不要忘记自己从哪里来，不要忘记那些曾经托举过我的人，也不要忘记自己曾在困境中许下的愿望。</p>
+          <p>设立这个奖学金，是一种自我确立。它提醒我：不要只把成长理解为获得更多资源、更高平台和更好机会。真正的成长，也包括在获得之后，是否还愿意回头看见别人，是否还愿意把一部分属于自己的光，变成可以被别人借到的火。</p>
+          <p>因此，"永超奖学金"更像是我给自己立下的一条长期约束：无论走多远，都尽量保持真诚、勇敢、感恩和清醒；无论获得多少，都不要把所有东西都归功于自己；无论站到哪里，都记得为后来者留下一点可以借力的东西。</p>
+
+          <h3>第三，这是一种不设限的未来感</h3>
+          <a href="https://www.bilibili.com/video/BV1aQ4y1y74C/?spm_id_from=333.337.search-card.all.click&vd_source=898c9c76a58e82a32eadc6339f2fde55" target="_blank" rel="noopener noreferrer" class="source-link">查看相关访谈 ↗</a>
+          
+          <div class="scho-quote">"我这辈子，不止这 100 万。"<span class="scho-quote-src">—— GAI</span></div>
+          <p>这句话真正有力量的地方，不是炫耀，而是不把自己的人生锁死在眼前所得里。</p>
+          <p>我当然不能把自己和 GAI 的处境简单并列。但这句话落到我这里时，变成了一个更朴素的提醒：国家奖学金很重要，但它不应该成为我人生价值的上限；这 8000 元很重要，但它也可以从一个"终点"变成一个"起点"。</p>
+          <p>我愿意把这笔钱拿出来，并不是因为它不重要。恰恰相反，正因为它对当时的我很重要，所以这个决定才有意义。它不是轻飘飘的表态，而是一次真实的选择：我相信自己的未来，不止眼前这笔钱；我相信自己的人生，不应该被一项荣誉、一个绩点、一张证书或一笔奖金框住。</p>
+          <p>当时也有人对我说：现在还是学生，可以先把钱留着，等以后真正有能力了，再拿出更多去帮助别人。这个建议当然善意。但我心里很清楚：以后也许能拿出更多钱，可那已经不再是"国家奖学金"了。</p>
+          <p>国家奖学金不是一笔普通收入，而是国家、学校、老师和家人共同托举之后，落到我手里的第一份重要肯定。正因为如此，把它继续传递出去，才有一种无法被未来更多金额替代的象征意义。钱的数额可以被超越，但这一刻的含义不能复制。</p>
+          <p>所以，"永超奖学金"也包含着一种不设限的未来感：我不把国家奖学金视为终点，而把它视为起点；我不把这笔钱看作人生的结算，而把它看作一次价值的再投资。</p>
+          <p>我希望每一位看到"永超奖学金"的人都能明白：不要被眼前的标准困住，不要被一时的困境吓退，也不要把自己的人生过早交给别人定义。</p>
+          <p>你这辈子，也绝不止于此。</p>
+        </div>
+      </section><section class="essay-section" id="scho-history">
+        <h2 class="essay-heading">历届记录：那些与"永超奖学金"相遇的人</h2>
+        <div class="card-body scho-text">
+          <p>这里记录的，不只是名单和金额，更是这项奖学金从想法走向现实的每一次相遇。</p>
+          <h3>2023 年：第一届</h3>
+          <p>第一届项目仍以"永超教育奖"为整体框架，面向学生与教师共同展开。</p>
+          <div class="pub-row"><span class="pub-n">·</span><div><div class="pub-title">永超奖学金同行者</div><div class="pub-authors">本科生 2 人，400 元/人。李婉琪（林学院森林保护专业 2020 级）、王贵霞（建筑与城市规划学院建筑学专业 2019 级）</div></div></div>
+          <div class="pub-row"><span class="pub-n">·</span><div><div class="pub-title">永超助学金同行者</div><div class="pub-authors">本科生 2 人，150 元/人。为保护受助者隐私，仅公示申请号：YC2023Z001、YC2023Z002</div></div></div>
+          <div class="pub-row"><span class="pub-n">·</span><div><div class="pub-title">永超优秀教师奖同行者</div><div class="pub-authors">教师 1 人，300 元/人。韩珍老师（林学院水土保持与荒漠化防治专业）</div></div></div>
+          <div class="pub-row"><span class="pub-n">·</span><div><div class="pub-title">永超奖学金提名同行者</div><div class="pub-authors">本科生 6 人，100 元/人。曾蓝、汪桂妃、杨逸、黄梦艳、陈雪瑶、赵云娇</div></div></div>
+          <h3>2024 年：第二届</h3>
+          <p>第二届项目正式聚焦为"永超奖学金"与"永超励志奖学金"。</p>
+          <div class="pub-row"><span class="pub-n">·</span><div><div class="pub-title">永超奖学金同行者</div><div class="pub-authors">黄天颖</div></div></div>
+          <div class="pub-row"><span class="pub-n">·</span><div><div class="pub-title">永超励志奖学金同行者</div><div class="pub-authors">1 人。为保护个人隐私，仅公布手机尾号：5804</div></div></div>
+          <p>这些名字和编号，是"永超奖学金"最初的同行记录。他们不是被奖项装点的人，而是共同构成这个项目意义的人。正是因为他们的存在，这项奖学金才不只是一个人的理想，而开始真正成为一段人与人之间相互照亮的关系。</p>
+        </div>
+      </section><section class="essay-section" id="scho-letter">
+        <h2 class="essay-heading">过程中的温暖与感动：一封回信带来的确认</h2>
+        <div class="card-body scho-text">
+          <p>第二届永超励志奖学金公示结束后，我们收到了一封回信。</p>
+          <p>这封信给我的触动，甚至超过了奖学金评选本身。因为它让我第一次非常清楚地感觉到：这件事不是我一个人的自我表达，也不是我们单方面想象出来的善意。它真的抵达了一个具体的人，也被那个具体的人认真理解、认真回应。</p>
+          <p>在信里，他写到自己来自贵州山区，父母虽不识字，却始终重视教育；家中兄弟姐妹众多，两个姐姐很早外出打工，替家庭分担压力。而他一路从村小、镇中、市中走到贵州大学，又以优异成绩推免至重庆大学。贫穷曾限制他的视野，苦难也曾刺痛他的自尊，但他始终没有停下脚步。</p>
+          <p>这些文字让我很久不能平静。因为我好像看见了一个熟悉的人：不是传统意义上最耀眼、最轻松、最顺风顺水的人，而是在现实压力中一点点往前走的人；不是已经被所有标准证明的人，而是仍然相信读书、相信努力、相信自己可以走出去的人。</p>
+          <p>更让我感动的是，他并没有把这份奖学金只理解成一笔钱。</p>
+          <p>他在信里认真谈到"意义"。他说，设置奖学金这件事，本身就是给生命增添的一笔色彩；也提醒我，不必反复质疑自己做得好不好，因为"做了，那才会有意义"。这句话对我来说很重要。很多时候，我们做一件小事，很容易怀疑它是不是太微不足道，太有限，太不成熟。但这封信让我知道，哪怕金额不大，只要它曾在某个具体时刻给某个具体的人一点支持，它就已经产生了意义。</p>
+          <p>他也认真谈到"评判标准"。他说，优秀很难被简单量化，贫困也并不总能被绝对划分。一个人是否值得被看见，不能只看成绩、履历和标签；一个人的困境，也不能只用单一尺度去判断。这一点，恰好回应了"永超奖学金"后来想要继续调整和改变的方向：我们不想只奖励已经被标准答案证明的人，也想看见那些仍在努力寻找方向的人。</p>
+          <p>所以，这封信最珍贵的地方，不只是感谢，而是确认。</p>
+          <p>它让我觉得，我们似乎真的找到了那个和我们有相似想法的人，也找到了那个需要被支持的人。更重要的是，那个人并不是被动地接受帮助。他也在思考，也在判断，也在用自己的经历回应这件事。</p>
+          <p>这让我很温暖。</p>
+          <p>因为"永超奖学金"从来不应该是一场单向的给予。它应该是一种相互看见：我曾经被别人托举，所以我愿意把一点光递出去；而当这束光被另一个人接住时，他也用自己的故事告诉我，这件事不是一厢情愿。</p>
+          <p>它真的有意义。</p>
+          
+          
+        </div>
+      </section><section class="essay-section" id="scho-end">
+        <h2 class="essay-heading">结束语：愿微光吸引微光</h2>
+        <div class="card-body scho-text">
+          <p>人生不是轨道，而是一片原野。</p>
+          <p>轨道只有一个方向，原野却允许每个人走出自己的路。可惜很多时候，我们太习惯用单一标准衡量年轻人：成绩、排名、头衔、奖项、简历、去向。仿佛只有走在最清晰、最笔直、最被认可的道路上，才配被称为优秀。</p>
+          <p>但我越来越相信，真正值得被看见的，不只是已经抵达终点的人，也包括仍在寻找方向的人；不只是已经被证明的成功，也包括尚未成形的热爱、尚未被命名的勇气、尚未开花的可能性。</p>
+          <p>"永超奖学金"想守护的，正是这些东西。</p>
+          <p>它很小，小到无法改变世界；但它也很真，真到可以在某个具体的时刻，给某个具体的人一点鼓励。也许这份鼓励不足以解决所有现实问题，但它至少可以告诉对方：你不是无人看见，你的努力不是毫无意义，你正在走的路也值得被尊重。</p>
+          <p>我希望这项奖学金能一直延续下去。</p>
+          <p>愿它从一笔国家奖学金开始，变成一束微光；愿这束微光吸引更多微光；愿有一天，当更多被照亮的人也愿意转身照亮别人时，星火终能燎原。</p>
+        </div>
+      </section></article></div>
+    </div>
+  </main>
+  <footer class="site-footer reading-wrap"><div class="footer-main"><a href="#home" class="footer-logo" aria-label="永超 · 返回首页"><span class="logo-mark" aria-hidden="true"></span></a><div class="footer-contact"><p>Say hello.</p><span class="contact-placeholder">邮箱 / 待补充</span></div></div><div class="footer-bottom"><span>© 2026 YONGCHAO</span><div><button id="replay-intro">重播开场 ↺</button><button data-top>回到顶部 ↑</button></div></div></footer>
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-title"><button class="dialog-close" data-close aria-label="关闭详情">×</button><p class="window-index">MADE / 视觉与物料设计</p><h2 id="project-title">从脑中的想法，<br>到会场里的旗帜。</h2><p>大四时，我负责了中国土壤学会土壤侵蚀专业委员会年会的全部视觉与物料设计。</p><p>真正有满足感的是：设计被打印出来，旗帜在会场飘扬，脑中的东西进入了现实。</p><p>我喜欢把想法真正做出来。</p><button class="quiet-link" data-close><span>回到页面</span><span>↙</span></button></dialog>
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-caption"><button class="dialog-close" data-close aria-label="关闭图片">×</button><img id="full-image" alt=""><p id="image-caption"></p></dialog>
+  <noscript><div class="noscript-message">请开启 JavaScript 以使用页面导航与轮播。</div></noscript>
+</body>
+</html>

@@ -1,0 +1,272 @@
+'use strict';
+
+(() => {
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const routes = ['home', 'about', 'experience', 'things', 'recognition', 'scholarship'];
+  const titles = { home: '个人手记', about: '关于我', experience: '我的经历', things: '我做过的事', recognition: '一些过往的认可', scholarship: '永超奖学金' };
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const state = { route: 'home', slide: 0, paused: motion.matches, intro: false, menu: false };
+  const header = $('#header');
+  const main = $('#main');
+  const footer = $('.site-footer');
+  const brand = $('.brand');
+  const overlay = $('#intro-overlay');
+  const mark = $('#intro-mark');
+  const skip = $('#intro-skip');
+  const slides = $$('.hero-image');
+  const menu = $('#menu');
+  let carouselTimer = null;
+  let whiteAnimation = null;
+  let redAnimation = null;
+  let scrollPending = false;
+  const INTRO_TIMING = Object.freeze({ hold: 1000, fade: 2000, move: 3000 });
+  const entranceKey = 'yongchao-first-entrance-seen';
+
+  function hasSeenIntro() {
+    try { return localStorage.getItem(entranceKey) === '1'; } catch { return false; }
+  }
+  function markIntroSeen() {
+    try { localStorage.setItem(entranceKey, '1'); } catch { /* Storage is optional. */ }
+  }
+  function applyLocks() {
+    main.inert = state.intro || state.menu;
+    footer.inert = state.intro || state.menu;
+    header.inert = state.intro;
+  }
+  function closeMenu() {
+    state.menu = false;
+    document.body.classList.remove('menu-open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', '打开导航');
+    applyLocks();
+  }
+  function updateScroll() {
+    scrollPending = false;
+    header.classList.toggle('has-scrolled', state.route !== 'home' || window.scrollY > 40);
+    if (state.route === 'scholarship') {
+      const essay = $('#scholarship-essay');
+      const top = essay.getBoundingClientRect().top + window.scrollY;
+      const length = Math.max(1, essay.offsetHeight - window.innerHeight + 130);
+      const progress = Math.min(1, Math.max(0, (window.scrollY - top + 120) / length));
+      $('#reading-progress').style.transform = 'scaleX(' + progress + ')';
+      let current = 'scho-intro';
+      $$('.essay-section').forEach(section => { if (section.getBoundingClientRect().top <= 155) current = section.id; });
+      $$('.essay-toc [data-scroll]').forEach(button => {
+        const active = button.dataset.scroll === current;
+        button.classList.toggle('is-active', active);
+        if (active) button.setAttribute('aria-current', 'location'); else button.removeAttribute('aria-current');
+      });
+    }
+  }
+  function stopCarousel() {
+    window.clearInterval(carouselTimer);
+    carouselTimer = null;
+  }
+  function startCarousel() {
+    stopCarousel();
+    if (!state.paused && !state.intro && state.route === 'home' && !document.hidden) carouselTimer = window.setInterval(() => showSlide(state.slide + 1, false), 7000);
+  }
+  function showSlide(index, reset = true) {
+    state.slide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === state.slide);
+      slide.setAttribute('aria-hidden', String(i !== state.slide));
+    });
+    $('#slide-number').textContent = String(state.slide + 1).padStart(2, '0');
+    if (reset) startCarousel();
+  }
+  function updatePauseButton() {
+    const button = $('#pause-slides');
+    button.setAttribute('aria-pressed', String(state.paused));
+    button.setAttribute('aria-label', state.paused ? '播放轮播' : '暂停轮播');
+    button.firstElementChild.textContent = state.paused ? '▷' : 'Ⅱ';
+  }
+  function finishIntro() {
+    const focusWasOnSkip = document.activeElement === skip;
+    state.intro = false;
+    if (whiteAnimation) { whiteAnimation.cancel(); whiteAnimation = null; }
+    if (redAnimation) { redAnimation.cancel(); redAnimation = null; }
+    overlay.hidden = true;
+    skip.hidden = true;
+    document.body.classList.remove('intro-playing');
+    applyLocks();
+    markIntroSeen();
+    if (focusWasOnSkip) brand.focus({ preventScroll: true });
+    updateScroll();
+    startCarousel();
+  }
+  function playIntro() {
+    if (motion.matches || state.route !== 'home' || typeof mark.animate !== 'function') { finishIntro(); return; }
+    if (state.intro) finishIntro();
+    stopCarousel();
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    updateScroll();
+    const target = brand.getBoundingClientRect();
+    const size = Math.min(window.innerWidth * 0.90, window.innerHeight * 0.86);
+    const dx = target.left + target.width / 2 - window.innerWidth / 2;
+    const dy = target.top + target.height / 2 - window.innerHeight / 2;
+    const scale = target.width / size;
+    const origin = 'translate(-50%,-50%) translate(0px,0px) scale(1)';
+    const destination = 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
+    const total = INTRO_TIMING.hold + INTRO_TIMING.fade + INTRO_TIMING.move;
+    mark.style.width = size + 'px';
+    mark.style.height = size + 'px';
+    state.intro = true;
+    document.body.classList.add('intro-playing');
+    applyLocks();
+    overlay.hidden = false;
+    skip.hidden = false;
+    // 0–1s: hold white. 1–3s: fade in place. 3–6s: move while white continues fading.
+    whiteAnimation = mark.animate([
+      { offset: 0, transform: origin, opacity: 1, filter: 'blur(0px)', easing: 'linear' },
+      { offset: INTRO_TIMING.hold / total, transform: origin, opacity: 1, filter: 'blur(0px)', easing: 'cubic-bezier(.35,0,.45,1)' },
+      { offset: (INTRO_TIMING.hold + INTRO_TIMING.fade) / total, transform: origin, opacity: 0.13, filter: 'blur(3px)', easing: 'cubic-bezier(.42,0,.28,1)' },
+      { offset: 1, transform: destination, opacity: 0, filter: 'blur(5px)' }
+    ], { duration: total, fill: 'forwards' });
+    // A separate red signature appears in its stable position during the last second.
+    // Navigation is released only after it is fully clear at 6 seconds.
+    redAnimation = brand.animate([
+      { offset: 0, opacity: 0, filter: 'blur(7px)' },
+      { offset: 0.82, opacity: 0, filter: 'blur(7px)', easing: 'ease-out' },
+      { offset: 1, opacity: 1, filter: 'blur(0px)' }
+    ], { duration: total, fill: 'forwards' });
+    whiteAnimation.finished.then(finishIntro).catch(() => {});
+    redAnimation.finished.catch(() => {});
+  }
+  function renderRoute(route, focus = false) {
+    if (!routes.includes(route)) route = 'home';
+    if (state.intro) finishIntro();
+    state.route = route;
+    document.body.dataset.route = route;
+    $$('.page').forEach(page => { page.hidden = page.dataset.page !== route; });
+    const activeNav = route === 'recognition' ? 'experience' : route;
+    $$('.main-nav a').forEach(a => {
+      if (a.getAttribute('href') === '#' + activeNav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    closeMenu();
+    $$('dialog[open]').forEach(dialog => dialog.close());
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.title = titles[route] + ' · YONGCHAO';
+    updateScroll();
+    startCarousel();
+    if (focus) {
+      const heading = $('#page-' + route + ' h1');
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
+  }
+  function scrollToElement(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+  function readHash(focus = false) {
+    const hash = window.location.hash.slice(1);
+    if (hash === 'life') { renderRoute('experience', focus); return; }
+    if (routes.includes(hash)) renderRoute(hash, focus);
+    else if (hash.startsWith('scho-') && document.getElementById(hash)) {
+      renderRoute('scholarship', focus);
+      requestAnimationFrame(() => scrollToElement(hash));
+    } else {
+      renderRoute('home', focus);
+      if (hash === 'intro' || hash === 'hello') requestAnimationFrame(() => scrollToElement('hello'));
+    }
+  }
+  function openDialog(dialog) {
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+      document.body.classList.add('modal-open');
+    }
+  }
+  document.addEventListener('click', event => {
+    const jump = event.target.closest('[data-scroll]');
+    if (jump) { event.preventDefault(); scrollToElement(jump.dataset.scroll); return; }
+    const top = event.target.closest('[data-top]');
+    if (top) { window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' }); return; }
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) {
+      const route = anchor.getAttribute('href').slice(1);
+      if (route === 'main') { event.preventDefault(); main.focus({ preventScroll: true }); return; }
+      if (routes.includes(route)) {
+        event.preventDefault();
+        if (window.location.hash === '#' + route) renderRoute(route, true); else window.location.hash = route;
+      }
+      return;
+    }
+    if (event.target.closest('[data-dialog="design"]')) { openDialog($('#project-dialog')); return; }
+    const photo = event.target.closest('[data-image]');
+    if (photo) {
+      $('#full-image').src = photo.dataset.image;
+      $('#full-image').alt = photo.dataset.caption;
+      $('#image-caption').textContent = photo.dataset.caption;
+      openDialog($('#image-dialog'));
+      return;
+    }
+    const close = event.target.closest('[data-close]');
+    if (close) close.closest('dialog').close();
+  });
+  $$('dialog').forEach(dialog => {
+    dialog.addEventListener('close', () => {
+      if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
+    });
+    dialog.addEventListener('click', event => {
+      const rect = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+    });
+  });
+  $('#previous-slide').addEventListener('click', () => showSlide(state.slide - 1));
+  $('#next-slide').addEventListener('click', () => showSlide(state.slide + 1));
+  $('#pause-slides').addEventListener('click', () => { state.paused = !state.paused; updatePauseButton(); startCarousel(); });
+  menu.addEventListener('click', () => {
+    if (state.menu) { closeMenu(); return; }
+    state.menu = true;
+    document.body.classList.add('menu-open');
+    menu.setAttribute('aria-expanded', 'true');
+    menu.setAttribute('aria-label', '关闭导航');
+    applyLocks();
+    $('.main-nav a').focus();
+  });
+  skip.addEventListener('click', finishIntro);
+  $('#replay-intro').addEventListener('click', () => {
+    if (window.location.hash !== '#home') history.pushState(null, '', '#home');
+    renderRoute('home');
+    requestAnimationFrame(playIntro);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (state.intro) finishIntro();
+      if (state.menu) { closeMenu(); menu.focus(); }
+    }
+    if (event.key === 'Tab' && state.menu) {
+      const focusable = $$('a,button', header).filter(el => el.getClientRects().length);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('hashchange', () => readHash(true));
+  window.addEventListener('scroll', () => {
+    if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateScroll); }
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    if (state.intro) finishIntro();
+    if (window.innerWidth > 760) closeMenu();
+    updateScroll();
+  });
+  document.addEventListener('visibilitychange', startCarousel);
+  motion.addEventListener('change', () => {
+    if (motion.matches) { state.paused = true; if (state.intro) finishIntro(); }
+    updatePauseButton();
+    startCarousel();
+  });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  readHash();
+  showSlide(0);
+  updatePauseButton();
+  if (state.route === 'home' && !hasSeenIntro() && !['#intro', '#hello'].includes(window.location.hash)) playIntro();
+})();

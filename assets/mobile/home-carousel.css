@@ -1,7 +1,12 @@
 /* Mobile homepage only; preserve desktop and fullscreen playback controls. */
 .hero .carousel-sound-mobile{display:none}
+@media (max-width:760px){
+  .site-header .menu-word{display:none}
+  .site-header .menu-button{min-width:44px;min-height:44px;justify-content:flex-end}
+}
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
   .hero #pause-slides{display:none}
+  .hero .carousel-tools{gap:1px}
   .hero .carousel-page{position:relative;border:0;background:transparent;color:#fffd;font-size:12px;font-weight:550;text-shadow:0 1px 3px #000}
   .hero .carousel-page::before{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;transform:translate(-50%,-50%);border:1px solid #fffb;border-radius:50%;box-shadow:0 1px 3px #0007;pointer-events:none}
   .hero .carousel-page[aria-current="true"]{background:transparent;color:#fff;font-weight:700}

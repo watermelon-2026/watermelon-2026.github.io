@@ -2,7 +2,14 @@
 .hero .carousel-sound-mobile{display:none}
 @media (max-width:760px){
   .site-header .menu-word{display:none}
+  .site-header .menu-triangle{display:block;flex:none;transition:transform .25s ease}
+  .site-header .menu-button[aria-expanded="true"] .menu-triangle{transform:rotate(180deg)}
   .site-header .menu-button{min-width:44px;min-height:44px;justify-content:flex-end}
+}
+@media (max-width:760px), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
+  /* Keep the header logo's home-link hit area while reducing the visible mark. */
+  .site-header .brand-image{position:absolute;top:50%;left:0;width:42px;height:42px;transform:translateY(-50%)}
+  .site-header.has-scrolled .brand-image{width:36px;height:36px}
 }
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
   .hero #pause-slides{display:none}

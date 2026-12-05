@@ -30,6 +30,12 @@
   const soundButton = $('#carousel-sound');
   const expandButton = $('#carousel-expand');
   const viewer = $('#carousel-viewer');
+  const viewerSurface = $('.carousel-viewer-surface', viewer);
+  const viewerMedia = $('.carousel-viewer-media', viewer);
+  const viewerPlay = $('#viewer-play');
+  const viewerProgress = $('#viewer-progress');
+  const viewerSound = $('#viewer-sound');
+  const viewerList = $('#viewer-videos');
   let fullscreen = null;
   const menu = $('#menu');
   let carouselTimer = null;
@@ -138,45 +144,72 @@
     });
     startCarousel();
   }
+  function syncViewerControls() {
+    const view = fullscreen;
+    if (view?.mode !== 'dialog') return;
+    const video = view.video;
+    viewerPlay.textContent = video.paused || video.ended ? '播放' : '暂停';
+    viewerSound.textContent = video.muted ? '开声' : '静音';
+    const duration = video.duration;
+    const canSeek = Number.isFinite(duration) && duration > 0;
+    viewerProgress.disabled = !canSeek;
+    viewerProgress.max = canSeek ? String(duration) : '0';
+    viewerProgress.value = canSeek ? String(Math.min(video.currentTime, duration)) : '0';
+    $$('#viewer-videos button').forEach(button => {
+      if (Number(button.dataset.slide) === state.slide) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  }
   function finishFullscreen() {
     const view = fullscreen;
     if (!view) return;
     fullscreen = null;
-    if (view.mode === 'dialog') view.parent.append(view.video);
+    if (view.mode === 'dialog') {
+      if (document.fullscreenElement === viewerSurface) void document.exitFullscreen().catch(() => {});
+      view.parent.append(view.video);
+    }
     view.video.controls = view.controls;
     expandButton?.focus({ preventScroll: true });
     startCarousel();
   }
-  function showFullscreenFallback(view) {
-    if (fullscreen !== view) return;
-    if (typeof viewer?.showModal !== 'function') { finishFullscreen(); return; }
-    view.mode = 'dialog';
-    try {
-      $('.carousel-viewer-media', viewer).append(view.video);
-      openDialog(viewer);
-      if (view.wasPlaying) void view.video.play().catch(() => {});
-    } catch {
-      finishFullscreen();
-    }
+  function selectViewerVideo(index) {
+    const view = fullscreen;
+    const next = slideVideos[index];
+    if (view?.mode !== 'dialog' || !next || next === view.video) return;
+    const resume = !view.video.paused || view.video.ended;
+    view.video.pause();
+    view.parent.append(view.video);
+    view.video.controls = view.controls;
+    view.video = next;
+    view.parent = next.parentElement;
+    view.controls = next.controls;
+    showSlide(index);
+    next.controls = false;
+    viewerMedia.append(next);
+    if (resume) void next.play().catch(syncViewerControls);
+    syncViewerControls();
   }
   function openVideoFullscreen() {
     const video = slideVideos[state.slide];
     if (!video || fullscreen) return;
-    const view = { video, parent: video.parentElement, controls: video.controls, wasPlaying: !video.paused, mode: 'native' };
+    const view = { video, parent: video.parentElement, controls: video.controls, mode: 'dialog' };
     fullscreen = view;
     window.clearTimeout(carouselTimer);
     carouselTimer = null;
-    video.controls = true;
     try {
-      if (typeof video.webkitEnterFullscreen === 'function' && video.webkitSupportsFullscreen) {
-        video.webkitEnterFullscreen();
-      } else if (typeof video.requestFullscreen === 'function' && document.fullscreenEnabled !== false) {
-        Promise.resolve(video.requestFullscreen()).catch(() => showFullscreenFallback(view));
-      } else {
-        showFullscreenFallback(view);
+      const resume = !video.paused;
+      video.controls = false;
+      viewerMedia.append(video);
+      viewer.showModal();
+      document.body.classList.add('modal-open');
+      if (resume) void video.play().catch(syncViewerControls);
+      syncViewerControls();
+      // Keep our controls available in browser fullscreen; webviews can use the modal alone.
+      if (typeof viewerSurface.requestFullscreen === 'function' && document.fullscreenEnabled !== false) {
+        try { Promise.resolve(viewerSurface.requestFullscreen()).catch(() => {}); } catch { /* The dialog already fills the page. */ }
       }
     } catch {
-      showFullscreenFallback(view);
+      if (viewer.open) viewer.close(); else finishFullscreen();
     }
   }
   function updatePauseButton() {
@@ -332,13 +365,35 @@
   }
   expandButton?.addEventListener('click', openVideoFullscreen);
   viewer?.addEventListener('close', () => { if (fullscreen?.mode === 'dialog') finishFullscreen(); });
-  document.addEventListener('fullscreenchange', () => {
-    if (fullscreen?.mode === 'native' && !document.fullscreenElement && !fullscreen.video.webkitDisplayingFullscreen) finishFullscreen();
+  viewerPlay.addEventListener('click', () => {
+    const video = fullscreen?.video;
+    if (!video) return;
+    if (video.paused || video.ended) void video.play().catch(syncViewerControls);
+    else video.pause();
   });
-  slideVideos.forEach(video => {
-    video?.addEventListener('webkitendfullscreen', () => {
-      if (fullscreen?.mode === 'native' && fullscreen.video === video) finishFullscreen();
-    });
+  viewerSound.addEventListener('click', () => {
+    if (!fullscreen) return;
+    setCarouselSound(fullscreen.video.muted);
+    syncViewerControls();
+  });
+  viewerProgress.addEventListener('input', () => {
+    const video = fullscreen?.video;
+    if (video && Number.isFinite(video.duration)) video.currentTime = Number(viewerProgress.value);
+  });
+  let videoNumber = 0;
+  slideVideos.forEach((video, index) => {
+    if (video) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = '视频 ' + (++videoNumber);
+      button.dataset.slide = String(index);
+      button.setAttribute('aria-label', button.textContent + '：' + video.getAttribute('aria-label'));
+      button.addEventListener('click', () => selectViewerVideo(index));
+      viewerList.append(button);
+      for (const event of ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata', 'durationchange', 'volumechange']) {
+        video.addEventListener(event, syncViewerControls);
+      }
+    }
     video?.addEventListener('ended', () => {
       if (carouselTimer !== null && slideVideos[state.slide] === video) showSlide(state.slide + 1);
     });

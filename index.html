@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026120507">
+  <meta name="personal-site-version" content="2026120508">
   <meta name="theme-color" content="#F5F3EE">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
   <meta property="og:title" content="lyc space">
@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026120507">
-  <script src="app.js?v=2026120507" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2026120508">
+  <script src="app.js?v=2026120508" defer></script>
   <script>
     (() => {
       "use strict";
@@ -339,8 +339,16 @@
   <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-title"><button class="dialog-close" data-close aria-label="关闭详情">×</button><p class="window-index">MADE / 视觉与物料设计</p><h2 id="project-title">从脑中的想法，<br>到会场里的旗帜。</h2><p>大四时，我负责了中国土壤学会土壤侵蚀专业委员会年会的全部视觉与物料设计。</p><p>真正有满足感的是：设计被打印出来，旗帜在会场飘扬，脑中的东西进入了现实。</p><p>我喜欢把想法真正做出来。</p><button class="quiet-link" data-close><span>回到页面</span><span>↙</span></button></dialog>
   <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-caption"><button class="dialog-close" data-close aria-label="关闭图片">×</button><img id="full-image" alt=""><p id="image-caption"></p></dialog>
   <dialog id="carousel-viewer" class="carousel-viewer" aria-label="完整视频">
-    <button type="button" class="carousel-viewer-close" aria-label="退出全屏" data-close autofocus>×</button>
-    <div class="carousel-viewer-media"></div>
+    <div class="carousel-viewer-surface">
+      <button type="button" class="carousel-viewer-close" aria-label="退出全屏" data-close autofocus>×</button>
+      <div class="carousel-viewer-media"></div>
+      <div class="carousel-viewer-controls">
+        <button type="button" id="viewer-play">播放</button>
+        <input type="range" id="viewer-progress" min="0" max="0" step="0.1" value="0" aria-label="播放进度" disabled>
+        <button type="button" id="viewer-sound">开声</button>
+        <div class="carousel-viewer-switch" id="viewer-videos" role="group" aria-label="切换视频"></div>
+      </div>
+    </div>
   </dialog>
   <noscript><div class="noscript-message">请开启 JavaScript 以使用页面导航与轮播。</div></noscript>
 </body>

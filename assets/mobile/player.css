@@ -14,7 +14,10 @@
 .viewer-icon[hidden]{display:none}
 .viewer-glyph{width:20px;height:20px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #0009)}
 #viewer-play[data-viewer-playing="true"] .glyph-play,#viewer-play[data-viewer-playing="false"] .glyph-pause,#viewer-sound[data-viewer-muted="true"] .viewer-sound-waves,#viewer-sound[data-viewer-muted="false"] .viewer-sound-cross{display:none}
-.carousel-viewer-switch{display:flex;flex-direction:column;gap:0;max-height:min(32vh,146px);overflow:auto;scrollbar-width:none;pointer-events:auto}
+/* The left rail selects videos; the play button follows the actual picture corner. */
+.carousel-viewer-switch{position:absolute;left:max(8px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0;max-height:min(32vh,146px, max(32px,calc(100% - 2 * var(--viewer-frame-bottom,8px) - 110px)));overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.viewer-chrome[data-visible] .carousel-viewer-switch{pointer-events:auto}
+#viewer-play{position:absolute;left:max(env(safe-area-inset-left),calc((100% - var(--viewer-frame-width,100%)) / 2 + 4px));bottom:max(env(safe-area-inset-bottom),calc(var(--viewer-frame-bottom,8px) + 12px))}
 .carousel-viewer-switch button{flex:0 0 32px;width:36px;height:32px;font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums}
 .carousel-viewer-switch button[aria-current="true"]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .viewer-icon:hover,.carousel-viewer-switch button:hover{background:#0003}
@@ -40,4 +43,3 @@
 
 .viewer-progress-row[data-seekable] #viewer-progress{pointer-events:auto}
 #viewer-progress:focus-visible{outline:1px solid #fff;outline-offset:1px}
-.viewer-chrome[data-visible] .carousel-viewer-switch button{pointer-events:auto}

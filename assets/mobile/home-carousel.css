@@ -17,13 +17,17 @@
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
   .hero #pause-slides{display:none}
   .hero .hero-bottom{justify-content:start}
+  .hero .carousel-pagination{gap:1px}
   .hero .carousel-tools{gap:1px}
-  .hero .carousel-page{position:relative;border:0;background:transparent;color:#fffd;font-size:12px;font-weight:550;text-shadow:0 1px 3px #000}
+  .hero .carousel-page{position:relative;width:28px;border:0;background:transparent;color:#fffd;font-size:12px;font-weight:550;text-shadow:0 1px 3px #000}
   .hero .carousel-page::before{content:"";position:absolute;top:50%;left:50%;width:18px;height:18px;transform:translate(-50%,-50%);border:1px solid #fffb;border-radius:50%;box-shadow:0 1px 3px #0007;pointer-events:none}
   .hero .carousel-page[aria-current="true"]{background:transparent;color:#fff;font-weight:700}
   .hero .carousel-page[aria-current="true"]::before{border-color:#fff;border-width:1.5px}
   .hero .carousel-sound,.hero .carousel-expand,.hero .carousel-sound:hover,.hero .carousel-sound[aria-pressed="true"]{border:0;background:transparent;color:#fff}
   .hero .carousel-tools svg{width:20px;height:20px;stroke-width:1.6;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #0009)}
+  /* Move only the drawings so the adjacent media controls keep their full tap areas. */
+  .hero .carousel-sound-mobile{transform:translateX(7px)}
+  .hero .carousel-expand svg{transform:translateX(-7px)}
   .hero .carousel-sound-desktop,.hero .carousel-sound-mobile-on{display:none}
   .hero .carousel-sound-mobile,.hero .carousel-sound[aria-pressed="true"] .carousel-sound-mobile-on{display:inline}
   .hero .carousel-sound[aria-pressed="true"] .carousel-sound-mobile-muted{display:none}

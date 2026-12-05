@@ -111,6 +111,7 @@
     const video = slideVideos[next];
     if (next !== state.slide && video && video.currentTime > 0) video.currentTime = 0;
     state.slide = next;
+    if (soundButton) soundButton.hidden = !video;
     slides.forEach((slide, i) => {
       slide.classList.toggle('is-active', i === state.slide);
       slide.setAttribute('aria-hidden', String(i !== state.slide));
@@ -265,7 +266,6 @@
   $('#pause-slides').addEventListener('click', () => { state.paused = !state.paused; updatePauseButton(); startCarousel(); });
   if (soundButton) {
     setCarouselSound(false);
-    soundButton.hidden = false;
     soundButton.addEventListener('click', () => {
       setCarouselSound(!state.soundOn);
       const video = slideVideos[state.slide];

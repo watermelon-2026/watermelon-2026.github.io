@@ -48,3 +48,6 @@ dialog{padding:0;border:0;color:var(--ink);max-height:calc(100svh - 60px)}dialog
 .carousel-sound:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .carousel-sound .sound-wave,.carousel-sound[aria-pressed="true"] .sound-slash{display:none}
 .carousel-sound[aria-pressed="true"] .sound-wave{display:inline}
+
+/* Preserve the adjacent controls' positions while the sound toggle is hidden. */
+.carousel-sound[hidden]{display:block;visibility:hidden;flex:0 0 44px;width:44px;height:44px;padding:0;pointer-events:none}

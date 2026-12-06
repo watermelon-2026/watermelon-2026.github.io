@@ -1,59 +1,56 @@
 @charset "UTF-8";
 @font-face{
-  font-family:"LYC Index Serif";
-  src:url("assets/fonts/index-serif-sc.woff2") format("woff2");
-  font-weight:500;
+  font-family:"Fraunces Site";
+  src:url("assets/fonts/site-fraunces.woff2") format("woff2");
+  font-weight:400 800;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
-  font-family:"LYC Quote Kai";
-  src:url("assets/fonts/quote-kai-sc.woff2") format("woff2");
-  font-weight:400;
-  font-style:normal;
-  font-display:swap;
-}
-@font-face{
-  font-family:"Fraunces Index";
-  src:url("assets/fonts/fraunces-index.woff2") format("woff2");
-  font-weight:500;
-  font-style:normal;
-  font-display:swap;
-}
-@font-face{
-  font-family:"Fraunces Quote";
-  src:url("assets/fonts/fraunces-quote-italic.woff2") format("woff2");
+  font-family:"Fraunces Site";
+  src:url("assets/fonts/site-fraunces-italic.woff2") format("woff2");
   font-weight:450;
   font-style:italic;
   font-display:swap;
 }
 @font-face{
-  font-family:"Manrope Index";
-  src:url("assets/fonts/manrope-index.woff2") format("woff2");
+  font-family:"Manrope Site";
+  src:url("assets/fonts/site-manrope.woff2") format("woff2");
+  font-weight:400 800;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"LYC Site Sans SC";
+  src:url("assets/fonts/site-sans-sc-home.woff2") format("woff2");
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+  unicode-range:U+3001-3002,U+4E00,U+4E0A-4E0B,U+4E0D-4E0E,U+4E16,U+4E1C,U+4E2A,U+4E2D,U+4E3A-4E3B,U+4E48,U+4E5F,U+4E86,U+4E8B,U+4E8E,U+4E9B,U+4EBA,U+4EC0,U+4ECE,U+4EE5,U+4EEC,U+4EF6,U+4F1A,U+4FDD,U+505A,U+505C,U+50CF,U+5145,U+5165,U+5168,U+5173,U+5185,U+518D,U+51E0,U+51FA,U+5207,U+522B,U+5230,U+523B,U+524D,U+5305,U+5386,U+53BB,U+53CA,U+53D1,U+53EA,U+53EF,U+540E,U+542F,U+5546,U+559C,U+55E8,U+56DE,U+56FE,U+5728,U+5730,U+573A,U+57CE,U+58F0,U+591C,U+591F,U+592A,U+5956,U+59CB,U+5B57-5B58,U+5B66,U+5B8C,U+5B9E,U+5BB9,U+5BFC,U+5C0F,U+5C31,U+5C4F,U+5C71,U+5DF1-5DF2,U+5E02,U+5E1C,U+5E55,U+5E94,U+5EAD,U+5F00,U+5F20,U+5F39,U+5F55,U+5F71,U+5F80,U+5F85,U+5F92,U+5FEB,U+600E,U+60C5,U+60F3,U+610F,U+6162,U+6210-6211,U+6253,U+6295,U+6298,U+62E9,U+6362,U+63A7,U+64AD,U+6536,U+653E,U+6545,U+6570,U+6587,U+65B9,U+65D7,U+65F6,U+660E,U+662F,U+663E,U+6682,U+66F4,U+6709,U+675F,U+6761,U+6765,U+67E5,U+6837,U+68C0,U+6B22,U+6B63-6B65,U+6BB5,U+6C38,U+6CA1,U+6CD5,U+6D3B,U+6F14,U+70B9,U+7247,U+73B0,U+751F,U+7528,U+754C,U+7559,U+767D,U+7684,U+771F,U+773C,U+7740,U+77E5,U+786E,U+793A,U+7A0D,U+7A7A,U+7AD9,U+7B26,U+7B2C,U+7BB1,U+7CFB,U+7E41,U+7ECF,U+7ED3,U+7ED9,U+7EDC,U+7F29,U+7F51,U+8054,U+80CC,U+8111,U+811A,U+817E,U+81EA,U+81F3,U+821E,U+822A,U+85CF,U+8865,U+8868,U+897F,U+89C6,U+8BA4,U+8BB0,U+8BBA,U+8BC6,U+8BD5,U+8BE5,U+8BF7,U+8BFB,U+8D70,U+8D85,U+8DEF,U+8E48,U+8E66,U+8F6E,U+8F93,U+8FC7,U+8FD4,U+8FD8-8FD9,U+8FDB,U+9001,U+9009,U+9053,U+90AE,U+914D,U+91CC,U+91CE,U+91D1,U+95ED,U+95F4,U+9636,U+9690,U+9759,U+97F3,U+9875,U+9891,U+9996,U+FF0C;
+}
+@font-face{
+  font-family:"LYC Site Sans SC";
+  src:url("assets/fonts/site-sans-sc-pages.woff2") format("woff2");
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+  unicode-range:U+300A-300B,U+4E07,U+4E09,U+4E13-4E14,U+4E1A,U+4E24-4E25,U+4E30,U+4E3E,U+4E45,U+4E49,U+4E4B,U+4E4E,U+4E60,U+4E66,U+4E88,U+4E8C,U+4E91-4E92,U+4EA4,U+4EA7,U+4EAE,U+4EC5,U+4ECB,U+4ECD,U+4ED6,U+4EE3,U+4EF7,U+4EFB,U+4EFD,U+4EFF,U+4F01,U+4F17-4F18,U+4F20,U+4F3C,U+4F46,U+4F4D-4F4F,U+4F53,U+4F55,U+4F59,U+4F5B-4F5C,U+4F60,U+4F7F,U+4F9D,U+4FB5,U+4FD7,U+4FE1,U+4FEE,U+5012,U+5019,U+501F,U+503C,U+507F,U+5141,U+5143-5144,U+5148-5149,U+514D,U+516C-516D,U+5171,U+5174,U+5176-5177,U+5199,U+51A0,U+51B0,U+51B2-51B3,U+51B7,U+51C6,U+51CF,U+51FB,U+5206,U+5212,U+5217,U+521B,U+521D,U+5224,U+5236,U+523A,U+529B,U+529E-52A1,U+52A8-52AA,U+52B1-52B2,U+52C7,U+52DF,U+5316,U+533A,U+5343,U+5355,U+5370,U+5373-5374,U+538B,U+539F,U+53A2,U+53C8,U+53CD,U+53D7-53D8,U+53E3,U+53E5-53E6,U+53F0,U+53F3,U+53F7,U+540C-540D,U+5411,U+5413,U+5417,U+5426-5427,U+542B-542C,U+5438,U+544A,U+5458,U+547D,U+548C,U+54C8,U+54CD,U+54EA,U+54FA,U+5531,U+5584,U+558A,U+563B,U+56DB,U+56E0,U+56F0,U+56F4,U+56FD,U+571F,U+575A,U+5883,U+5899,U+589E,U+58E4,U+58EB,U+5904,U+5907,U+590D,U+5916,U+591A,U+5927,U+5929,U+5934,U+593A,U+5979,U+597D,U+5982-5983,U+59B9,U+59D0,U+59D4,U+5A07,U+5A49,U+5B50,U+5B64,U+5B69,U+5B83,U+5B88,U+5B8F,U+5B9A,U+5BA3,U+5BB6,U+5BCC,U+5BF9,U+5BFB,U+5C01,U+5C06,U+5C0A,U+5C11,U+5C1A,U+5C1D,U+5C3A,U+5C3D-5C3E,U+5C42,U+5C4A,U+5C55,U+5C5E,U+5C65,U+5C81,U+5DDE,U+5DE5-5DE6,U+5DF4,U+5E03,U+5E08,U+5E0C,U+5E26,U+5E2E,U+5E38,U+5E72-5E74,U+5E76,U+5E7F,U+5E86,U+5E8F,U+5E95,U+5EA6,U+5EF6,U+5EFA,U+5F02,U+5F0F,U+5F15,U+5F1F,U+5F31,U+5F3A,U+5F52-5F53,U+5F62,U+5F69,U+5F81,U+5F88,U+5F97,U+5FAE,U+5FC3,U+5FC5,U+5FD7-5FD8,U+5FF5,U+6000-6001,U+6015,U+601C-601D,U+6027,U+603B,U+6069,U+6070,U+6089,U+60AF,U+60DC,U+60EF,U+611F,U+613F,U+61C2,U+6216,U+622A,U+6240,U+624B,U+624D-624E,U+6258,U+626C,U+627E-627F,U+628A,U+62A4,U+62B5,U+62BD,U+62C5,U+62D4,U+62E5,U+62E7,U+62EC,U+62FC,U+62FF,U+6301,U+6307,U+6323,U+6350,U+6388,U+6392,U+63A2,U+63A5,U+63A8,U+63D0,U+63E1,U+6446,U+6478,U+6492,U+6525,U+652F,U+6539,U+6559,U+6562,U+656C,U+6574,U+6599,U+65AD,U+65B0,U+65BD,U+65E0,U+65E2,U+65E5,U+65E9,U+65F7,U+6613,U+661F,U+666E,U+6670,U+6696,U+66B4,U+66FE-6700,U+6708,U+670D,U+671B,U+671F,U+672A,U+672C,U+6734,U+673A,U+674E,U+6751,U+6768,U+677E,U+6784,U+6797,U+679C,U+67B6,U+67D0,U+6807,U+6811,U+6821,U+6842,U+6846,U+6848,U+68A6,U+68EE,U+695A,U+6982,U+6B21,U+6B62,U+6B7B,U+6BCD,U+6BCF,U+6BD4,U+6BEB,U+6C11,U+6C14,U+6C34,U+6C47,U+6C57,U+6C6A,U+6CBB,U+6CDB,U+6D41,U+6D4E,U+6D6E,U+6D77,U+6DF1,U+6DFB,U+6E05,U+6E29,U+6E90,U+6EE1,U+6F02,U+6F20,U+6F2B,U+706B,U+70AB,U+70ED,U+7126,U+7136,U+7167,U+719F,U+71CE,U+7231,U+7236,U+7269,U+7279,U+72B9,U+72E0,U+72EC,U+732E,U+738B,U+73AF,U+73CD,U+7406,U+742A,U+7476,U+751A,U+7531,U+7533,U+7591,U+75DB,U+767E,U+76EE,U+76F4,U+76F8,U+7701,U+770B,U+7814,U+7834,U+7855,U+793E,U+795E,U+79BB,U+79C0-79C1,U+79CD,U+79D1,U+79F0,U+7A00,U+7A0B,U+7A3F,U+7A76-7A77,U+7ACB,U+7ADE-7AE0,U+7B14,U+7B49,U+7B51,U+7B54,U+7B79,U+7B7E,U+7B80,U+7B97,U+7BC7,U+7CBE,U+7D20,U+7D22,U+7EA6-7EA7,U+7EBF,U+7EC8,U+7EDD,U+7EDF,U+7EE7,U+7EE9,U+7EED,U+7F16,U+7F6E,U+7FA4,U+8000-8001,U+8003,U+8005,U+800C,U+805A,U+80AF,U+80B2,U+80FD,U+81F4,U+820D,U+8272-8273,U+82B1,U+82E6,U+8303,U+832B,U+8349,U+8352,U+8363,U+83B7,U+843D,U+84DD,U+867D,U+8680,U+8715,U+884C,U+8854,U+8861,U+88AB,U+88C5,U+8981,U+89C1,U+89C4,U+89C9,U+89E3,U+89E6,U+8A00,U+8A89,U+8BA1,U+8BA9,U+8BAE,U+8BB8,U+8BBE-8BBF,U+8BC1,U+8BC4,U+8BC9,U+8BCD,U+8BDA,U+8BDD,U+8BE6,U+8BED,U+8BEF,U+8BF4,U+8BFE,U+8C03,U+8C08,U+8C22,U+8C37,U+8C61,U+8D1F,U+8D21-8D23,U+8D28,U+8D2B,U+8D35,U+8D44,U+8D5B,U+8D5E,U+8D75,U+8D77,U+8D8A,U+8DB3,U+8DCC,U+8DF3,U+8EAB,U+8F68,U+8F6C,U+8F7B,U+8F7D,U+8F83,U+8F88,U+8F9B,U+8FA8,U+8FB9,U+8FBE,U+8FC5,U+8FD0-8FD1,U+8FDC,U+8FED,U+8FF7,U+8FFD,U+9000,U+9012,U+9014,U+901A,U+901F,U+9038,U+9047,U+90A3,U+90D1,U+90E8,U+90FD,U+9192,U+91CA,U+91CD,U+91CF,U+94B1,U+9501,U+9519-951A,U+952E,U+9547,U+955C,U+957F,U+95EE,U+9614,U+9632,U+9648,U+9650,U+9662,U+966A,U+968F,U+96BE,U+96EA,U+9700,U+971E,U+9732,U+975E,U+9762,U+9769,U+97E9,U+9876,U+9879-987A,U+9881,U+9896-9898,U+989D,U+98CE,U+98D8,U+9970,U+9AD8,U+9B44,U+9EC4,U+9F13,U+FF08-FF09,U+FF1A-FF1B,U+FF1F;
+}
+@font-face{
+  font-family:"LYC Site Serif SC";
+  src:url("assets/fonts/site-serif-sc.woff2") format("woff2");
   font-weight:500;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
-  font-family:"Fraunces Brand";
-  src:url("assets/fonts/fraunces-brand.woff2") format("woff2");
-  font-weight:650;
-  font-display:swap;
-}
-@font-face{
-  font-family:"Manrope Brand";
-  src:url("assets/fonts/manrope-brand.woff2") format("woff2");
-  font-weight:600;
-  font-display:swap;
-}
-@font-face{
-  font-family:"ZCOOL XiaoWei Nav";
-  src:url("assets/fonts/zcool-xiaowei-nav.woff2") format("woff2");
+  font-family:"LYC Site Kai SC";
+  src:url("assets/fonts/site-kai-sc.woff2") format("woff2");
   font-weight:400;
   font-style:normal;
   font-display:swap;
 }
-:root{--canvas:#F5F3EE;--paper:#FBFAF7;--ink:#171716;--secondary:#6F6D68;--quiet:#9A9790;--line:#D9D5CC;--signature:#BF0928;--sans:"Inter","Noto Sans SC","Source Han Sans SC","思源黑体","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--gutter:clamp(24px,5vw,80px)}
+:root{--canvas:#F5F3EE;--paper:#FBFAF7;--ink:#171716;--secondary:#6F6D68;--quiet:#9A9790;--line:#D9D5CC;--signature:#BF0928;--sans:"Manrope Site","LYC Site Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Fraunces Site","LYC Site Serif SC","Songti SC",Georgia,serif;--gutter:clamp(24px,5vw,80px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.9 var(--sans);-webkit-font-smoothing:antialiased}body.menu-open,body.modal-open{overflow:hidden}[hidden]{display:none!important}button,input{font:inherit}button{border:0;background:none;color:inherit;cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--signature);outline-offset:6px}p,h1,h2,h3,figure{margin:0}img{display:block;max-width:100%;height:auto}::selection{background:#e4c3c6;color:var(--ink)}.reading-wrap{width:min(1040px,calc(100% - var(--gutter)*2));margin-inline:auto}.wide-wrap{width:min(1200px,calc(100% - var(--gutter)*2));margin-inline:auto}.section-index,.window-index,.feature-index{font:500 11px/1.5 var(--sans);letter-spacing:.13em}.section-index{color:var(--signature)}.window-index{color:var(--secondary)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.skip-link{position:fixed;top:-100px;left:24px;z-index:300;background:var(--paper);padding:10px 18px;font-size:14px}.skip-link:focus{top:12px}
 /* Header dimensions and type follow the supplied homepage reference. */
 :root{--header-gutter:40px}
@@ -61,7 +58,8 @@
   --header-text:#fff;
   --header-muted:rgba(255,255,255,.85);
   --header-glow:0 1px 4px rgba(0,0,0,.5);
-  --header-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --header-sans:var(--sans);
+  --nav-size:clamp(18px,1.5vw,21px);
   position:fixed;
   inset:0 0 auto;
   z-index:100;
@@ -98,12 +96,18 @@
 .brand-image-red,.has-scrolled .brand-image-white,.menu-open .brand-image-white{display:none}
 .has-scrolled .brand-image-red,.menu-open .brand-image-red{display:block}
 .brand-copy,.brand-name,.brand-tagline{display:block;white-space:nowrap}
-.brand-name{font:650 24px/1.3 "Fraunces Brand",var(--serif);letter-spacing:.02em}
-.brand-tagline{margin-top:1px;color:var(--header-muted);font:600 13px/1.4 "Manrope Brand",var(--header-sans);letter-spacing:.06em}
-/* Give the desktop wordmark more presence without changing the touch layout. */
+.brand-name{font:650 24px/1.3 var(--serif);letter-spacing:.02em}
+.brand-tagline{margin-top:1px;color:var(--header-muted);font:600 13px/1.4 var(--header-sans);letter-spacing:.06em}
+/* Align the logo's ink top with the navigation text on desktop.
+   Bottom padding leaves the navigation vertically where it was, while the fixed
+   header still fully covers the now-lower wordmark in its scrolled state. */
 @media (min-width:981px) and (hover:hover) and (pointer:fine){
-  .brand{transform:translateY(4px)}
-  .brand-mark{--brand-size:clamp(51px,4.1vw,58px);flex-basis:var(--brand-size);width:var(--brand-size);height:var(--brand-size)}
+  .site-header{height:98px;padding-bottom:18px}
+  .site-header.has-scrolled{height:88px}
+  .brand{--brand-size:clamp(51px,4.1vw,58px);transform:translateY(calc((var(--brand-size) - var(--nav-size)) / 2 + var(--brand-ink-offset,1px)))}
+  html:lang(zh) .brand{--brand-ink-offset:-1px}
+  .brand-copy{transform:translateY(-4px)}
+  .brand-mark{flex-basis:var(--brand-size);width:var(--brand-size);height:var(--brand-size)}
   .brand-name{font-size:clamp(25px,2.08vw,30px)}
   .brand-tagline{font-size:clamp(14px,1.12vw,16px)}
 }
@@ -119,7 +123,7 @@
 .main-nav a{
   padding:4px 0;
   white-space:nowrap;
-  font:400 clamp(18px,1.5vw,21px)/1.4 "ZCOOL XiaoWei Nav",var(--serif);
+  font:500 var(--nav-size)/1.4 var(--serif);
   letter-spacing:.045em;
   text-shadow:0 1px 4px rgba(0,0,0,.6);
   transition:color .3s,text-shadow .3s;
@@ -143,7 +147,8 @@ html[lang="en"] .language-icon-zh{display:inline}
 .menu-button{display:none}
 .site-header :focus-visible{outline-color:currentColor}
 @media (min-width:981px) and (max-width:1100px){
-  .site-header{padding-inline:clamp(22px,2.65vw,30px);gap:14px}
+  .site-header{--nav-size:clamp(16px,1.6vw,18px);padding-inline:clamp(21px,2.2vw,24px);gap:12px}
+  .main-nav a{letter-spacing:.015em}
   .main-nav{gap:clamp(12px,calc(8vw - 66px),19px)}
 }
 @media (max-width:980px){
@@ -352,27 +357,20 @@ dialog{padding:0;border:0;color:var(--ink);max-height:calc(100svh - 60px)}dialog
   .danmaku-line{left:12px;animation:none;overflow:hidden;text-overflow:ellipsis}
 }
 
-/* Editorial type is scoped to the homepage index and pull quote. */
-.explore-section .index-copy strong{
-  font-family:"LYC Index Serif",var(--serif);
-  font-weight:500;
-  letter-spacing:.025em;
+/* The same roles apply across every route, not just the home page. */
+:where(h1,h2,h3,h4,h5,h6,.index-copy strong,.work-copy strong,.pub-title,.live-line,.project-title){
+  font-family:var(--serif);
 }
-html:lang(en) .explore-section .index-copy strong{
-  font-family:"Fraunces Index",Georgia,serif;
-  letter-spacing:-.015em;
-}
-.explore-section :is(.index-copy>span,.index-number,.section-index){
-  font-family:"Manrope Index",var(--sans);
-  font-weight:500;
-}
+.explore-section .index-copy strong{font-weight:500;letter-spacing:.025em}
+html:lang(en) .explore-section .index-copy strong{letter-spacing:-.015em}
+.explore-section :is(.index-copy>span,.index-number,.section-index){font-weight:500}
 .explore-section .index-copy>span{color:#5c5954}
-.reflective-pause p{
-  font-family:"LYC Quote Kai","Kaiti SC",KaiTi,var(--serif);
+:is(.reflective-pause p,.essay-closing,.recognition-line,.scho-quote,.essay-beat,blockquote){
+  font-family:"LYC Site Kai SC","Kaiti SC",KaiTi,var(--serif);
   letter-spacing:.028em;
 }
-html:lang(en) .reflective-pause p{
-  font-family:"Fraunces Quote",Georgia,serif;
+html:lang(en) :is(.reflective-pause p,.essay-closing,.recognition-line,.scho-quote,.essay-beat,blockquote){
+  font-family:var(--serif);
   font-style:italic;
   font-weight:450;
   letter-spacing:-.015em;

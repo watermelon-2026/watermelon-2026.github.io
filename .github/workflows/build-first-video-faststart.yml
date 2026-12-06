@@ -1,0 +1,40 @@
+name: Build first video fast-start copy
+on:
+  push:
+    branches: [build/first-video-faststart]
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rewrap original video without re-encoding
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          src=assets/carousel/banner1.mp4
+          out="$RUNNER_TEMP/banner1-faststart.mp4"
+          echo 'd9ac51ee0602b2ba73df8850200f8b0ed706727a3a59b25bdb51df7000f2b485  assets/carousel/banner1.mp4' | sha256sum -c -
+          ffmpeg -v error -i "$src" -map 0 -c copy -movflags +faststart "$out"
+          diff <(ffmpeg -v error -i "$src" -map 0 -c copy -f streamhash -hash sha256 -) <(ffmpeg -v error -i "$out" -map 0 -c copy -f streamhash -hash sha256 -)
+          test "$(dd if="$out" bs=1 skip=36 count=4 status=none)" = moov
+          sha256sum "$out"
+      - name: Store verified video blob in this repository
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/banner1-faststart.mp4"
+          python3 -c 'import base64,json,sys; print(json.dumps({"encoding":"base64","content":base64.b64encode(open(sys.argv[1],"rb").read()).decode()}))' "$out" |
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq .sha > "$RUNNER_TEMP/faststart-sha"
+          test "$(git hash-object "$out")" = "$(cat "$RUNNER_TEMP/faststart-sha")"
+          echo "FASTSTART_BLOB=$(cat "$RUNNER_TEMP/faststart-sha")"

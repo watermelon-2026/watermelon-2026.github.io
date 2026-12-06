@@ -146,16 +146,8 @@
 .main-nav a:hover{text-shadow:0 1px 6px rgba(0,0,0,.5)}
 /* Keep the current destination distinct from a temporary hover. */
 .main-nav a[aria-current="page"]{color:var(--header-current)}
-.main-nav a[aria-current="page"]::after{
-  content:"";
-  position:absolute;
-  inset:auto 0 0;
-  height:2px;
-  border-radius:2px;
-  background:currentColor;
-}
 @media (forced-colors:active){
-  .main-nav a[aria-current="page"]::after{background:Highlight;forced-color-adjust:none}
+  .main-nav a[aria-current="page"]{color:Highlight;forced-color-adjust:none}
 }
 .has-scrolled .main-nav a,.menu-open .main-nav a{text-shadow:none}
 .has-scrolled .main-nav a:not([aria-current="page"]):hover,.menu-open .main-nav a:not([aria-current="page"]):hover{color:var(--secondary)}
@@ -205,7 +197,6 @@ html[lang="en"] .language-icon-zh{display:inline}
     gap:0;
   }
   .main-nav a{padding:16px 0;border-bottom:1px solid var(--line);font-size:28px;text-shadow:none}
-  .main-nav a[aria-current="page"]::after{right:auto;bottom:8px;width:1.4em}
   .main-nav a:last-child{border-bottom:0}
   .menu-open .main-nav{display:flex}
   .menu-open .site-header{background:var(--canvas);box-shadow:none;backdrop-filter:none}

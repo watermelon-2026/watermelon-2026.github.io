@@ -44,6 +44,12 @@
     let lane = 0;
     let activeEpoch = 0;
 
+    function setComposerOpen(open) {
+      form.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) input.focus();
+    }
+
     function render(comment) {
       if (seen.has(comment.id) || layer.childElementCount >= 12) return;
       const line = document.createElement('span');
@@ -90,8 +96,7 @@
       status.textContent = '';
       toggle.hidden = !video;
       if (!video) {
-        form.hidden = true;
-        toggle.setAttribute('aria-expanded', 'false');
+        setComposerOpen(false);
         input.value = '';
         return;
       }
@@ -100,11 +105,14 @@
       onTime();
     }
 
-    toggle.addEventListener('click', () => {
-      form.hidden = !form.hidden;
-      toggle.setAttribute('aria-expanded', String(!form.hidden));
-      if (!form.hidden) input.focus();
-    });
+    toggle.addEventListener('click', () => setComposerOpen(form.hidden));
+    if (prefix === 'carousel') {
+      document.addEventListener('click', event => {
+        if (form.hidden) return;
+        const path = event.composedPath();
+        if (!path.includes(form) && !path.includes(toggle)) setComposerOpen(false);
+      }, { capture: true });
+    }
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (!video || video !== activeVideo() || submit.disabled) return;

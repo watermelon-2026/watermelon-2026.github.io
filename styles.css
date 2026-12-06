@@ -159,6 +159,7 @@ dialog{padding:0;border:0;color:var(--ink);max-height:calc(100svh - 60px)}dialog
 .danmaku-form input{width:100%;min-width:0;border:1px solid #aaa;border-radius:8px;padding:7px;background:#0006;color:#fff;font:16px var(--sans)}
 .danmaku-form button[type="submit"]{min-height:36px;padding:0 10px;border:1px solid #aaa;border-radius:8px;background:transparent;color:#fff}
 .danmaku-form small{grid-column:1 / -1;color:#fff;font-size:11px}
+.danmaku-form [role="status"]:empty{position:absolute}
 @media(prefers-reduced-motion:reduce){
   .danmaku-line{left:12px;animation:none;overflow:hidden;text-overflow:ellipsis}
 }

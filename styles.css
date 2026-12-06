@@ -72,7 +72,7 @@
 :is(.has-scrolled,.menu-open) :is(.header-email,.language-toggle) svg{filter:none}
 .language-toggle{border-radius:5px}
 /* Put the current language first in the shared switch icon. */
-html[lang="en"] .language-icon-en{transform:translate(-10.55px,-13.3px)}
+html[lang="en"] .language-icon-en{transform:translate(-8.55px,-13.8px)}
 html[lang="en"] .language-icon-zh{transform:translate(10.55px,13.3px)}
 .language-toggle:hover{background:#fff2}
 .has-scrolled .language-toggle:hover,.menu-open .language-toggle:hover{background:#1717160d}

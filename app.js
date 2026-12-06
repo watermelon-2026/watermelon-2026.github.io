@@ -368,7 +368,7 @@
     if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateScroll); }
   }, { passive: true });
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 760 && state.menu) setMenu(false);
+    if (window.innerWidth > 980 && state.menu) setMenu(false);
     updateScroll();
   });
   document.addEventListener('visibilitychange', startCarousel);

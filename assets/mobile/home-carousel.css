@@ -15,7 +15,7 @@
   .site-header.has-scrolled .brand-image{width:29px;height:29px}
 }
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
-  .hero #pause-slides{display:none}
+  .hero #pause-slides,.site-footer #replay-intro{display:none}
   .hero{--pager-hit-width:28px;--pager-ring-diameter:20px}
   /* The visible logo begins .18px inside its 33px image; line up the visible ring, not the tap box. */
   .hero .hero-bottom{left:calc(var(--gutter) + .18px - (var(--pager-hit-width) - var(--pager-ring-diameter)) / 2);justify-content:start}

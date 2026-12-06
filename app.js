@@ -6,6 +6,7 @@
   const routes = ['home', 'about', 'experience', 'things', 'recognition', 'scholarship'];
   const titles = { about: '关于我', experience: '我的经历', things: '我做过的事', recognition: '一些过往的认可', scholarship: '永超奖学金' };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phoneLayout = window.matchMedia('(max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse)');
   const state = { route: 'home', slide: 0, soundOn: false, paused: motion.matches, intro: false, menu: false };
   const header = $('#header');
   const main = $('#main');
@@ -39,6 +40,7 @@
   let fullscreen = null;
   const menu = $('#menu');
   let carouselTimer = null;
+  let initializing = true;
   let whiteAnimation = null;
   let brandAnimation = null;
   let scrollPending = false;
@@ -102,7 +104,7 @@
     carouselTimer = window.setTimeout(() => showSlide(state.slide + 1), delay);
   }
   function startCarousel() {
-    if (fullscreen) return;
+    if (fullscreen || initializing) return;
     stopCarousel();
     if (state.paused || state.intro || state.route !== 'home' || document.hidden) return;
     const video = slideVideos[state.slide];
@@ -415,6 +417,7 @@
   });
   skip.addEventListener('click', finishIntro);
   $('#replay-intro').addEventListener('click', () => {
+    if (phoneLayout.matches) return;
     if (window.location.hash !== '#home') history.pushState(null, '', '#home');
     renderRoute('home');
     requestAnimationFrame(playIntro);
@@ -451,5 +454,14 @@
   readHash();
   showSlide(0);
   updatePauseButton();
-  if (state.route === 'home' && !hasSeenIntro() && !['#intro', '#hello'].includes(window.location.hash)) playIntro();
+  initializing = false;
+  if (state.route === 'home' && phoneLayout.matches && !state.paused && !navigator.connection?.saveData && !document.hidden) {
+    const firstVideo = slideVideos[state.slide];
+    if (firstVideo) firstVideo.preload = 'auto';
+  }
+  if (state.route === 'home' && !phoneLayout.matches && !hasSeenIntro() && !['#intro', '#hello'].includes(window.location.hash)) {
+    playIntro();
+  } else {
+    startCarousel();
+  }
 })();

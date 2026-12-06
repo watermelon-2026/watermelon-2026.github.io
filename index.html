@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026120607">
+  <meta name="personal-site-version" content="2026120608">
   <meta name="theme-color" content="#F5F3EE">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
   <meta property="og:title" content="YongChao Space">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400..800&amp;family=Noto+Serif+SC:wght@400..800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026120607">
+  <link rel="stylesheet" href="styles.css?v=2026120608">
   <link rel="stylesheet" href="assets/mobile/player.css?v=2026120604">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120606">
   <script src="assets/languages/en.js?v=2026120606" defer></script>
@@ -103,8 +103,11 @@
       <button type="button" id="site-language-toggle" class="language-toggle" aria-label="Switch to English" title="Switch to English" lang="en" hidden>
         <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M16 2.9a13.1 13.1 0 0 1 12.8 15.9M16 29.1A13.1 13.1 0 0 1 3.2 13.2" stroke-width="2.2"/>
-          <rect x="5.9" y="5.8" width="9.2" height="5.4" rx=".9" stroke-width="1.9"/>
-          <path d="M10.5 3.4v11.2M20.1 18.6h-5.7v8h5.7m-5.7-4h4.7m3.7 4v-5.4m0 1.9c0-2.6 4.5-2.6 4.5 0v3.5" stroke-width="1.9"/>
+          <g class="language-icon-zh" stroke-width="1.9">
+            <rect x="5.9" y="5.8" width="9.2" height="5.4" rx=".9"/>
+            <path d="M10.5 3.4v11.2"/>
+          </g>
+          <path class="language-icon-en" d="M20.1 18.6h-5.7v8h5.7m-5.7-4h4.7m3.7 4v-5.4m0 1.9c0-2.6 4.5-2.6 4.5 0v3.5" stroke-width="1.9"/>
         </svg>
       </button>
       <a class="header-email" href="mailto:lycgosh@stu.xmu.edu.cn" aria-label="联系邮箱" title="联系邮箱">

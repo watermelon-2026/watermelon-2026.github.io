@@ -45,7 +45,7 @@
 .has-scrolled .brand-image-red,.menu-open .brand-image-red{display:block}
 .brand-copy,.brand-name,.brand-tagline{display:block;white-space:nowrap}
 .brand-name{font:800 24px/1.3 var(--serif);letter-spacing:.02em}
-.brand-tagline{margin-top:1px;color:var(--header-muted);font:500 10px/1.5 var(--header-sans);letter-spacing:.06em}
+.brand-tagline{margin-top:1px;color:var(--header-muted);font:500 13px/1.4 var(--header-sans);letter-spacing:.06em}
 .main-nav{
   display:flex;
   flex-wrap:wrap;
@@ -67,21 +67,13 @@
 .has-scrolled .main-nav a,.menu-open .main-nav a{text-shadow:none}
 .has-scrolled .main-nav a:hover,.menu-open .main-nav a[aria-current=page]{color:var(--signature)}
 .header-tools{position:relative;z-index:2;display:flex;flex:none;align-items:center;gap:12px}
-.header-email,.language-toggle{display:grid;place-items:center}
-.header-email{width:36px;height:40px}
-.header-email svg{filter:drop-shadow(0 1px 3px #0008)}
-.has-scrolled .header-email svg,.menu-open .header-email svg{filter:none}
-.language-toggle{
-  min-height:30px;
-  padding:3px 8px;
-  border:1px solid currentColor;
-  border-radius:4px;
-  font:600 13px/1.2 var(--header-sans);
-  text-shadow:var(--header-glow);
-}
+.header-email,.language-toggle{display:grid;place-items:center;width:36px;height:40px;padding:0}
+:is(.header-email,.language-toggle) svg{filter:drop-shadow(0 1px 3px #0008)}
+:is(.has-scrolled,.menu-open) :is(.header-email,.language-toggle) svg{filter:none}
+.language-toggle{border-radius:5px}
 .language-toggle:hover{background:#fff2}
 .has-scrolled .language-toggle:hover,.menu-open .language-toggle:hover{background:#1717160d}
-.language-compact,.menu-button{display:none}
+.menu-button{display:none}
 .site-header :focus-visible{outline-color:currentColor}
 @media (max-width:760px){
   :root{--header-gutter:clamp(14px,5vw,20px)}
@@ -89,10 +81,9 @@
   .site-header.has-scrolled{height:66px}
   .brand{flex:0 1 auto;min-width:0;gap:8px}
   .brand-name{font-size:clamp(15px,4.4vw,24px)}
+  .brand-tagline{font-size:12px}
   .header-tools{gap:3px}
-  .language-toggle{width:33px;padding:3px 0}
-  .language-label{display:none}
-  .language-compact{display:inline}
+  .language-toggle{width:33px;height:44px}
   .header-email{width:34px;height:44px}
   .menu-button{display:grid;place-items:center;width:40px;height:44px;padding:0}
   .main-nav{

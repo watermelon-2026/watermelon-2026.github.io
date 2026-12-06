@@ -34,8 +34,6 @@
     track(node.content, value => { node.content = value; });
   }
 
-  const label = button.querySelector('.language-label');
-  const compact = button.querySelector('.language-compact');
   function selectLanguage(next) {
     language = next;
     const useEnglish = language === 'en';
@@ -44,8 +42,6 @@
     button.lang = useEnglish ? 'zh-CN' : 'en';
     button.title = useEnglish ? '切换到中文' : 'Switch to English';
     button.setAttribute('aria-label', button.title);
-    label.textContent = useEnglish ? '中文' : 'English';
-    compact.textContent = useEnglish ? '中' : 'EN';
     document.dispatchEvent(new Event('site-language-change'));
   }
 

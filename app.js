@@ -3,6 +3,7 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const text = window.siteLanguage?.text ?? (phrase => phrase);
   const routes = ['home', 'about', 'experience', 'things', 'recognition', 'scholarship'];
   const titles = { about: '关于我', experience: '我的经历', things: '我做过的事', recognition: '一些过往的认可', scholarship: '永超奖学金' };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,7 +19,6 @@
     button.type = 'button';
     button.className = 'carousel-page';
     button.textContent = String(index + 1);
-    button.setAttribute('aria-label', '切换到第 ' + (index + 1) + ' 张影像');
     button.addEventListener('click', () => showSlide(index));
     return button;
   });
@@ -41,16 +41,13 @@
   const videoLoadTimeout = 12000;
   const videoEndGrace = 5000;
 
-  function applyLocks() {
-    main.inert = state.menu;
-    footer.inert = state.menu;
-  }
-  function closeMenu() {
-    state.menu = false;
-    document.body.classList.remove('menu-open');
-    menu.setAttribute('aria-expanded', 'false');
-    menu.setAttribute('aria-label', '打开导航');
-    applyLocks();
+  function setMenu(open) {
+    state.menu = open;
+    document.body.classList.toggle('menu-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', text(open ? '关闭导航' : '打开导航'));
+    main.inert = open;
+    footer.inert = open;
   }
   function updateScroll() {
     scrollPending = false;
@@ -74,9 +71,12 @@
   function setCarouselSound(enabled) {
     state.soundOn = enabled;
     slideVideos.forEach(video => { if (video) video.muted = !enabled; });
+    syncSoundButton();
+  }
+  function syncSoundButton() {
     if (!soundButton) return;
-    soundButton.setAttribute('aria-pressed', String(enabled));
-    soundButton.title = enabled ? '静音' : '开启声音';
+    soundButton.setAttribute('aria-pressed', String(state.soundOn));
+    soundButton.title = text(state.soundOn ? '静音' : '开启声音');
   }
   function stopCarousel() {
     window.clearTimeout(carouselTimer);
@@ -137,10 +137,10 @@
     const video = view.video;
     const playing = !video.paused && !video.ended;
     viewerPlay.dataset.viewerPlaying = String(playing);
-    viewerPlay.title = playing ? '暂停' : '播放';
+    viewerPlay.title = text(playing ? '暂停' : '播放');
     viewerPlay.setAttribute('aria-label', viewerPlay.title);
     viewerSound.dataset.viewerMuted = String(video.muted);
-    viewerSound.title = video.muted ? '开声' : '静音';
+    viewerSound.title = text(video.muted ? '开声' : '静音');
     viewerSound.setAttribute('aria-label', viewerSound.title);
     const duration = video.duration;
     const canSeek = Number.isFinite(duration) && duration > 0;
@@ -204,6 +204,25 @@
       if (viewer.open) viewer.close(); else finishFullscreen();
     }
   }
+  function updateTitle() {
+    const title = titles[state.route];
+    document.title = title ? text(title) + ' · YongChao Space' : 'YongChao Space';
+  }
+  function updateLanguage() {
+    updateTitle();
+    setMenu(state.menu);
+    syncSoundButton();
+    slideButtons.forEach((button, index) => {
+      button.setAttribute('aria-label', text('切换到第 {number} 张影像').replace('{number}', index + 1));
+    });
+    $$('button', viewerList).forEach((button, index) => {
+      const video = slideVideos[Number(button.dataset.slide)];
+      button.title = text('视频 {number}').replace('{number}', index + 1);
+      button.setAttribute('aria-label', button.title + ' · ' + (video.getAttribute('aria-label') || text('轮播影像')));
+    });
+    syncViewerControls();
+    updateScroll();
+  }
   function renderRoute(route, focus = false) {
     if (!routes.includes(route)) route = 'home';
     state.route = route;
@@ -213,10 +232,10 @@
     $$('.main-nav a').forEach(a => {
       if (a.getAttribute('href') === '#' + activeNav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    closeMenu();
+    setMenu(false);
     $$('dialog[open]').forEach(dialog => dialog.close());
     window.scrollTo({ top: 0, behavior: 'instant' });
-    document.title = titles[route] ? titles[route] + ' · lyc space' : 'lyc space';
+    updateTitle();
     updateScroll();
     startCarousel();
     if (focus) {
@@ -317,9 +336,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = String(++videoNumber);
-      button.title = '视频 ' + videoNumber;
       button.dataset.slide = String(index);
-      button.setAttribute('aria-label', button.title + '：' + (video.getAttribute('aria-label') || '轮播影像'));
       button.addEventListener('click', () => selectViewerVideo(index));
       viewerList.append(button);
       for (const event of ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata', 'durationchange', 'volumechange']) {
@@ -331,17 +348,12 @@
     });
   });
   menu.addEventListener('click', () => {
-    if (state.menu) { closeMenu(); return; }
-    state.menu = true;
-    document.body.classList.add('menu-open');
-    menu.setAttribute('aria-expanded', 'true');
-    menu.setAttribute('aria-label', '关闭导航');
-    applyLocks();
-    $('.main-nav a').focus();
+    setMenu(!state.menu);
+    if (state.menu) $('.main-nav a').focus();
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
-      if (state.menu) { closeMenu(); menu.focus(); }
+      if (state.menu) { setMenu(false); menu.focus(); }
     }
     if (event.key === 'Tab' && state.menu) {
       const focusable = $$('a,button', header).filter(el => el.getClientRects().length);
@@ -356,13 +368,15 @@
     if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateScroll); }
   }, { passive: true });
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 760) closeMenu();
+    if (window.innerWidth > 760 && state.menu) setMenu(false);
     updateScroll();
   });
   document.addEventListener('visibilitychange', startCarousel);
+  document.addEventListener('site-language-change', updateLanguage);
   motion.addEventListener('change', startCarousel);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   readHash();
+  updateLanguage();
   showSlide(0);
   initializing = false;
   startCarousel();

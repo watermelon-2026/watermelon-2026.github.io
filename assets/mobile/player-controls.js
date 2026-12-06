@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const text = window.siteLanguage?.text ?? (phrase => phrase);
   const viewer = document.querySelector('#carousel-viewer');
   const reveal = viewer?.querySelector('#viewer-reveal');
   const chrome = viewer?.querySelector('#viewer-chrome');
@@ -21,7 +22,7 @@
     progressRow.removeAttribute('data-seekable');
     track.tabIndex = -1;
     reveal.setAttribute('aria-expanded', 'false');
-    reveal.setAttribute('aria-label', '显示播放控件');
+    reveal.setAttribute('aria-label', text('显示播放控件'));
   }
   function arm() {
     clearTimeout(timer);
@@ -37,7 +38,7 @@
     progressRow.setAttribute('data-seekable', '');
     track.tabIndex = 0;
     reveal.setAttribute('aria-expanded', 'true');
-    reveal.setAttribute('aria-label', '隐藏播放控件');
+    reveal.setAttribute('aria-label', text('隐藏播放控件'));
     arm();
   }
   function stamp(seconds) {
@@ -94,6 +95,10 @@
   new MutationObserver(() => { seeking = false; hide(); bindVideo(); }).observe(viewer, { attributes:true, attributeFilter:['open'] });
   new MutationObserver(bindVideo).observe(media, { childList:true });
   new MutationObserver(arm).observe(composer, { attributes:true, attributeFilter:['hidden'] });
+  document.addEventListener('site-language-change', () => {
+    const visible = chrome.hasAttribute('data-visible');
+    reveal.setAttribute('aria-label', text(visible ? '隐藏播放控件' : '显示播放控件'));
+  });
   if (typeof ResizeObserver === 'function') new ResizeObserver(layoutFrame).observe(media);
   else window.addEventListener('resize', layoutFrame);
   hide();

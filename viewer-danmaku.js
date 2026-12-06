@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const text = window.siteLanguage?.text ?? (phrase => phrase);
   const setting = document.querySelector('meta[name="danmaku-api"]')?.content.trim();
   if (!setting) return;
   let api;
@@ -118,14 +119,14 @@
       if (!video || video !== activeVideo() || submit.disabled) return;
       const message = input.value.trim();
       if (![...message].length || [...message].length > 80) {
-        status.textContent = '请输入 1 至 80 个字符。';
+        status.textContent = text('请输入 1 至 80 个字符。');
         return;
       }
       const epoch = activeEpoch;
       const key = filename(video);
       const second = secondNow(video);
       submit.disabled = true;
-      status.textContent = '发送中…';
+      status.textContent = text('发送中…');
       const request = new AbortController();
       const timer = setTimeout(() => request.abort(), 8000);
       try {
@@ -141,13 +142,13 @@
         if (!valid(comment)) throw new Error('没有收到保存确认，请稍后检查。');
         frames.delete(key + ':' + frameStart(comment.second));
         if (epoch === activeEpoch) {
-          status.textContent = '已保存';
+          status.textContent = text('已保存');
           if (input.value.trim() === message) input.value = '';
           render(comment);
         }
       } catch (error) {
-        if (epoch === activeEpoch) status.textContent = error.name === 'AbortError' || error instanceof TypeError
-          ? '网络暂不可用，请稍后再试。' : error.message;
+        if (epoch === activeEpoch) status.textContent = text(error.name === 'AbortError' || error instanceof TypeError
+          ? '网络暂不可用，请稍后再试。' : error.message);
       } finally {
         clearTimeout(timer);
         submit.disabled = false;

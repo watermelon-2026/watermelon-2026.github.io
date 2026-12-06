@@ -1,25 +1,17 @@
 /* Phone-specific homepage layout and controls. */
 @media (max-width:760px){
-  .site-header .menu-word{display:none}
   .site-header .menu-bars{display:block;flex:none}
   .site-header .menu-bars path{transform-box:view-box;transform-origin:12px 12px;transition:transform .25s ease,opacity .2s ease}
   .site-header .menu-button[aria-expanded="true"] .menu-bar-top{transform:rotate(45deg) translateY(5.5px)}
   .site-header .menu-button[aria-expanded="true"] .menu-bar-mid{opacity:0}
   .site-header .menu-button[aria-expanded="true"] .menu-bar-bottom{transform:rotate(-45deg) translateY(-5.5px)}
-  .site-header .menu-button{min-width:44px;min-height:44px;justify-content:flex-end}
-}
-@media (max-width:760px), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
-  /* Keep the header logo's home-link hit area while reducing the visible mark. */
-  .site-header .brand-image{position:absolute;top:50%;left:0;width:33px;height:33px;transform:translateY(-50%)}
-  .site-header.has-scrolled .brand-image{width:29px;height:29px}
 }
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
   .hero .carousel-danmaku:not([hidden]),.hero .danmaku-layer,.hero .danmaku-form:not([hidden]){display:none}
-  /* The visible logo begins .18px inside its 33px image; line up the visible ring, not the tap box. */
-  .hero .hero-bottom{left:calc(var(--gutter) + .18px - (var(--pager-hit-width) - var(--pager-ring-diameter)) / 2);justify-content:start}
-  .hero .carousel-pagination{gap:1px}
+  /* Align the first visible circle with the header mark. */
+  .hero .hero-bottom{left:calc(var(--header-gutter) - var(--pager-ring-gap) / 2);justify-content:start}
   .hero .carousel-tools{gap:1px}
-  .hero .carousel-page{color:#fffd;font-size:12px;font-weight:550;text-shadow:0 1px 3px #000}
+  .hero .carousel-page{color:#fffd;font-weight:550;text-shadow:0 1px 3px #000}
   .hero .carousel-page::before{border-color:#fffb;background:transparent;box-shadow:0 1px 3px #0007}
   .hero .carousel-page[aria-current="true"]{color:#fff;font-weight:700}
   .hero .carousel-page[aria-current="true"]::before{border-color:#fff;border-width:1.5px}

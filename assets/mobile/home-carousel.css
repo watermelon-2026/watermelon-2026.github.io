@@ -14,7 +14,7 @@
   .site-header.has-scrolled .brand-image{width:29px;height:29px}
 }
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
-  .site-footer #replay-intro{display:none}
+  .hero .carousel-danmaku:not([hidden]),.hero .danmaku-layer,.hero .danmaku-form:not([hidden]){display:none}
   /* The visible logo begins .18px inside its 33px image; line up the visible ring, not the tap box. */
   .hero .hero-bottom{left:calc(var(--gutter) + .18px - (var(--pager-hit-width) - var(--pager-ring-diameter)) / 2);justify-content:start}
   .hero .carousel-pagination{gap:1px}

@@ -7,7 +7,7 @@
 /* Anchor the side controls and exit button to the contained video frame. */
 .viewer-chrome{--viewer-side-space:calc((100% - var(--viewer-frame-width,100%)) / 2);--viewer-side-gap:6px;--viewer-source-width:36px;--viewer-tool-width:42px;--viewer-start-rail:max(8px,env(safe-area-inset-left),calc(var(--viewer-side-space) - var(--viewer-source-width) - var(--viewer-side-gap)));position:absolute;inset:0;z-index:3;visibility:hidden;opacity:0;pointer-events:none;transition:opacity 160ms ease,visibility 160ms ease}
 .viewer-chrome[data-visible]{visibility:visible;opacity:1}
-.viewer-chrome[data-visible] :is(button,input,.viewer-danmaku-form:not([hidden])){pointer-events:auto}
+.viewer-chrome[data-visible] :is(button,input,.danmaku-form:not([hidden])){pointer-events:auto}
 .carousel-viewer-close{position:absolute;left:max(8px,env(safe-area-inset-left),calc(var(--viewer-start-rail) - (var(--viewer-tool-width) - var(--viewer-source-width)) / 2));top:max(8px,env(safe-area-inset-top))}
 .carousel-viewer-controls{position:absolute;inset:0;color:#fff;text-shadow:0 1px 4px #000,0 0 6px #000;pointer-events:none}
 .viewer-action-row{position:absolute;right:max(8px,env(safe-area-inset-right),calc(var(--viewer-side-space) - var(--viewer-tool-width) - var(--viewer-side-gap)));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;max-height:calc(100% - 28px)}
@@ -30,14 +30,8 @@
 #viewer-progress::-moz-range-track{height:2px;background:linear-gradient(to right,#bdbdbd var(--played,0%),#6668 var(--played,0%))}
 #viewer-progress::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:1px;height:2px;border:0;background:transparent}
 #viewer-progress::-moz-range-thumb{width:1px;height:2px;border:0;background:transparent}
-.viewer-danmaku-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.viewer-danmaku-line{position:absolute;left:100%;max-width:95%;white-space:nowrap;color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000;font:600 clamp(14px,2.5vw,20px)/1.2 var(--sans);animation:viewer-danmaku-flow 6s linear forwards}
-@keyframes viewer-danmaku-flow{to{transform:translateX(calc(-100vw - 100%))}}
-.viewer-danmaku-form:not([hidden]){position:absolute;left:50%;bottom:max(30px,calc(var(--viewer-frame-bottom,8px) + 20px));transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;width:min(calc(100% - 104px),460px);padding:8px;border-radius:10px;background:#151515ce;color:#fff}
-.viewer-danmaku-form input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #aaa;border-radius:8px;padding:7px;background:#0006;color:#fff;font:16px var(--sans)}
-.viewer-danmaku-form button[type="submit"]{min-height:36px;padding:0 10px;border:1px solid #aaa;border-radius:8px;background:transparent;color:#fff}
-.viewer-danmaku-form small{grid-column:1 / -1;color:#fff;font-size:11px}
-@media(prefers-reduced-motion:reduce){.viewer-chrome{transition:none}.viewer-danmaku-line{left:12px;animation:none;overflow:hidden;text-overflow:ellipsis}}
+.carousel-viewer .danmaku-form{left:50%;bottom:max(30px,calc(var(--viewer-frame-bottom,8px) + 20px));transform:translateX(-50%);width:min(calc(100% - 104px),460px)}
+@media(prefers-reduced-motion:reduce){.viewer-chrome{transition:none}}
 /* Use the same thin, unbadged enter-fullscreen glyph on the mobile carousel. */
 .carousel-expand{border:0;background:transparent;color:#fff}
 .carousel-expand svg{width:20px;height:20px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #0009)}

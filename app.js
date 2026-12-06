@@ -6,16 +6,11 @@
   const routes = ['home', 'about', 'experience', 'things', 'recognition', 'scholarship'];
   const titles = { about: '关于我', experience: '我的经历', things: '我做过的事', recognition: '一些过往的认可', scholarship: '永超奖学金' };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const phoneLayout = window.matchMedia('(max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse)');
-  const state = { route: 'home', slide: 0, soundOn: false, intro: false, menu: false };
+  const state = { route: 'home', slide: 0, soundOn: false, menu: false };
   const header = $('#header');
   const main = $('#main');
   const footer = $('.site-footer');
-  const brand = $('.brand');
   const hero = $('.hero');
-  const overlay = $('#intro-overlay');
-  const mark = $('#intro-mark');
-  const skip = $('#intro-skip');
   const slides = $$('.hero-image');
   const slideVideos = slides.map(slide => $('video', slide));
   const slideButtons = slides.map((_, index) => {
@@ -41,25 +36,14 @@
   const menu = $('#menu');
   let carouselTimer = null;
   let initializing = true;
-  let whiteAnimation = null;
-  let brandAnimation = null;
   let scrollPending = false;
-  const INTRO_TIMING = Object.freeze({ hold: 1000, fade: 2000, move: 3000 });
-  const entranceKey = 'yongchao-first-entrance-seen';
   const photoDuration = 7000;
   const videoLoadTimeout = 12000;
   const videoEndGrace = 5000;
 
-  function hasSeenIntro() {
-    try { return localStorage.getItem(entranceKey) === '1'; } catch { return false; }
-  }
-  function markIntroSeen() {
-    try { localStorage.setItem(entranceKey, '1'); } catch { /* Storage is optional. */ }
-  }
   function applyLocks() {
-    main.inert = state.intro || state.menu;
-    footer.inert = state.intro || state.menu;
-    header.inert = state.intro;
+    main.inert = state.menu;
+    footer.inert = state.menu;
   }
   function closeMenu() {
     state.menu = false;
@@ -106,10 +90,11 @@
   function startCarousel() {
     if (fullscreen || initializing) return;
     stopCarousel();
-    if (motion.matches || state.intro || state.route !== 'home' || document.hidden) return;
+    if (motion.matches || state.route !== 'home' || document.hidden) return;
     const video = slideVideos[state.slide];
     if (!video) { scheduleNextSlide(photoDuration); return; }
 
+    if (video === slideVideos[0] && !navigator.connection?.saveData) video.preload = 'auto';
     if (video.ended) video.currentTime = 0;
     scheduleNextSlide(videoLoadTimeout);
     const loadTimer = carouselTimer;
@@ -219,62 +204,8 @@
       if (viewer.open) viewer.close(); else finishFullscreen();
     }
   }
-  function finishIntro() {
-    const focusWasOnSkip = document.activeElement === skip;
-    state.intro = false;
-    if (whiteAnimation) { whiteAnimation.cancel(); whiteAnimation = null; }
-    if (brandAnimation) { brandAnimation.cancel(); brandAnimation = null; }
-    overlay.hidden = true;
-    skip.hidden = true;
-    document.body.classList.remove('intro-playing');
-    applyLocks();
-    markIntroSeen();
-    if (focusWasOnSkip) brand.focus({ preventScroll: true });
-    updateScroll();
-    startCarousel();
-  }
-  function playIntro() {
-    if (motion.matches || state.route !== 'home' || typeof mark.animate !== 'function') { finishIntro(); return; }
-    if (state.intro) finishIntro();
-    stopCarousel();
-    closeMenu();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    updateScroll();
-    const target = brand.getBoundingClientRect();
-    const size = Math.min(window.innerWidth * 0.90, window.innerHeight * 0.86);
-    const dx = target.left + target.width / 2 - window.innerWidth / 2;
-    const dy = target.top + target.height / 2 - window.innerHeight / 2;
-    const scale = target.width / size;
-    const origin = 'translate(-50%,-50%) translate(0px,0px) scale(1)';
-    const destination = 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
-    const total = INTRO_TIMING.hold + INTRO_TIMING.fade + INTRO_TIMING.move;
-    mark.style.width = size + 'px';
-    mark.style.height = size + 'px';
-    state.intro = true;
-    document.body.classList.add('intro-playing');
-    applyLocks();
-    overlay.hidden = false;
-    skip.hidden = false;
-    // 0–1s: hold white. 1–3s: fade in place. 3–6s: move while white continues fading.
-    whiteAnimation = mark.animate([
-      { offset: 0, transform: origin, opacity: 1, filter: 'blur(0px)', easing: 'linear' },
-      { offset: INTRO_TIMING.hold / total, transform: origin, opacity: 1, filter: 'blur(0px)', easing: 'cubic-bezier(.35,0,.45,1)' },
-      { offset: (INTRO_TIMING.hold + INTRO_TIMING.fade) / total, transform: origin, opacity: 0.13, filter: 'blur(3px)', easing: 'cubic-bezier(.42,0,.28,1)' },
-      { offset: 1, transform: destination, opacity: 0, filter: 'blur(5px)' }
-    ], { duration: total, fill: 'forwards' });
-    // The header logo fades in at its final position during the last second.
-    // Navigation is released only after it is fully clear at 6 seconds.
-    brandAnimation = brand.animate([
-      { offset: 0, opacity: 0, filter: 'blur(7px)' },
-      { offset: 0.82, opacity: 0, filter: 'blur(7px)', easing: 'ease-out' },
-      { offset: 1, opacity: 1, filter: 'blur(0px)' }
-    ], { duration: total, fill: 'forwards' });
-    whiteAnimation.finished.then(finishIntro).catch(() => {});
-    brandAnimation.finished.catch(() => {});
-  }
   function renderRoute(route, focus = false) {
     if (!routes.includes(route)) route = 'home';
-    if (state.intro) finishIntro();
     state.route = route;
     document.body.dataset.route = route;
     $$('.page').forEach(page => { page.hidden = page.dataset.page !== route; });
@@ -408,16 +339,8 @@
     applyLocks();
     $('.main-nav a').focus();
   });
-  skip.addEventListener('click', finishIntro);
-  $('#replay-intro').addEventListener('click', () => {
-    if (phoneLayout.matches) return;
-    if (window.location.hash !== '#home') history.pushState(null, '', '#home');
-    renderRoute('home');
-    requestAnimationFrame(playIntro);
-  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
-      if (state.intro) finishIntro();
       if (state.menu) { closeMenu(); menu.focus(); }
     }
     if (event.key === 'Tab' && state.menu) {
@@ -433,29 +356,14 @@
     if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateScroll); }
   }, { passive: true });
   window.addEventListener('resize', () => {
-    if (state.intro) finishIntro();
     if (window.innerWidth > 760) closeMenu();
     updateScroll();
   });
   document.addEventListener('visibilitychange', startCarousel);
-  motion.addEventListener('change', () => {
-    if (motion.matches && state.intro) {
-      finishIntro();
-      return;
-    }
-    startCarousel();
-  });
+  motion.addEventListener('change', startCarousel);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   readHash();
   showSlide(0);
   initializing = false;
-  if (state.route === 'home' && phoneLayout.matches && !motion.matches && !navigator.connection?.saveData && !document.hidden) {
-    const firstVideo = slideVideos[state.slide];
-    if (firstVideo) firstVideo.preload = 'auto';
-  }
-  if (state.route === 'home' && !phoneLayout.matches && !hasSeenIntro() && !['#intro', '#hello'].includes(window.location.hash)) {
-    playIntro();
-  } else {
-    startCarousel();
-  }
+  startCarousel();
 })();

@@ -1,38 +1,21 @@
 (() => {
   'use strict';
   const setting = document.querySelector('meta[name="danmaku-api"]')?.content.trim();
-  if (!setting) return; // Nothing is sent and no entry point is shown before deployment.
+  if (!setting) return;
   let api;
   try {
     const url = new URL(setting);
     if (url.protocol !== 'https:' || url.username || url.password) return;
     api = new URL('/v1/comments', url);
   } catch { return; }
-  const viewer = document.querySelector('#carousel-viewer');
-  const media = viewer.querySelector('.carousel-viewer-media');
-  const layer = viewer.querySelector('#viewer-danmaku-layer');
-  const toggle = viewer.querySelector('#viewer-danmaku-toggle');
-  const form = viewer.querySelector('#viewer-danmaku-form');
-  const input = viewer.querySelector('#viewer-danmaku-input');
-  const status = viewer.querySelector('#viewer-danmaku-status');
-  const submit = form.querySelector('button[type="submit"]');
+
   const frames = new Map();
-  const seen = new Set();
-  let video = null, lastSecond = -1, lane = 0, activeEpoch = 0, timer = null;
-  const filename = node => new URL(node.getAttribute('src'), location.href).pathname.split('/').pop();
-  const secondNow = node => Math.max(0, Math.floor(node.currentTime));
-  const valid = x => x && typeof x.id === 'string' && Number.isInteger(x.second) &&
-    x.second >= 0 && typeof x.text === 'string';
-  function render(comment) {
-    if (!valid(comment) || seen.has(comment.id) || layer.childElementCount >= 12) return;
-    const line = document.createElement('span');
-    line.className = 'viewer-danmaku-line';
-    line.style.top = (12 + (lane++ % 5) * 9) + '%';
-    line.textContent = comment.text;
-    seen.add(comment.id);
-    layer.append(line);
-    setTimeout(() => line.remove(), 6100);
-  }
+  const filename = video => new URL(video.getAttribute('src'), location.href).pathname.split('/').pop();
+  const secondNow = video => Math.max(0, Math.floor(video.currentTime));
+  const frameStart = second => Math.floor(second / 60) * 60;
+  const valid = comment => comment && typeof comment.id === 'string' &&
+    Number.isInteger(comment.second) && comment.second >= 0 && typeof comment.text === 'string';
+
   function retrieve(key, start) {
     const id = key + ':' + start;
     const cached = frames.get(id);
@@ -41,91 +24,145 @@
     url.searchParams.set('video', key);
     url.searchParams.set('second', String(start));
     const promise = fetch(url, { credentials: 'omit' })
-      .then(r => r.ok ? r.json() : null)
-      .then(r => Array.isArray(r?.comments) ? r.comments.filter(valid) : [])
+      .then(response => response.ok ? response.json() : null)
+      .then(result => Array.isArray(result?.comments) ? result.comments.filter(valid) : [])
       .catch(() => []);
     frames.set(id, { fetched: Date.now(), promise });
     return promise;
   }
-  function onTime() {
-    if (!video || !viewer.open) return;
-    const second = secondNow(video);
-    if (second < lastSecond || second > lastSecond + 2) {
-      layer.replaceChildren();
-      seen.clear();
+
+  function attachDanmaku(prefix, activeVideo) {
+    const layer = document.getElementById(prefix + '-danmaku-layer');
+    const toggle = document.getElementById(prefix + '-danmaku-toggle');
+    const form = document.getElementById(prefix + '-danmaku-form');
+    const input = document.getElementById(prefix + '-danmaku-input');
+    const status = document.getElementById(prefix + '-danmaku-status');
+    const submit = form.querySelector('button[type="submit"]');
+    const seen = new Set();
+    let video = null;
+    let lastSecond = -1;
+    let lane = 0;
+    let activeEpoch = 0;
+
+    function render(comment) {
+      if (seen.has(comment.id) || layer.childElementCount >= 12) return;
+      const line = document.createElement('span');
+      line.className = 'danmaku-line';
+      line.style.top = (12 + (lane++ % 5) * 9) + '%';
+      line.textContent = comment.text;
+      seen.add(comment.id);
+      layer.append(line);
+      setTimeout(() => line.remove(), 6100);
     }
-    if (second === lastSecond) return;
-    lastSecond = second;
-    const epoch = activeEpoch;
-    const key = filename(video);
-    const start = Math.floor(second / 60) * 60;
-    retrieve(key, start).then(comments => {
-      if (epoch !== activeEpoch || !viewer.open || !video) return;
-      const now = secondNow(video);
-      comments.filter(c => c.second >= now - 1 && c.second <= now).forEach(render);
-    });
-    if (second - start >= 55) void retrieve(key, start + 60);
-  }
-  function updateVideo() {
-    const current = viewer.open ? media.querySelector('video') : null;
-    if (current === video) return;
-    video?.removeEventListener('timeupdate', onTime);
-    video?.removeEventListener('seeked', onTime);
-    video = current;
-    ++activeEpoch;
-    lastSecond = -1;
-    seen.clear();
-    layer.replaceChildren();
-    status.textContent = '';
-    if (!video) {
-      form.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
-      input.value = '';
-      return;
-    }
-    video.addEventListener('timeupdate', onTime);
-    video.addEventListener('seeked', onTime);
-    onTime();
-  }
-  new MutationObserver(updateVideo).observe(viewer, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    form.hidden = !form.hidden;
-    toggle.setAttribute('aria-expanded', String(!form.hidden));
-    if (!form.hidden) input.focus();
-  });
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!video || submit.disabled) return;
-    const message = input.value.trim();
-    if (![...message].length || [...message].length > 80) {
-      status.textContent = '请输入 1 至 80 个字符。';
-      return;
-    }
-    const epoch = activeEpoch;
-    const second = secondNow(video);
-    submit.disabled = true;
-    status.textContent = '发送中…';
-    const request = new AbortController();
-    timer = setTimeout(() => request.abort(), 8000);
-    try {
-      const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ video: filename(video), second, text: message }), credentials: 'omit', signal: request.signal });
-      if (!r.ok) throw new Error(r.status === 429 ? '发送太频繁，请稍后再试。' : '暂时没发出去，请稍后再试。');
-      const x = await r.json();
-      if (!valid(x.comment)) throw new Error('没有收到保存确认，请稍后检查。');
-      if (epoch === activeEpoch) {
-        status.textContent = '已保存';
-        if (input.value.trim() === message) input.value = '';
-        render(x.comment);
+
+    function onTime() {
+      if (!video) return;
+      const second = secondNow(video);
+      if (second < lastSecond || second > lastSecond + 2) {
+        layer.replaceChildren();
+        seen.clear();
+        lane = 0;
       }
-    } catch (err) {
-      if (epoch === activeEpoch) status.textContent = err.name === 'AbortError' || err instanceof TypeError
-        ? '网络暂不可用，请稍后再试。' : err.message;
-    } finally {
-      clearTimeout(timer);
-      submit.disabled = false;
+      if (second === lastSecond) return;
+      lastSecond = second;
+      const epoch = activeEpoch;
+      const key = filename(video);
+      const start = frameStart(second);
+      retrieve(key, start).then(comments => {
+        if (epoch !== activeEpoch || !video) return;
+        const now = secondNow(video);
+        comments.filter(comment => comment.second >= now - 1 && comment.second <= now).forEach(render);
+      });
+      if (second - start >= 55) void retrieve(key, start + 60);
     }
+
+    function updateVideo() {
+      const current = activeVideo();
+      if (current === video) return;
+      video?.removeEventListener('timeupdate', onTime);
+      video?.removeEventListener('seeked', onTime);
+      video = current;
+      ++activeEpoch;
+      lastSecond = -1;
+      lane = 0;
+      seen.clear();
+      layer.replaceChildren();
+      status.textContent = '';
+      toggle.hidden = !video;
+      if (!video) {
+        form.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        input.value = '';
+        return;
+      }
+      video.addEventListener('timeupdate', onTime);
+      video.addEventListener('seeked', onTime);
+      onTime();
+    }
+
+    toggle.addEventListener('click', () => {
+      form.hidden = !form.hidden;
+      toggle.setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) input.focus();
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!video || video !== activeVideo() || submit.disabled) return;
+      const message = input.value.trim();
+      if (![...message].length || [...message].length > 80) {
+        status.textContent = '请输入 1 至 80 个字符。';
+        return;
+      }
+      const epoch = activeEpoch;
+      const key = filename(video);
+      const second = secondNow(video);
+      submit.disabled = true;
+      status.textContent = '发送中…';
+      const request = new AbortController();
+      const timer = setTimeout(() => request.abort(), 8000);
+      try {
+        const response = await fetch(api, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ video: key, second, text: message }),
+          credentials: 'omit',
+          signal: request.signal
+        });
+        if (!response.ok) throw new Error(response.status === 429 ? '发送太频繁，请稍后再试。' : '暂时没发出去，请稍后再试。');
+        const { comment } = await response.json();
+        if (!valid(comment)) throw new Error('没有收到保存确认，请稍后检查。');
+        frames.delete(key + ':' + frameStart(comment.second));
+        if (epoch === activeEpoch) {
+          status.textContent = '已保存';
+          if (input.value.trim() === message) input.value = '';
+          render(comment);
+        }
+      } catch (error) {
+        if (epoch === activeEpoch) status.textContent = error.name === 'AbortError' || error instanceof TypeError
+          ? '网络暂不可用，请稍后再试。' : error.message;
+      } finally {
+        clearTimeout(timer);
+        submit.disabled = false;
+      }
+    });
+
+    updateVideo();
+    return updateVideo;
+  }
+
+  const viewer = document.querySelector('#carousel-viewer');
+  const media = viewer.querySelector('.carousel-viewer-media');
+  const home = document.querySelector('#page-home');
+  const hero = home.querySelector('.hero');
+  const phoneLayout = window.matchMedia('(max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse)');
+  const updateViewer = attachDanmaku('viewer', () => viewer.open ? media.querySelector('video') : null);
+  const updateCarousel = attachDanmaku('carousel', () => {
+    if (phoneLayout.matches || home.hidden || viewer.open) return null;
+    return hero.querySelector('.hero-image.is-active video');
   });
-  updateVideo();
+  new MutationObserver(updateViewer).observe(media, { childList: true });
+  new MutationObserver(() => { updateViewer(); updateCarousel(); }).observe(viewer, { attributes: true, attributeFilter: ['open'] });
+  new MutationObserver(updateCarousel).observe(hero, { attributes: true, attributeFilter: ['data-active-slide'] });
+  new MutationObserver(updateCarousel).observe(home, { attributes: true, attributeFilter: ['hidden'] });
+  phoneLayout.addEventListener('change', updateCarousel);
 })();

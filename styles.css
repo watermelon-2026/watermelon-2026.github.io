@@ -43,11 +43,11 @@ dialog{padding:0;border:0;color:var(--ink);max-height:calc(100svh - 60px)}dialog
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.intro-overlay,.intro-skip{display:none!important}}
 
 /* Carousel sound is opt-in in every new page visit. */
-.carousel-sound:not([hidden]){display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.47);color:#fff}
-.carousel-sound:hover,.carousel-sound[aria-pressed="true"]{background:rgba(0,0,0,.70);border-color:#fff}
+.carousel-sound:not([hidden]){display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;background:transparent;color:#fff}
 .carousel-sound:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.carousel-sound .sound-wave,.carousel-sound[aria-pressed="true"] .sound-slash{display:none}
-.carousel-sound[aria-pressed="true"] .sound-wave{display:inline}
+.carousel-sound-icon{width:20px;height:20px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #0009)}
+.carousel-sound-on,.carousel-sound[aria-pressed="true"] .carousel-sound-muted{display:none}
+.carousel-sound[aria-pressed="true"] .carousel-sound-on{display:inline}
 
 /* Preserve the adjacent controls' positions while the sound toggle is hidden. */
 .carousel-sound[hidden]{display:block;visibility:hidden;flex:0 0 44px;width:44px;height:44px;padding:0;pointer-events:none}
@@ -78,19 +78,52 @@ dialog{padding:0;border:0;color:var(--ink);max-height:calc(100svh - 60px)}dialog
   .hero-bottom{bottom:10px}
 }
 
-/* Center the numbered controls independently from playback, sound and fullscreen. */
-.hero-bottom{display:grid;place-items:center;justify-content:center;min-height:44px}
+/* Center the slide numbers independently of the media tools. */
+.hero-bottom{
+  --pager-hit-width:28px;
+  --pager-ring-diameter:20px;
+  display:grid;
+  place-items:center;
+  justify-content:center;
+  min-height:44px;
+}
 .carousel-pagination{display:flex;align-items:center;justify-content:center;gap:8px}
 .carousel-tools{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px}
-.carousel-page,.carousel-pause{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.68);border-radius:50%;background:rgba(0,0,0,.46);color:#fff;font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums}
-.carousel-page:hover,.carousel-pause:hover{background:rgba(0,0,0,.72);border-color:#fff}
-.carousel-page[aria-current="true"]{background:#fff;border-color:#fff;color:#191715}
-.carousel-page:focus-visible,.carousel-pause:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.carousel-pause{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:12px}
+.carousel-page{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  width:var(--pager-hit-width);
+  height:36px;
+  padding:0;
+  color:#fff;
+  font:600 13px/1 var(--sans);
+  font-variant-numeric:tabular-nums;
+}
+.carousel-page::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:50%;
+  left:50%;
+  box-sizing:border-box;
+  width:var(--pager-ring-diameter);
+  height:var(--pager-ring-diameter);
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(255,255,255,.68);
+  border-radius:50%;
+  background:rgba(0,0,0,.46);
+  pointer-events:none;
+}
+.carousel-page:hover::before{background:rgba(0,0,0,.72);border-color:#fff}
+.carousel-page[aria-current="true"]{color:#191715}
+.carousel-page[aria-current="true"]::before{background:#fff;border-color:#fff}
+.carousel-page:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:480px){
   .hero-bottom{left:12px;right:12px}
   .carousel-pagination{gap:5px}
-  .carousel-page,.carousel-pause{width:32px;height:32px}
+  .carousel-page{height:32px}
 }
 @media (max-width:319px){
   .carousel-tools{top:auto;bottom:50px;transform:none}

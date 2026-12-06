@@ -7,7 +7,7 @@
   const titles = { about: '关于我', experience: '我的经历', things: '我做过的事', recognition: '一些过往的认可', scholarship: '永超奖学金' };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const phoneLayout = window.matchMedia('(max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse)');
-  const state = { route: 'home', slide: 0, soundOn: false, paused: motion.matches, intro: false, menu: false };
+  const state = { route: 'home', slide: 0, soundOn: false, intro: false, menu: false };
   const header = $('#header');
   const main = $('#main');
   const footer = $('.site-footer');
@@ -106,7 +106,7 @@
   function startCarousel() {
     if (fullscreen || initializing) return;
     stopCarousel();
-    if (state.paused || state.intro || state.route !== 'home' || document.hidden) return;
+    if (motion.matches || state.intro || state.route !== 'home' || document.hidden) return;
     const video = slideVideos[state.slide];
     if (!video) { scheduleNextSlide(photoDuration); return; }
 
@@ -218,12 +218,6 @@
     } catch {
       if (viewer.open) viewer.close(); else finishFullscreen();
     }
-  }
-  function updatePauseButton() {
-    const button = $('#pause-slides');
-    button.setAttribute('aria-pressed', String(state.paused));
-    button.setAttribute('aria-label', state.paused ? '播放轮播' : '暂停轮播');
-    button.firstElementChild.textContent = state.paused ? '▷' : 'Ⅱ';
   }
   function finishIntro() {
     const focusWasOnSkip = document.activeElement === skip;
@@ -361,13 +355,12 @@
       if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
     });
   });
-  $('#pause-slides').addEventListener('click', () => { state.paused = !state.paused; updatePauseButton(); startCarousel(); });
   if (soundButton) {
     setCarouselSound(false);
     soundButton.addEventListener('click', () => {
       setCarouselSound(!state.soundOn);
       const video = slideVideos[state.slide];
-      if (state.soundOn && video && !state.paused) startCarousel();
+      if (state.soundOn && video && !motion.matches) startCarousel();
     });
   }
   expandButton?.addEventListener('click', openVideoFullscreen);
@@ -446,16 +439,17 @@
   });
   document.addEventListener('visibilitychange', startCarousel);
   motion.addEventListener('change', () => {
-    if (motion.matches) { state.paused = true; if (state.intro) finishIntro(); }
-    updatePauseButton();
+    if (motion.matches && state.intro) {
+      finishIntro();
+      return;
+    }
     startCarousel();
   });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   readHash();
   showSlide(0);
-  updatePauseButton();
   initializing = false;
-  if (state.route === 'home' && phoneLayout.matches && !state.paused && !navigator.connection?.saveData && !document.hidden) {
+  if (state.route === 'home' && phoneLayout.matches && !motion.matches && !navigator.connection?.saveData && !document.hidden) {
     const firstVideo = slideVideos[state.slide];
     if (firstVideo) firstVideo.preload = 'auto';
   }

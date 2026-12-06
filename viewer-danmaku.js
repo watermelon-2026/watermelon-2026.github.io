@@ -10,6 +10,7 @@
     api = new URL('/v1/comments', url);
   } catch { return; }
 
+  const flightMs = 8000;
   const frames = new Map();
   const filename = video => new URL(video.getAttribute('src'), location.href).pathname.split('/').pop();
   const secondNow = video => Math.max(0, Math.floor(video.currentTime));
@@ -55,11 +56,12 @@
       if (seen.has(comment.id) || layer.childElementCount >= 12) return;
       const line = document.createElement('span');
       line.className = 'danmaku-line';
+      line.style.setProperty('--danmaku-flight-time', flightMs + 'ms');
       line.style.top = (12 + (lane++ % 5) * 9) + '%';
       line.textContent = comment.text;
       seen.add(comment.id);
       layer.append(line);
-      setTimeout(() => line.remove(), 6100);
+      setTimeout(() => line.remove(), flightMs + 100);
     }
 
     function onTime() {

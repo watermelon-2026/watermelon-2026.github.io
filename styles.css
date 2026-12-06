@@ -71,9 +71,12 @@
 :is(.header-email,.language-toggle) svg{filter:drop-shadow(0 1px 3px #0008)}
 :is(.has-scrolled,.menu-open) :is(.header-email,.language-toggle) svg{filter:none}
 .language-toggle{border-radius:5px}
-/* Put the current language first in the shared switch icon. */
-html[lang="en"] .language-icon-en{transform:translate(-8.55px,-13.8px)}
-html[lang="en"] .language-icon-zh{transform:translate(10.55px,13.3px)}
+/* The smaller glyph is the current language; the larger glyph is the destination. */
+.language-icon-zh,.language-icon-en{transform-box:fill-box;transform-origin:center}
+.language-icon-zh{transform:scale(.76)}
+.language-icon-en{transform:translate(-.2px,-.85px) scale(1.14)}
+html[lang="en"] .language-icon-en{transform:translate(-8.55px,-13.8px) scale(.76)}
+html[lang="en"] .language-icon-zh{transform:translate(10.2px,13.3px) scale(1.14)}
 .language-toggle:hover{background:#fff2}
 .has-scrolled .language-toggle:hover,.menu-open .language-toggle:hover{background:#1717160d}
 .menu-button{display:none}

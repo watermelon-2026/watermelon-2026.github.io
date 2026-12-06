@@ -1,6 +1,18 @@
 'use strict';
 
 const siteEnglish = {
+  "GAI 谈捐出奖金时的自我追问": "GAI reflects on his decision to donate the prize money",
+  "图 1　GAI 谈捐出奖金时的自我追问": "Figure 1. GAI on the question he asked himself before donating the prize money",
+  "与郑强教授合影及一万元奖学金展示": "Photos with Professor Zheng Qiang, including a 10,000-yuan scholarship award",
+  "图 2　与郑强教授合影：这份精神影响曾真实进入我的成长现场": "Figure 2. With Professor Zheng Qiang, whose example shaped my own path",
+  "GAI 早期访谈中的捐赠片段": "A still from an earlier interview with GAI about giving",
+  "图 5　GAI 谈「如果真有就捐了吧」：一种没有复杂计算的本能善意": "Figure 5. GAI on his first instinct: if the money came through, he would give it away",
+  "GAI 谈给大家和自己一个态度": "GAI talks about taking a stand for others and for himself",
+  "图 6　GAI 谈「给大家一个态度，也给自己一个态度」：捐赠也是一次自我确立": "Figure 6. GAI on giving as a way to take a stand, for others and for himself",
+  "GAI 说我这辈子不止这 100 万": "GAI says his life is worth more than this one million yuan",
+  "图 7　GAI 谈「我这辈子，不止这 100 万」：不把人生锁死在眼前所得里": "Figure 7. GAI on not letting a million yuan define the rest of his life",
+  "封面为 AI 示意影像": "The cover image is an AI-generated illustration",
+
   "跳到正文": "Skip to content",
   "永超 · 返回首页": "YongChao Space · Home",
   "主导航": "Main navigation",

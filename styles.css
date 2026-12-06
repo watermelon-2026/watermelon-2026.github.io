@@ -1,19 +1,13 @@
 @charset "UTF-8";
 @font-face{
-  font-family:"LYC Home Kai";
-  src:url("assets/fonts/home-kai-sc.woff2") format("woff2");
+  font-family:"LYC Playful SC";
+  src:url("assets/fonts/home-playful-sc.woff2") format("woff2");
   font-weight:400;
   font-display:swap;
 }
 @font-face{
-  font-family:"LYC Home Poster";
-  src:url("assets/fonts/home-poster-sc.woff2") format("woff2");
-  font-weight:400;
-  font-display:swap;
-}
-@font-face{
-  font-family:"LYC Home Fangsong";
-  src:url("assets/fonts/home-fangsong-sc.woff2") format("woff2");
+  font-family:"LYC Display SC";
+  src:url("assets/fonts/home-display-sc.woff2") format("woff2");
   font-weight:400;
   font-display:swap;
 }
@@ -413,18 +407,29 @@ html:lang(en) :is(.reflective-pause p,.essay-closing,.recognition-line,.scho-quo
 
 /* Expressive Chinese faces accent only the homepage's display titles. */
 html:lang(zh) :is(.hello-copy h2,.bento-now h3){
-  font-family:"LYC Home Kai","LYC Site Kai SC",var(--serif);
+  font-family:"LYC Playful SC",var(--sans);
   font-weight:400;
   letter-spacing:.012em;
 }
 html:lang(zh) #currently-title{
-  font-family:"LYC Home Poster",var(--sans);
+  font-family:"LYC Display SC",var(--sans);
   font-weight:400;
   letter-spacing:.02em;
 }
-html:lang(zh) #feature-title{
-  font-family:"LYC Home Fangsong",var(--serif);
+html:lang(zh) :is(#feature-title,.scholarship-heading h1){
+  font-family:"LYC Display SC",var(--sans);
   font-weight:400;
   letter-spacing:.025em;
 }
+html:lang(en) :is(#feature-title,.scholarship-heading h1){
+  font-family:var(--sans);
+  font-weight:750;
+  letter-spacing:-.035em;
+}
 .hello-body{color:#57534e}
+
+/* Scholarship stills keep the source frame and its subtitles uncropped. */
+.scho-figure{margin:clamp(18px,3vw,34px) 0}
+.scho-figure a{display:block;border-radius:clamp(10px,1.1vw,16px)}
+.scho-figure img{display:block;width:100%;height:auto;border-radius:clamp(10px,1.1vw,16px)}
+.scho-figure figcaption{margin-top:9px;color:#5c5954;font:500 13px/1.6 var(--sans)}

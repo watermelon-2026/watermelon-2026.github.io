@@ -13,7 +13,8 @@
   const flightMs = 8000;
   const frames = new Map();
   const filename = video => new URL(video.getAttribute('src'), location.href).pathname.split('/').pop();
-  const secondNow = video => Math.max(0, Math.floor(video.currentTime));
+  const isPhoto = media => media?.tagName === 'IMG';
+  const secondNow = media => isPhoto(media) ? 0 : Math.max(0, Math.floor(media.currentTime));
   const frameStart = second => Math.floor(second / 60) * 60;
   const valid = comment => comment && typeof comment.id === 'string' &&
     Number.isInteger(comment.second) && comment.second >= 0 && typeof comment.text === 'string';
@@ -27,8 +28,8 @@
     url.searchParams.set('second', String(start));
     const promise = fetch(url, { credentials: 'omit' })
       .then(response => response.ok ? response.json() : null)
-      .then(result => Array.isArray(result?.comments) ? result.comments.filter(valid) : [])
-      .catch(() => []);
+      .then(result => Array.isArray(result?.comments) ? result.comments.filter(valid) : null)
+      .catch(() => null);
     frames.set(id, { fetched: Date.now(), promise });
     return promise;
   }
@@ -49,6 +50,7 @@
     function setComposerOpen(open) {
       form.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
+      if (prefix === 'carousel') window.dispatchEvent(new CustomEvent('lyc:carousel-composer', { detail: { open: open && isPhoto(video) } }));
       if (open) input.focus();
     }
 
@@ -65,7 +67,7 @@
     }
 
     function onTime() {
-      if (!video) return;
+      if (!video || isPhoto(video)) return;
       const second = secondNow(video);
       if (second < lastSecond || second > lastSecond + 2) {
         layer.replaceChildren();
@@ -78,7 +80,7 @@
       const key = filename(video);
       const start = frameStart(second);
       retrieve(key, start).then(comments => {
-        if (epoch !== activeEpoch || !video) return;
+        if (epoch !== activeEpoch || !video || !comments) return;
         const now = secondNow(video);
         comments.filter(comment => comment.second >= now - 1 && comment.second <= now).forEach(render);
       });
@@ -91,16 +93,25 @@
       video?.removeEventListener('timeupdate', onTime);
       video?.removeEventListener('seeked', onTime);
       video = current;
-      ++activeEpoch;
+      const epoch = ++activeEpoch;
       lastSecond = -1;
       lane = 0;
       seen.clear();
       layer.replaceChildren();
       status.textContent = '';
-      toggle.hidden = !video;
-      if (!video) {
-        setComposerOpen(false);
-        input.value = '';
+      setComposerOpen(false);
+      input.value = '';
+      toggle.hidden = !video || isPhoto(video);
+      if (!video) return;
+      if (isPhoto(video)) {
+        retrieve(filename(video), 0).then(comments => {
+          if (epoch !== activeEpoch || !comments) return;
+          toggle.hidden = false;
+          if (comments.length) window.dispatchEvent(new Event('lyc:carousel-photo-comments'));
+          comments.slice(-8).forEach((comment, index) => setTimeout(() => {
+            if (epoch === activeEpoch) render(comment);
+          }, index * 400));
+        });
         return;
       }
       video.addEventListener('timeupdate', onTime);
@@ -118,7 +129,7 @@
     }
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!video || video !== activeVideo() || submit.disabled) return;
+      if (!video || video !== activeVideo() || toggle.hidden || submit.disabled) return;
       const message = input.value.trim();
       if (![...message].length || [...message].length > 80) {
         status.textContent = text('请输入 1 至 80 个字符。');
@@ -146,6 +157,7 @@
         if (epoch === activeEpoch) {
           status.textContent = text('已保存');
           if (input.value.trim() === message) input.value = '';
+          if (isPhoto(video)) window.dispatchEvent(new Event('lyc:carousel-photo-comments'));
           render(comment);
         }
       } catch (error) {
@@ -168,8 +180,9 @@
   const phoneLayout = window.matchMedia('(max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse)');
   const updateViewer = attachDanmaku('viewer', () => viewer.open ? media.querySelector('video') : null);
   const updateCarousel = attachDanmaku('carousel', () => {
-    if (phoneLayout.matches || home.hidden || viewer.open) return null;
-    return hero.querySelector('.hero-image.is-active video');
+    if (home.hidden || viewer.open) return null;
+    const active = hero.querySelector('.hero-image.is-active');
+    return active?.querySelector('img') || (!phoneLayout.matches ? active?.querySelector('video') : null);
   });
   new MutationObserver(updateViewer).observe(media, { childList: true });
   new MutationObserver(() => { updateViewer(); updateCarousel(); }).observe(viewer, { attributes: true, attributeFilter: ['open'] });

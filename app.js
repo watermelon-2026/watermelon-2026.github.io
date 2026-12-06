@@ -35,6 +35,8 @@
   let fullscreen = null;
   const menu = $('#menu');
   let carouselTimer = null;
+  let photoComposerOpen = false;
+  let photoHasComments = false;
   let initializing = true;
   let scrollPending = false;
   const photoDuration = 7000;
@@ -92,7 +94,10 @@
     stopCarousel();
     if (motion.matches || state.route !== 'home' || document.hidden) return;
     const video = slideVideos[state.slide];
-    if (!video) { scheduleNextSlide(photoDuration); return; }
+    if (!video) {
+      if (!photoComposerOpen) scheduleNextSlide(photoHasComments ? 11200 : photoDuration);
+      return;
+    }
 
     if (video === slideVideos[0] && !navigator.connection?.saveData) video.preload = 'auto';
     if (video.ended) video.currentTime = 0;
@@ -113,12 +118,25 @@
       }
     });
   }
+  window.addEventListener('lyc:carousel-composer', event => {
+    const open = event.detail?.open === true;
+    if (open === photoComposerOpen) return;
+    photoComposerOpen = open;
+    if (!slideVideos[state.slide]) startCarousel();
+  });
+  window.addEventListener('lyc:carousel-photo-comments', () => {
+    if (slideVideos[state.slide] || photoHasComments) return;
+    photoHasComments = true;
+    startCarousel();
+  });
   function showSlide(index) {
     const next = (index + slides.length) % slides.length;
     const video = slideVideos[next];
     if (next !== state.slide && video && video.currentTime > 0) video.currentTime = 0;
+    if (state.slide !== next) photoHasComments = false;
     state.slide = next;
     hero.dataset.activeSlide = String(next + 1);
+    hero.dataset.carouselMedia = video ? 'video' : 'photo';
     if (soundButton) soundButton.hidden = !video;
     if (expandButton) expandButton.hidden = !video;
     slides.forEach((slide, i) => {

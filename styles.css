@@ -434,13 +434,12 @@ html:lang(en) :is(#feature-title,.scholarship-heading h1){
 .scho-figure a{display:block;border-radius:clamp(10px,1.1vw,16px)}
 .scho-figure img{display:block;width:100%;height:auto;border-radius:clamp(10px,1.1vw,16px)}
 .scho-figure figcaption{
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr);
-  align-items:start;
-  gap:9px;
-  margin-top:11px;
+  margin:12px auto 0;
+  padding-inline:4px;
   color:#524e49;
-  font:500 13px/1.6 var(--sans);
+  text-align:center;
+  text-wrap:balance;
+  font:500 16px/1.65 var(--sans);
 }
 .scho-caption-index{
   display:inline-flex;
@@ -451,13 +450,18 @@ html:lang(en) :is(#feature-title,.scholarship-heading h1){
   border-radius:5px;
   background:#fbeced;
   color:#963342;
-  font:700 11px/1.5 var(--sans);
+  margin-inline-end:.35em;
+  font:700 12px/1.5 var(--sans);
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
+html:lang(zh) .scho-figure .scho-caption-copy{
+  font-family:"Manrope Site","LYC Essay Hand SC",var(--sans);
+  font-weight:400;
+}
 @media (min-width:761px){
-  .scho-figure figcaption{gap:10px;font-size:14px}
-  .scho-caption-index{margin-top:1px}
+  .scho-figure figcaption{font-size:17px}
+  .scho-caption-index{font-size:13px}
 }
 
 /* Scholarship reading typography. Other views keep the existing site font roles. */

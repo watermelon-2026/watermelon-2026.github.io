@@ -182,7 +182,12 @@
   const updateCarousel = attachDanmaku('carousel', () => {
     if (home.hidden || viewer.open) return null;
     const active = hero.querySelector('.hero-image.is-active');
-    return active?.querySelector('img') || (!phoneLayout.matches ? active?.querySelector('video') : null);
+    if (!active) return null;
+    // A video slide's poster is presentation only, not a photo comment target.
+    if (active.classList.contains('hero-video')) {
+      return phoneLayout.matches ? null : active.querySelector('video');
+    }
+    return active.querySelector('img:not(.hero-poster)');
   });
   new MutationObserver(updateViewer).observe(media, { childList: true });
   new MutationObserver(() => { updateViewer(); updateCarousel(); }).observe(viewer, { attributes: true, attributeFilter: ['open'] });

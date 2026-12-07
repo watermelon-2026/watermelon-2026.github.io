@@ -1,4 +1,12 @@
 @charset "UTF-8";
+/* ZCOOL XiaoWei Regular, subset for the desktop Chinese navigation. */
+@font-face{
+  font-family:"LYC Nav XiaoWei";
+  src:url("assets/fonts/nav-zcool-xiaowei.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
 @font-face{
   font-family:"LYC Playful SC";
   src:url("assets/fonts/home-playful-sc.woff2?v=2026120703") format("woff2");
@@ -142,6 +150,9 @@
   letter-spacing:.045em;
   text-shadow:0 1px 4px rgba(0,0,0,.6);
   transition:color .3s,text-shadow .3s;
+}
+@media (min-width:981px){
+  html:lang(zh) .main-nav a{font-family:"LYC Nav XiaoWei",var(--serif);font-weight:400}
 }
 .main-nav a:hover{text-shadow:0 1px 6px rgba(0,0,0,.5)}
 /* Keep the current destination distinct from a temporary hover. */

@@ -208,6 +208,7 @@ html[lang="en"] .language-icon-zh{display:inline}
   .header-email,.language-toggle{width:34px}
 }
 .hero{position:relative;height:100vh;height:100svh;min-height:580px;background:#262825;overflow:hidden;isolation:isolate;color:var(--paper)}.hero-image{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity 1.6s ease}.hero-image.is-active{opacity:1}.hero-image :is(img,video){width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-video>video{position:absolute;inset:0;opacity:0}.hero-video.is-playing>video{opacity:1}
 /* Independent edge fades keep the control areas legible without darkening the center. */
 .hero-shade{
   position:absolute;
@@ -281,11 +282,10 @@ dialog{padding:0;border:0;color:var(--ink);max-height:calc(100svh - 60px)}dialog
   .hero-bottom{bottom:10px}
 }
 
-/* Center the slide numbers independently of the media tools. */
+/* Center the slide dots independently of the media tools. */
 .hero-bottom{
-  --pager-ring-diameter:24px;
-  --pager-ring-gap:12px;
-  --pager-hit-width:calc(var(--pager-ring-diameter) + var(--pager-ring-gap));
+  --pager-dot-size:8px;
+  --pager-hit-width:28px;
   z-index:2;
   display:grid;
   place-items:center;
@@ -296,39 +296,33 @@ dialog{padding:0;border:0;color:var(--ink);max-height:calc(100svh - 60px)}dialog
 .hero[data-carousel-media="photo"] :is(.carousel-sound,.carousel-expand)[hidden]{display:none}
 .carousel-tools{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px}
 .carousel-page{
-  position:relative;
-  isolation:isolate;
   display:grid;
   place-items:center;
   width:var(--pager-hit-width);
-  height:36px;
+  height:44px;
   padding:0;
-  color:#fff;
-  font:600 12px/1 var(--sans);
-  font-variant-numeric:tabular-nums;
+  border-radius:6px;
 }
 .carousel-page::before{
   content:"";
-  position:absolute;
-  z-index:-1;
-  top:50%;
-  left:50%;
   box-sizing:border-box;
-  width:var(--pager-ring-diameter);
-  height:var(--pager-ring-diameter);
-  transform:translate(-50%,-50%);
-  border:1px solid rgba(255,255,255,.68);
+  width:var(--pager-dot-size);
+  height:var(--pager-dot-size);
+  border:1px solid #fff;
   border-radius:50%;
-  background:rgba(0,0,0,.46);
+  background:#ffffff42;
+  box-shadow:0 0 3px #000;
   pointer-events:none;
 }
-.carousel-page:hover::before{background:rgba(0,0,0,.72);border-color:#fff}
-.carousel-page[aria-current="true"]{color:#191715}
-.carousel-page[aria-current="true"]::before{background:#fff;border-color:#fff}
-.carousel-page:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.carousel-page:hover::before{background:#ffffffa8}
+.carousel-page[aria-current="true"]::before{background:#fff}
+.carousel-page:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media (forced-colors:active){
+  .carousel-page::before{border-color:ButtonText}
+  .carousel-page[aria-current="true"]::before{background:Highlight;forced-color-adjust:none}
+}
 @media (max-width:480px){
   .hero-bottom{left:12px;right:12px}
-  .carousel-page{height:32px}
 }
 @media (max-width:319px){
   .carousel-tools{top:auto;bottom:50px;transform:none}

@@ -18,7 +18,6 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'carousel-page';
-    button.textContent = String(index + 1);
     button.addEventListener('click', () => showSlide(index));
     return button;
   });
@@ -40,7 +39,7 @@
   let initializing = true;
   let scrollPending = false;
   const photoDuration = 7000;
-  const videoLoadTimeout = 12000;
+  const posterDuration = 3500;
   const videoEndGrace = 5000;
 
   function setMenu(open) {
@@ -99,12 +98,17 @@
       return;
     }
 
-    if (video === slideVideos[0] && !navigator.connection?.saveData) video.preload = 'auto';
+    // Keep the poster on screen while playback buffers. An unready clip
+    // gets a short slide slot instead of blocking the rest of the carousel.
+    if (!navigator.connection?.saveData) video.preload = 'auto';
     if (video.ended) video.currentTime = 0;
-    scheduleNextSlide(videoLoadTimeout);
+    scheduleNextSlide(posterDuration);
     const loadTimer = carouselTimer;
+    const slide = slides[state.slide];
     video.play().then(() => {
-      if (carouselTimer !== loadTimer || !Number.isFinite(video.duration)) return;
+      if (carouselTimer !== loadTimer) return;
+      slide.classList.add('is-playing');
+      if (!Number.isFinite(video.duration)) return;
       const remaining = (video.duration - video.currentTime) * 1000;
       scheduleNextSlide(remaining + videoEndGrace);
     }, error => {
@@ -113,9 +117,8 @@
       if (error?.name === 'NotAllowedError' && !video.muted) {
         setCarouselSound(false);
         startCarousel();
-      } else {
-        scheduleNextSlide(photoDuration);
       }
+      // Otherwise let the existing poster timer advance the carousel.
     });
   }
   window.addEventListener('lyc:carousel-composer', event => {
@@ -133,7 +136,10 @@
     const next = (index + slides.length) % slides.length;
     const video = slideVideos[next];
     if (next !== state.slide && video && video.currentTime > 0) video.currentTime = 0;
-    if (state.slide !== next) photoHasComments = false;
+    if (state.slide !== next) {
+      slides[next].classList.remove('is-playing');
+      photoHasComments = false;
+    }
     state.slide = next;
     hero.dataset.activeSlide = String(next + 1);
     hero.dataset.carouselMedia = video ? 'video' : 'photo';

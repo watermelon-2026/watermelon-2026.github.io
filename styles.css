@@ -546,7 +546,9 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
 @media(max-width:980px){
   .scholarship-feature{
     --feature-photo-width:69%;
-    height:clamp(205px,53vw,390px);
+    /* The right image is 69% of the section width, at its native 1520:932 ratio. */
+    aspect-ratio:1520 / 643.08;
+    height:auto;
     min-height:0;
     background:#161718;
   }
@@ -565,13 +567,14 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
     width:48%;
     max-width:none;
     margin:0 0 0 clamp(15px,5vw,52px);
-    padding:0 0 24px;
+    position:absolute;
+    inset-block:0;
+    padding:0;
   }
-  .scholarship-feature .feature-index{font-size:clamp(8px,2.3vw,11px);margin-bottom:7px}
-  .scholarship-feature .feature-copy h2{font-size:clamp(22px,6.35vw,52px);line-height:1.14;overflow-wrap:normal}
-  html:lang(en) .scholarship-feature .feature-copy h2{font-size:clamp(18px,5.25vw,43px);text-wrap:balance}
-  .scholarship-feature .feature-subtitle{font-size:clamp(11px,2.94vw,17px);margin-top:8px}
-  .scholarship-feature .feature-link{font-size:clamp(10px,2.6vw,13px);gap:12px;margin-top:12px;padding-bottom:4px}
-  .scholarship-feature .feature-link span:last-child{font-size:18px}
-  .scholarship-feature .feature-credit{left:clamp(15px,5vw,52px);bottom:10px;font-size:8px}
+  .scholarship-feature .feature-index{font-size:clamp(8px,2.3vw,11px);line-height:1.2;margin-bottom:5px}
+  .scholarship-feature .feature-copy h2{font-size:clamp(20px,6vw,52px);line-height:1.14;overflow-wrap:normal}
+  html:lang(en) .scholarship-feature .feature-copy h2{font-size:clamp(16px,4.65vw,43px);text-wrap:balance}
+  .scholarship-feature .feature-subtitle{font-size:clamp(11px,2.94vw,17px);line-height:1.35;margin-top:6px}
+  .scholarship-feature .feature-link{font-size:clamp(10px,2.6vw,13px);gap:9px;margin-top:7px;padding-bottom:3px}
+  .scholarship-feature .feature-link span:last-child{font-size:16px;line-height:1.25}
 }

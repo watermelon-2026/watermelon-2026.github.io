@@ -615,3 +615,50 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
 
 /* The scholarship story ends with the contact block, without the global footer utilities. */
 body[data-route="scholarship"] .site-footer .footer-bottom{display:none}
+
+/* Scholarship home feature: a rounded headline and a frameless internal link. */
+@font-face{
+  font-family:"LYC Feature B";
+  src:url("assets/fonts/feature-huangyou.ttf") format("truetype");
+  font-weight:400;
+  font-display:swap;
+  unicode-range:U+6C38,U+8D85,U+5956,U+5B66,U+91D1;
+}
+html:lang(zh) #feature-title,
+html:lang(en) #feature-title{
+  font-family:"Manrope Site","LYC Site Sans SC",var(--sans);
+  font-weight:750;
+  letter-spacing:.015em;
+  line-height:1.12;
+}
+html:lang(zh) #feature-title{
+  font-family:"LYC Feature B","LYC Site Sans SC",var(--sans);
+  font-weight:400;
+  letter-spacing:.075em;
+}
+html:lang(en) #feature-title{letter-spacing:-.035em;text-wrap:balance}
+.scholarship-feature .feature-link{
+  min-height:44px;
+  max-width:100%;
+  margin-top:24px;
+  padding:0;
+  gap:10px;
+  border:0;
+  color:#fff;
+  background:none;
+  font:650 14px/1.25 var(--sans);
+  text-decoration:none;
+  transition:color .2s;
+}
+.scholarship-feature .feature-link-icon{flex:none;display:block;color:#ff9bac;transition:transform .2s}
+.scholarship-feature .feature-link:is(:hover,:focus-visible){color:#ff9bac}
+.scholarship-feature .feature-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.scholarship-feature .feature-link:hover .feature-link-icon{transform:translateX(2px)}
+@media(max-width:980px){
+  .scholarship-feature .feature-copy{padding:0}
+  .scholarship-feature .feature-link{margin-top:9px;padding:0;gap:7px;font-size:clamp(10px,2.75vw,13px)}
+  .scholarship-feature .feature-link-icon{width:14px;height:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .scholarship-feature .feature-link,.scholarship-feature .feature-link-icon{transition:none}
+}

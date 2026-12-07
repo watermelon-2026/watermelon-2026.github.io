@@ -36,6 +36,7 @@ const siteEnglish = {
   "发一条弹幕": "Write a comment",
   "发送": "Send",
   "嗨，我是永超。": "Hi, I'm Yongchao.",
+  "李永超": "Yongchao Li",
   "我还在认识自己。": "I'm still getting to know myself.",
   "喜欢记录，喜欢折腾一些事情，也认真地走过一些别人眼中“应该走”的路。": "I like documenting life and making things. I've also earnestly followed some of the paths others thought I should take.",
   "这个网站用来留下我经历过、正在做，以及慢慢想明白的东西。": "This site holds what I've lived through, what I'm doing now, and what I'm slowly figuring out.",

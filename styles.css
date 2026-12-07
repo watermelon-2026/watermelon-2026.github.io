@@ -1,7 +1,7 @@
 @charset "UTF-8";
 @font-face{
   font-family:"LYC Playful SC";
-  src:url("assets/fonts/home-playful-sc.woff2") format("woff2");
+  src:url("assets/fonts/home-playful-sc.woff2?v=2026120703") format("woff2");
   font-weight:400;
   font-display:swap;
 }

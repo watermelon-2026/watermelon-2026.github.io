@@ -612,3 +612,6 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
   color:#963342;
   font:600 .81em/1.45 "Manrope Site","LYC Site Sans SC",var(--sans);
 }
+
+/* The scholarship story ends with the contact block, without the global footer utilities. */
+body[data-route="scholarship"] .site-footer .footer-bottom{display:none}

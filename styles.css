@@ -588,5 +588,27 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
 /* Darken the article's reading text without changing its typeface or weight. */
 #scholarship-essay .scho-text :is(p:not(.essay-beat),li){color:#292623}
 
-/* Add a small amount of ink while keeping the original handwritten outlines and metrics. */
-#scholarship-essay .scho-text :is(p:not(.essay-beat),li){-webkit-text-stroke:.018em currentColor}
+/* Keep the quote distinct from the neighboring handwritten body text. */
+#scholarship-essay .scho-quote{
+  font-family:"Manrope Site","LYC Site Sans SC",var(--sans);
+  font-style:normal;
+  font-weight:500;
+  letter-spacing:.014em;
+  line-height:1.65;
+}
+#scholarship-essay .scho-quote-src{
+  font-family:"Manrope Site",var(--sans);
+  font-size:clamp(15px,1.35vw,18px);
+  font-weight:750;
+  font-style:normal;
+  letter-spacing:.08em;
+  color:#544d47;
+  white-space:nowrap;
+}
+#scholarship-essay .scho-quote-src>span:first-child{letter-spacing:0}
+.scho-figure .scho-caption-link-note{
+  display:block;
+  margin-top:.3em;
+  color:#963342;
+  font:600 .81em/1.45 "Manrope Site","LYC Site Sans SC",var(--sans);
+}

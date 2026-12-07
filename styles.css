@@ -433,4 +433,49 @@ html:lang(en) :is(#feature-title,.scholarship-heading h1){
 .scho-figure{margin:clamp(18px,3vw,34px) 0}
 .scho-figure a{display:block;border-radius:clamp(10px,1.1vw,16px)}
 .scho-figure img{display:block;width:100%;height:auto;border-radius:clamp(10px,1.1vw,16px)}
-.scho-figure figcaption{margin-top:9px;color:#5c5954;font:500 13px/1.6 var(--sans)}
+.scho-figure figcaption{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:start;
+  gap:9px;
+  margin-top:11px;
+  color:#524e49;
+  font:500 13px/1.6 var(--sans);
+}
+.scho-caption-index{
+  display:inline-flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:.24em;
+  padding:2px 7px;
+  border-radius:5px;
+  background:#fbeced;
+  color:#963342;
+  font:700 11px/1.5 var(--sans);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+@media (min-width:761px){
+  .scho-figure figcaption{gap:10px;font-size:14px}
+  .scho-caption-index{margin-top:1px}
+}
+
+/* Scholarship reading typography. Other views keep the existing site font roles. */
+@font-face{
+  font-family:"LYC Essay Hand SC";
+  src:url("assets/fonts/scholarship-hand-sc.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+}
+#page-scholarship{--scholarship-cjk:"LYC Essay Hand SC"}
+html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
+  font-family:"Manrope Site",var(--scholarship-cjk),var(--sans);
+}
+.essay-toc nav button{display:flex;align-items:baseline;gap:.42em;line-height:1.45}
+.essay-toc .toc-number{flex:none;font-size:.8em;font-variant-numeric:tabular-nums}
+@media(min-width:761px){
+  #scholarship-essay{font-size:18px;line-height:1.85}
+  .essay-toc nav button{font-size:15px;font-weight:600;color:#4c4944}
+  .essay-toc nav button:is(:hover,.is-active,[aria-current="location"]){color:var(--signature)}
+  .essay-toc .back-top{font-size:13px;color:#625e57}
+}

@@ -1,6 +1,12 @@
 'use strict';
 
 const siteEnglish = {
+  "出海经历": "Fieldwork at Sea",
+  "厦门湾航次": "Xiamen Bay Cruise",
+  "厦门湾航次 ·": "Xiamen Bay Cruise ·",
+  "厦门湾航次 · 2026.07.16": "Xiamen Bay Cruise · 2026.07.16",
+  "放大厦门湾航次照片": "Enlarge the Xiamen Bay cruise photo",
+  "厦门湾航次中，有人在甲板上作业，船后可见海面和尾浪": "People at work on the deck during the Xiamen Bay cruise, with the boat's wake behind them",
   "图": "Fig.",
   "GAI 谈捐出奖金时的自我追问": "GAI on the question he asked himself before donating the prize money",
   "与郑强教授合影及一万元奖学金展示": "Photos with Professor Zheng Qiang, including a 10,000-yuan scholarship award",

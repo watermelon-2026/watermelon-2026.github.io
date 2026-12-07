@@ -489,3 +489,21 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
   .essay-toc nav button:is(:hover,.is-active,[aria-current="location"]){color:var(--signature)}
   .essay-toc .back-top{font-size:13px;color:#625e57}
 }
+
+
+/* Scholarship feature: keep all four edges of the supplied photo visible. */
+.scholarship-feature{display:grid;height:auto;min-height:0;background:#242623}
+.scholarship-feature>img{position:static;grid-area:1/1;display:block;width:100%;height:auto;object-fit:contain;z-index:0}
+.scholarship-feature .feature-shade{grid-area:1/1;position:relative;z-index:1;background:linear-gradient(90deg,rgba(10,12,11,.68),rgba(10,12,11,.46) 42%,rgba(10,12,11,.12) 86%);pointer-events:none}
+.scholarship-feature .feature-copy{grid-area:1/1;align-self:center;z-index:2;height:auto;padding-top:0}
+.scholarship-feature .feature-credit{z-index:2;text-shadow:0 1px 3px #111}
+@media(max-width:760px){
+ .scholarship-feature>img{grid-area:1/1}
+ .scholarship-feature .feature-shade{display:none}
+ .scholarship-feature .feature-copy{grid-area:2/1;padding-block:24px 10px}
+ .scholarship-feature .feature-index{margin-bottom:8px}
+ .scholarship-feature .feature-copy h2{font-size:clamp(32px,8vw,44px)}
+ .scholarship-feature .feature-subtitle{margin-top:8px}
+ .scholarship-feature .feature-link{margin-top:13px}
+ .scholarship-feature .feature-credit{position:static;grid-area:3/1;padding:2px var(--gutter) 20px;max-width:none}
+}

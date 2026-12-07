@@ -584,3 +584,6 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
 @media(min-width:761px){
   #scholarship-essay .scho-text :is(p:not(.essay-beat),li){font-size:21px}
 }
+
+/* Darken the article's reading text without changing its typeface or weight. */
+#scholarship-essay .scho-text :is(p:not(.essay-beat),li){color:#292623}

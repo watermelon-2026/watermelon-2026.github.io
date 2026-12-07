@@ -65,6 +65,8 @@ const siteEnglish = {
   "进入永超奖学金故事": "Read the Yongchao Scholarship story",
   "读这个故事": "Read the story",
   "FEATURE IMAGE / 配图待补充 · 暂用 AI 示意影像": "FEATURE IMAGE / Temporary AI-generated illustration",
+  "FEATURE IMAGE / 贵州大学「学习之星」评选现场": "FEATURE IMAGE / Learning Star selection event, Guizhou University",
+  "贵州大学学习之星评选现场，讲台后方投影展示永超奖学金项目": "A presentation on the Yongchao Scholarship at Guizhou University’s Learning Star selection event",
   "一个持续更新的个人空间。": "A personal space that keeps evolving.",
   "目前是一名硕士研究生。学生时代正在接近尾声，我也开始为下一阶段留出空间。": "I'm currently a master's student. As my time as a student draws to a close, I'm making room for the next chapter.",
   "过去做过科研、比赛、学生工作、志愿服务，也获得过一些认可。那些经历都真实地构成了我。只是最近，我开始更认真地分辨：哪些是我真正喜欢的，哪些是别人告诉我“应该”去做的。": "I've done research, entered competitions, taken on student roles, volunteered, and received some recognition. All of those experiences helped shape me. Lately I've started asking myself more seriously which things I genuinely enjoy and which ones I pursued because others thought I should.",

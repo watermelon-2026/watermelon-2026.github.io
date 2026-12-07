@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/* ZCOOL XiaoWei Regular, subset for the desktop Chinese navigation. */
+/* ZCOOL XiaoWei Regular, subset for the Chinese navigation. */
 @font-face{
   font-family:"LYC Nav XiaoWei";
   src:url("assets/fonts/nav-zcool-xiaowei.woff2") format("woff2");
@@ -151,9 +151,7 @@
   text-shadow:0 1px 4px rgba(0,0,0,.6);
   transition:color .3s,text-shadow .3s;
 }
-@media (min-width:981px){
-  html:lang(zh) .main-nav a{font-family:"LYC Nav XiaoWei",var(--serif);font-weight:400}
-}
+html:lang(zh) .main-nav a{font-family:"LYC Nav XiaoWei",var(--serif);font-weight:400}
 .main-nav a:hover{text-shadow:0 1px 6px rgba(0,0,0,.5)}
 /* Keep the current destination distinct from a temporary hover. */
 .main-nav a[aria-current="page"]{color:var(--header-current)}

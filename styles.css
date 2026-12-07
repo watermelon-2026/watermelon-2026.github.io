@@ -491,21 +491,18 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
 }
 
 
-/* Scholarship feature: keep all four edges of the supplied photo visible. */
-.scholarship-feature{display:grid;height:auto;min-height:0;background:#242623}
-.scholarship-feature>img{position:static;grid-area:1/1;display:block;width:100%;height:auto;object-fit:contain;z-index:0}
-.scholarship-feature .feature-shade{grid-area:1/1;position:relative;z-index:1;background:linear-gradient(90deg,rgba(10,12,11,.68),rgba(10,12,11,.46) 42%,rgba(10,12,11,.12) 86%);pointer-events:none}
-.scholarship-feature .feature-copy{grid-area:1/1;align-self:center;z-index:2;height:auto;padding-top:0}
-.scholarship-feature .feature-credit{z-index:2;text-shadow:0 1px 3px #111}
+/* Keep the original feature height and show the complete centered photo. */
+.scholarship-feature{background:#202020}
+.scholarship-feature>img{object-fit:contain;object-position:center}
+.scholarship-feature .feature-copy{text-shadow:0 2px 12px #111}
 @media(max-width:760px){
- .scholarship-feature>img{grid-area:1/1}
- .scholarship-feature .feature-shade{display:none}
- .scholarship-feature .feature-copy{grid-area:2/1;padding-block:24px 10px}
- .scholarship-feature .feature-index{margin-bottom:8px}
- .scholarship-feature .feature-copy h2{font-size:clamp(32px,8vw,44px)}
- .scholarship-feature .feature-subtitle{margin-top:8px}
- .scholarship-feature .feature-link{margin-top:13px}
- .scholarship-feature .feature-credit{position:static;grid-area:3/1;padding:2px var(--gutter) 20px;max-width:none}
+  .scholarship-feature .feature-shade{background:linear-gradient(90deg,rgba(10,12,11,.64),rgba(10,12,11,.23) 80%)}
+  .scholarship-feature .feature-copy{padding-block:0}
+  .scholarship-feature .feature-index{margin-bottom:7px}
+  .scholarship-feature .feature-copy h2{font-size:clamp(30px,8vw,44px);line-height:1.2}
+  .scholarship-feature .feature-subtitle{margin-top:7px}
+  .scholarship-feature .feature-link{margin-top:9px;padding-bottom:4px}
+  .scholarship-feature .feature-link span:last-child{font-size:21px}
 }
 
 /* Give the shared desktop contact block a distinct visual scale. */

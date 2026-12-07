@@ -166,6 +166,12 @@
 .header-email,.language-toggle{display:grid;place-items:center;width:42px;height:44px;padding:0}
 .language-toggle svg{width:30px;height:30px}
 .header-email svg{width:27px;height:27px}
+@media (min-width:981px){
+  .main-nav a{font-size:calc(var(--nav-size) + 1px)}
+  .language-toggle svg{width:31px;height:31px}
+  .header-email svg{width:28px;height:28px}
+}
+
 :is(.header-email,.language-toggle) svg{filter:drop-shadow(0 1px 3px #0008)}
 :is(.has-scrolled,.menu-open) :is(.header-email,.language-toggle) svg{filter:none}
 .language-toggle{border-radius:5px}

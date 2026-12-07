@@ -474,8 +474,8 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
 .essay-toc nav button{display:flex;align-items:baseline;gap:.42em;line-height:1.45}
 .essay-toc .toc-number{flex:none;font-size:.8em;font-variant-numeric:tabular-nums}
 @media(min-width:761px){
-  #scholarship-essay{font-size:18px;line-height:1.85}
-  .essay-toc nav button{font-size:15px;font-weight:600;color:#4c4944}
+  #scholarship-essay{font-size:19px;line-height:1.85}
+  .essay-toc nav button{font-size:16px;font-weight:600;color:#4c4944}
   .essay-toc nav button:is(:hover,.is-active,[aria-current="location"]){color:var(--signature)}
   .essay-toc .back-top{font-size:13px;color:#625e57}
 }

@@ -105,12 +105,11 @@
       status.textContent = '';
       setComposerOpen(false);
       input.value = '';
-      toggle.hidden = !video || isPhoto(video);
+      toggle.hidden = !video;
       if (!video) return;
       if (isPhoto(video)) {
         retrieve(filename(video), 0).then(comments => {
           if (epoch !== activeEpoch || !comments) return;
-          toggle.hidden = false;
           if (comments.length) window.dispatchEvent(new Event('lyc:carousel-photo-comments'));
           comments.slice(-8).forEach((comment, index) => setTimeout(() => {
             if (epoch === activeEpoch) render(comment);
@@ -189,7 +188,7 @@
     if (!active) return null;
     // A video slide's poster is presentation only, not a photo comment target.
     if (active.classList.contains('hero-video')) return active.querySelector('video');
-    return active.querySelector('img:not(.hero-poster)');
+    return active.querySelector('img[data-danmaku]:not(.hero-poster)');
   });
   new MutationObserver(updateViewer).observe(media, { childList: true });
   new MutationObserver(() => { updateViewer(); updateCarousel(); }).observe(viewer, { attributes: true, attributeFilter: ['open'] });

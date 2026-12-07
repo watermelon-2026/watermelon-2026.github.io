@@ -10,14 +10,13 @@
   /* Align the first visible dot with the header mark. */
   .hero .hero-bottom{
     --pager-dot-size:7px;
-    --pager-hit-width:20px;
+    --pager-hit-width:16px;
     left:calc(var(--header-gutter) - (var(--pager-hit-width) - var(--pager-dot-size)) / 2);
     justify-content:start;
   }
-  .hero .carousel-tools{gap:1px}
-  /* Move only the drawings so the adjacent media controls keep their full tap areas. */
-  .hero .carousel-sound-icon{transform:translateX(7px)}
-  .hero .carousel-expand svg{transform:translateX(-7px)}
+  /* Space the three drawings evenly, keeping their 44px tap height. */
+  .hero .carousel-tools{right:12px;gap:0}
+  .hero .carousel-tools>button:not([hidden]){flex:0 0 34px;width:34px}
 }
 
 /* Where both icons are shown, compensate for the different visible right insets:

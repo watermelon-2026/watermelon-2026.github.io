@@ -34,7 +34,7 @@
   let fullscreen = null;
   const menu = $('#menu');
   let carouselTimer = null;
-  let photoComposerOpen = false;
+  let carouselComposerOpen = false;
   let photoHasComments = false;
   let initializing = true;
   let scrollPending = false;
@@ -91,10 +91,10 @@
   function startCarousel() {
     if (fullscreen || initializing) return;
     stopCarousel();
-    if (motion.matches || state.route !== 'home' || document.hidden) return;
+    if (motion.matches || carouselComposerOpen || state.route !== 'home' || document.hidden) return;
     const video = slideVideos[state.slide];
     if (!video) {
-      if (!photoComposerOpen) scheduleNextSlide(photoHasComments ? 11200 : photoDuration);
+      scheduleNextSlide(photoHasComments ? 11200 : photoDuration);
       return;
     }
 
@@ -123,9 +123,9 @@
   }
   window.addEventListener('lyc:carousel-composer', event => {
     const open = event.detail?.open === true;
-    if (open === photoComposerOpen) return;
-    photoComposerOpen = open;
-    if (!slideVideos[state.slide]) startCarousel();
+    if (open === carouselComposerOpen) return;
+    carouselComposerOpen = open;
+    startCarousel();
   });
   window.addEventListener('lyc:carousel-photo-comments', () => {
     if (slideVideos[state.slide] || photoHasComments) return;

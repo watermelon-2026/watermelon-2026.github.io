@@ -50,7 +50,11 @@
     function setComposerOpen(open) {
       form.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
-      if (prefix === 'carousel') window.dispatchEvent(new CustomEvent('lyc:carousel-composer', { detail: { open: open && isPhoto(video) } }));
+      if (prefix === 'carousel') {
+        // On phones, keep the video and its timestamp still while typing.
+        const hold = open && (isPhoto(video) || phoneLayout.matches);
+        window.dispatchEvent(new CustomEvent('lyc:carousel-composer', { detail: { open: hold } }));
+      }
       if (open) input.focus();
     }
 
@@ -184,9 +188,7 @@
     const active = hero.querySelector('.hero-image.is-active');
     if (!active) return null;
     // A video slide's poster is presentation only, not a photo comment target.
-    if (active.classList.contains('hero-video')) {
-      return phoneLayout.matches ? null : active.querySelector('video');
-    }
+    if (active.classList.contains('hero-video')) return active.querySelector('video');
     return active.querySelector('img:not(.hero-poster)');
   });
   new MutationObserver(updateViewer).observe(media, { childList: true });

@@ -9,7 +9,12 @@
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
   .hero:not([data-carousel-media="photo"]) :is(.carousel-danmaku:not([hidden]),.danmaku-layer,.danmaku-form:not([hidden])){display:none}
   /* Align the first visible dot with the header mark. */
-  .hero .hero-bottom{left:calc(var(--header-gutter) - (var(--pager-hit-width) - var(--pager-dot-size)) / 2);justify-content:start}
+  .hero .hero-bottom{
+    --pager-dot-size:9px;
+    --pager-hit-width:24px;
+    left:calc(var(--header-gutter) - (var(--pager-hit-width) - var(--pager-dot-size)) / 2);
+    justify-content:start;
+  }
   .hero .carousel-tools{gap:1px}
   /* Move only the drawings so the adjacent media controls keep their full tap areas. */
   .hero .carousel-sound-icon{transform:translateX(7px)}

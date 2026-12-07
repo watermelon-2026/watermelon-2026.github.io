@@ -6,13 +6,18 @@
   .site-header .menu-button[aria-expanded="true"] .menu-bar-mid{opacity:0}
   .site-header .menu-button[aria-expanded="true"] .menu-bar-bottom{transform:rotate(-45deg) translateY(-5.5px)}
 }
+/* Anchor the drawn edge, not its wider hit box, to the same gutter as the logo.
+   Keep that anchor in wide touch layouts even if their other controls use desktop styles. */
+@media (max-width:760px) and (orientation:portrait), (max-width:980px) and (pointer:coarse), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
+  .hero .hero-bottom{
+    left:calc(var(--header-gutter) - (var(--pager-hit-width) - var(--pager-dot-size)) / 2);
+    justify-content:start;
+  }
+}
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
-  /* Align the first visible dot with the header mark. */
   .hero .hero-bottom{
     --pager-dot-size:7px;
     --pager-hit-width:16px;
-    left:calc(var(--header-gutter) - (var(--pager-hit-width) - var(--pager-dot-size)) / 2);
-    justify-content:start;
   }
   /* Space the three drawings evenly, keeping their 44px tap height. */
   .hero .carousel-tools{right:12px;gap:0}

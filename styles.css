@@ -181,7 +181,8 @@ html[lang="en"] .language-icon-zh{display:inline}
 .menu-button{display:none}
 .site-header :focus-visible{outline-color:currentColor}
 @media (min-width:981px) and (max-width:1100px){
-  .site-header{--nav-size:clamp(16px,1.6vw,18px);padding-inline:clamp(21px,2.2vw,24px);gap:12px}
+  :root{--header-gutter:clamp(21px,2.2vw,24px)}
+  .site-header{--nav-size:clamp(16px,1.6vw,18px);gap:12px}
   .main-nav a{letter-spacing:.015em}
   .main-nav{gap:clamp(12px,calc(8vw - 66px),19px)}
 }

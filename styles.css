@@ -578,3 +578,9 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
   .scholarship-feature .feature-link{font-size:clamp(10px,2.6vw,13px);gap:9px;margin-top:7px;padding-bottom:3px}
   .scholarship-feature .feature-link span:last-child{font-size:16px;line-height:1.25}
 }
+
+/* Increase reading text only: navigation, headings and captions keep their sizes. */
+#scholarship-essay .scho-text :is(p:not(.essay-beat),li){font-size:18px}
+@media(min-width:761px){
+  #scholarship-essay .scho-text :is(p:not(.essay-beat),li){font-size:21px}
+}

@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="site_title">新时代集团官网</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=ZCOOL+XiaoWei&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#2e6b3e; --green2:#3a8050;
+  --gold:#c8a84b;  --gold2:#e8c96a;
+  --ink:#111827;   --muted:#64748b;
+  --faint:#e2e8f0; --bg:#f8fafc; --card:#fff;
+  --serif:'Noto Serif SC',serif;
+  --sans:'Noto Sans SC',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.7}
+
+/* ── Unified Header & Nav (沉浸式透明渐变版) ── */
+.site-header {
+  /* 核心变量：默认透明态的配色（白字、透明底） */
+  --header-bg: transparent;
+  --header-shadow: none;
+  --header-text: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.85);
+  --search-bg: rgba(255, 255, 255, 0.15);
+  --text-glow: 0 1px 4px rgba(0,0,0,0.5); /* 为白字加一层黑色发光，确保在亮色视频上也能看清 */
+
+  position: fixed; /* 悬浮在页面最顶层 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 200;
+  background: var(--header-bg);
+  box-shadow: var(--header-shadow);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  transition: all 0.4s ease; /* 让滚动变色丝滑过渡 */
+}
+
+/* 滚动后 or 切换到其他页面时的【纯白实心态】 */
+.site-header.scrolled,
+.site-header.force-solid {
+  --header-bg: #ffffff;
+  --header-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  --header-text: var(--ink);
+  --header-muted: var(--muted);
+  --search-bg: #f1f5f9;
+  --text-glow: none; /* 变成黑字就不需要发光了 */
+}
+
+.logo-area { display: flex; align-items: center; gap: 14px; text-decoration: none; cursor: pointer; }
+.logo-text-cn { font-family: 'ZCOOL XiaoWei', var(--serif); font-size: 30px; font-weight: 400; color: var(--header-text); text-shadow: var(--text-glow); letter-spacing: .1em; transition: all 0.4s ease; }
+.logo-text-en { font-size: 16px; color: var(--header-muted); text-shadow: var(--text-glow); letter-spacing: .06em; margin-top: -10px; transition: all 0.4s ease; }
+
+.header-right-panel { display: flex; align-items: center; gap: 32px; }
+
+/* 导航栏强制绝对居中 */
+.main-nav { 
+  display: flex; 
+  align-items: center; 
+  gap: 24px; 
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.main-nav a {
+  color: var(--header-text);
+  text-shadow: var(--text-glow);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 4px 0;
+}
+.main-nav a:hover { color: var(--green); text-shadow: none; }
+.main-nav a.active { color: var(--green); text-shadow: none; }
+.main-nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--green);
+  border-radius: 2px;
+}
+
+/* 右侧搜索与图标 */
+.header-tools { display: flex; align-items: center; gap: 16px; border-left: 1px solid rgba(128,128,128,0.4); padding-left: 20px; transition: border-color 0.4s; }
+.site-header.scrolled .header-tools, .site-header.force-solid .header-tools { border-left-color: var(--faint); }
+
+.header-search { display: flex; align-items: center; background: var(--search-bg); border-radius: 20px; overflow: hidden; padding: 4px 12px; transition: background 0.4s ease; }
+.header-search input { border: none; outline: none; background: transparent; padding: 2px 0; font-size: 13px; width: 110px; color: var(--header-text); font-family: var(--sans); transition: color 0.4s ease; }
+.header-search input::placeholder { color: var(--header-muted); }
+.header-search button { background: transparent; border: none; color: var(--header-text); cursor: pointer; font-size: 13px; transition: color 0.4s ease; }
+
+.header-tools > a { color: var(--header-text); text-shadow: var(--text-glow); font-size: 18px; text-decoration: none; display: flex; align-items: center; transition: all 0.4s ease; }
+.header-tools > a:hover { color: var(--green); text-shadow: none; }
+
+/* 语言切换按钮样式 */
+.lang-switch-btn {
+  color: var(--gold) !important;
+  border: 1px solid var(--gold);
+  padding: 2px 8px !important;
+  border-radius: 4px;
+  font-size: 13px !important;
+  cursor: pointer;
+  text-shadow: none !important;
+}
+.lang-switch-btn:hover {
+  background: var(--gold);
+  color: #fff !important;
+}
+
+/* ── Carousel 首页混合轮播 ── */
+.carousel-wrap{
+  position:relative;
+  width:100%;
+  background:#1a2a1a;
+  height:940px;
+  overflow:visible;
+}
+
+/* ✨ 新增：顶部导航栏的渐变黑灰遮罩（从上往下变透明） ✨ */
+.carousel-wrap::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 140px; /* 高度设为 140px，刚好比 80px 的导航栏多出一些过渡空间 */
+  /* 从顶部的 60% 浓度黑色，平滑过渡到完全透明 */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
+  z-index: 5; 
+  pointer-events: none; /* 防止遮罩挡住导航栏的点击事件 */
+}
+
+
+/* 底部数字指示器的渐变黑灰遮罩 */
+.carousel-wrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 80px; 
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 52%, rgba(0, 0, 0, 0) 100%);
+  z-index: 5; 
+  pointer-events: none; 
+}
+
+.swiper {width: 100%; height: 100%;}
+.swiper-slide {position:relative; display:flex; align-items:center; justify-content:center;}
+
+/* ── 视频相关CSS已全部移除 ── */
+
+/* .mute-btn 保留以防万一（无实际元素引用） */
+.mute-btn {
+  position: absolute;
+  right: 40px;
+  bottom: 35px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  backdrop-filter: blur(4px); 
+}
+.mute-btn:hover {
+  background: rgba(0, 0, 0, 0.7);
+  border-color: var(--gold);
+  transform: scale(1.1);
+}
+
+/* 轮播图暂用渐变背景，原始图片可按顺序补入 */
+.slide-1{ background: radial-gradient(ellipse at 72% 36%, #3a8050 0%, #1c3a24 55%, #101c14 100%); }
+.slide-2{ background: radial-gradient(ellipse at 28% 62%, #476b48 0%, #203d31 53%, #101c17 100%); }
+.slide-3{ background: radial-gradient(ellipse at 75% 71%, #676343 0%, #2b4231 47%, #14221b 100%); }
+.slide-4{ background: radial-gradient(ellipse at 32% 31%, #3d6c62 0%, #203b35 48%, #111d18 100%); }
+.slide-5{ background: radial-gradient(ellipse at 58% 64%, #4b7443 0%, #294335 51%, #111f19 100%); }
+
+/* 取消图片上方的全屏暗色遮罩层 */
+.slide-bg-art{position:absolute;inset:0; background: transparent; z-index: 2;}
+
+/* 轮播图底部指示数字标签样式优化 */
+.carousel-dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:10}
+.dot{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  border:1px solid rgba(255,255,255,0.4);
+  color:rgba(255,255,255,0.85);
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  padding:0;
+  transition:all .2s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  outline: none;
+}
+.dot.active{
+  background:var(--gold);
+  border-color:var(--gold2);
+  color:#1a1a1a;
+  transform:scale(1.15);
+}
+
+/* ── Gold strip ── */
+.gold-strip{height:4px;background:linear-gradient(90deg,var(--green),var(--gold),var(--green2))}
+
+/* ── Intro banner ── */
+.intro-banner{width:100%;overflow:hidden}
+.intro-scene{position:relative;min-height:260px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#0a2a1a,#0d3d28 30%,#0a2f3a 65%,#071e2e);overflow:hidden}
+.water-layer{position:absolute;inset:0;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;border:1px solid rgba(100,200,160,.18);animation:rippleOut 6s ease-out infinite;transform:translate(-50%,-50%) scale(0)}
+.r1{width:600px;height:600px;left:50%;top:60%;animation-delay:0s}
+.r2{width:900px;height:900px;left:50%;top:65%;animation-delay:2s}
+.r3{width:1200px;height:1200px;left:50%;top:68%;animation-delay:4s}
+@keyframes rippleOut{0%{transform:translate(-50%,-50%) scale(0);opacity:.6}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.light-rays{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 50% 0%,rgba(100,220,160,.12),transparent 70%),radial-gradient(ellipse 30% 50% at 20% 100%,rgba(50,150,200,.1),transparent 60%),radial-gradient(ellipse 40% 60% at 80% 80%,rgba(200,168,75,.07),transparent 60%)}
+.particles{position:absolute;inset:0;pointer-events:none}
+.p{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(150,230,190,.5);animation:floatUp 8s ease-in-out infinite}
+.p1{left:15%;top:80%;animation-delay:0s;width:3px;height:3px}
+.p2{left:30%;top:90%;animation-delay:1.5s;width:5px;height:5px;background:rgba(200,168,75,.4)}
+.p3{left:50%;top:85%;animation-delay:3s}
+.p4{left:65%;top:88%;animation-delay:4.5s;width:3px;height:3px}
+.p5{left:78%;top:82%;animation-delay:2s;width:5px;height:5px;background:rgba(100,180,240,.4)}
+.p6{left:88%;top:90%;animation-delay:5.5s}
+@keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:1}90%{opacity:.6}100%{transform:translateY(-340px) scale(.4);opacity:0}}
+.intro-content{position:relative;z-index:2;text-align:center;padding:40px 40px;max-width:780px}
+.intro-quote-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px}
+.intro-deco-line{display:block;width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.7))}
+.intro-deco-line.right{background:linear-gradient(90deg,rgba(200,168,75,.7),transparent)}
+.intro-icon{color:rgba(200,168,75,.7);font-size:18px;letter-spacing:4px}
+.intro-quote{font-family:var(--serif);font-size:clamp(20px,3.2vw,34px);font-weight:600;color:rgba(255,255,255,.93);line-height:1.7;margin-bottom:20px;text-shadow:0 2px 24px rgba(0,0,0,.5);letter-spacing:.05em}
+.intro-quote em{font-style:normal;color:#7ee8b8;border-bottom:1px solid rgba(126,232,184,.35);padding-bottom:1px}
+.intro-sub{font-size:13px;color:rgba(255,255,255,.45);letter-spacing:.12em;margin-bottom:28px}
+.intro-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.itag{display:inline-block;padding:5px 16px;border:1px solid rgba(126,232,184,.25);color:rgba(200,240,220,.75);font-size:13px;border-radius:20px;background:rgba(255,255,255,.04);transition:border-color .2s,color .2s}
+.itag:hover{border-color:rgba(200,168,75,.5);color:var(--gold2)}
+
+/* ── Section pages ── */
+.section-page{display:none;animation:fadeIn .3s ease}
+.section-page.visible{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#home-screen{display:block}
+
+/* ═════════ 独立的全局左右布局 ═════════ */
+/* 为悬浮导航栏流出顶部空间：原 40px，导航栏 80px，合计 120px */
+.page-layout-wrapper { max-width: 1100px; margin: 120px auto 40px; display: flex; align-items: flex-start; gap: 40px; padding: 0 32px 64px; }
+.global-sidebar { position: sticky; top: 100px; width: 160px; flex-shrink: 0; padding-top: 10px; }
+.global-sidebar .sidebar-title { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 12px; letter-spacing: .05em; padding-left: 14px; }
+.global-sidebar a { display: block; padding: 8px 14px; margin-bottom: 4px; color: var(--muted); text-decoration: none; font-size: 13.5px; border-left: 2px solid var(--faint); transition: all .2s ease; }
+.global-sidebar a:hover { color: var(--green); border-left-color: rgba(46,107,62,.4); background: linear-gradient(90deg, rgba(237,244,239,0.5), transparent); }
+.global-sidebar a.active-side { color: var(--green); font-weight: 600; border-left-color: var(--green); background: linear-gradient(90deg, #edf4ef, transparent); }
+.page-main-content { flex: 1; min-width: 0; }
+
+/* ── Title Bar ── */
+.page-title-bar{background:var(--green);padding:28px 36px;margin-bottom:28px;position:relative;overflow:hidden;border-radius:4px;}
+.page-title-bar::after{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.05)}
+.page-title-bar h1{font-family:var(--serif);font-size:24px;font-weight:700;color:#fff;letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+.page-title-bar h1::before{content:'';display:inline-block;width:4px;height:22px;background:var(--gold);border-radius:2px}
+.page-title-bar p{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px;letter-spacing:.04em;padding-left:14px}
+
+/* ── Card ── */
+.card{background:var(--card);border:1px solid var(--faint);margin-bottom:20px;border-radius:4px; scroll-margin-top: 100px;}
+.card-head{background:var(--green);color:#fff;padding:10px 18px;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.05em;display:flex;align-items:center;gap:8px;border-radius:3px 3px 0 0;}
+.card-head::before{content:'';display:inline-block;width:3px;height:14px;background:var(--gold);border-radius:2px}
+.card-body{padding:20px 24px}
+
+/* ── Timeline ── */
+.tl-item{display:grid;grid-template-columns:96px 1fr;gap:0 16px;padding:12px 0;border-bottom:1px dashed var(--faint);font-size:13px}
+.tl-item:last-child{border-bottom:none;padding-bottom:0}
+.tl-year{color:var(--green2);font-weight:500;padding-top:2px;line-height:1.5}
+.tl-title{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.tl-sub{color:var(--muted);line-height:1.6}
+.tl-tag{display:inline-block;font-size:11px;padding:1px 8px;background:#edf4ef;color:var(--green2);border:1px solid #c8dece;border-radius:2px;margin-top:4px}
+
+/* ── Profile ── */
+.profile-grid{display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:start}
+.profile-photo{width:160px;height:200px;background:linear-gradient(135deg,#c8e6d4,#a8d4b8);border:1px solid var(--faint);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:48px;color:var(--green);overflow:hidden;border-radius:4px;}
+.profile-name{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-bottom:4px}
+.profile-degree{font-size:13px;color:var(--green2);margin-bottom:14px}
+.info-row{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--faint);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-l{color:var(--muted);width:54px;flex-shrink:0}
+.info-v a{color:var(--green);text-decoration:none}
+.kw-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kw{padding:3px 10px;font-size:12px;background:#edf4ef;color:var(--green2);border:1px solid #c8dece;border-radius:2px}
+
+/* ── Research grid ── */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res-box{border:1px solid var(--faint);border-left:3px solid var(--green);padding:14px 16px;transition:border-left-color .2s,background .2s;border-radius:0 4px 4px 0;}
+.res-box:hover{border-left-color:var(--gold);background:#fffef5}
+.res-box-icon{font-size:22px;margin-bottom:6px}
+.res-box-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.res-box-desc{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* ── Publications ── */
+.pub-row{display:grid;grid-template-columns:28px 1fr;gap:0 12px;padding:12px 0;border-bottom:1px dashed var(--faint);font-size:13px}
+.pub-row:last-child{border-bottom:none;padding-bottom:0}
+.pub-n{color:var(--gold);font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.4}
+.pub-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px;line-height:1.5}
+.pub-authors{color:var(--muted);margin-bottom:4px}
+.pub-tag{display:inline-block;font-size:11px;padding:1px 7px;background:var(--green);color:#fff;border-radius:2px}
+
+/* ── Hobbies ── */
+.hobby-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.hobby-card{background:#f8faf8;border:1px solid var(--faint);padding:18px 14px;text-align:center;transition:border-color .2s,box-shadow .2s;border-radius:4px;}
+.hobby-card:hover{border-color:var(--green2);box-shadow:0 2px 12px rgba(46,107,62,.08)}
+.hobby-icon{font-size:30px;margin-bottom:8px}
+.hobby-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.hobby-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── Footer ── */
+footer{background:#1c3a24;color:rgba(255,255,255,.5);text-align:center;padding:20px 32px;font-size:13px}
+footer a{color:var(--gold2);text-decoration:none}
+.footer-bar{width:36px;height:2px;background:var(--gold);margin:0 auto 10px}
+
+/* ── Responsive ── */
+@media(max-width:1150px){
+  /* 手机端取消透明叠加，强行恢复白底防重叠 */
+  .site-header { 
+    flex-wrap: wrap; height: auto; padding: 16px 20px; gap: 16px; justify-content: center; 
+    position: relative;
+    --header-bg: #ffffff;
+    --header-shadow: 0 1px 8px rgba(0,0,0,0.06);
+    --header-text: var(--ink);
+    --header-muted: var(--muted);
+    --search-bg: #f1f5f9;
+    --text-glow: none;
+  }
+  .header-right-panel { flex-wrap: wrap; justify-content: center; gap: 16px; }
+  
+  .main-nav { 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 12px; 
+    position: relative; 
+    left: auto; 
+    transform: none; 
+  }
+  
+  .header-tools { border-left: none; padding-left: 0; }
+  .page-layout-wrapper{flex-direction:column; padding:0 16px 40px; margin-top: 20px; gap:20px;}
+  .global-sidebar{position:static; width:100%; border-bottom:1px solid var(--faint); padding-bottom:12px;}
+  .global-sidebar a{display:inline-block; border-left:none; padding:6px 12px; border-radius:4px; margin-right:8px;}
+  .global-sidebar a.active-side{border-left-color:transparent;}
+  .profile-grid{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:1fr}
+  .carousel-wrap{height:380px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="mainHeader">
+  <div class="logo-area" onclick="showPage('home')">
+    <div>
+      <div class="logo-text-cn" id="logo-name">新时代集团</div>
+      <div class="logo-text-en">NEW ERA GROUP</div>
+    </div>
+  </div>
+
+  <div class="header-right-panel">
+    <nav class="main-nav">
+      <a onclick="showPage('home')"    id="nav-home"     class="active" data-i18n="nav_home">新时代集团简介</a>
+      <a onclick="showPage('about')"   id="nav-about"                   data-i18n="nav_about">厂牌成员</a>
+      <a onclick="showPage('edu')"     id="nav-edu"                     data-i18n="nav_edu">线下活动</a>
+      <a onclick="showPage('exp')"     id="nav-exp"                     data-i18n="nav_exp">研究方向</a>
+      <a onclick="showPage('research')" id="nav-research"                data-i18n="nav_research">研究成果</a>
+      <a onclick="showPage('pub')"     id="nav-pub"                     data-i18n="nav_pub">NEG新闻</a>
+      <a onclick="showPage('hobby')"   id="nav-hobby"                   data-i18n="nav_hobby">兴趣爱好</a>
+      <a onclick="showPage('contact')" id="nav-contact"                 data-i18n="nav_contact">联系我们</a>
+    </nav>
+
+    <div class="header-tools">
+      <a onclick="toggleLanguage()" id="lang-btn" class="lang-switch-btn">English</a>
+      <div class="header-search">
+        <input type="text" id="search-input" placeholder="搜索…">
+        <button>🔍</button>
+      </div>
+      <a href="https://cee.xmu.edu.cn/" target="_blank" title="学院主页">🔗</a>
+      <a href="mailto:yourmail@stu.xmu.edu.cn" title="联系邮箱">✉️</a>
+    </div>
+  </div>
+</header>
+
+<div id="home-screen">
+  <div class="carousel-wrap">
+
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        
+        <div class="swiper-slide slide-1">
+          <div class="slide-bg-art"></div>
+        </div>
+        <div class="swiper-slide slide-2">
+          <div class="slide-bg-art"></div>
+        </div>
+        <div class="swiper-slide slide-3">
+          <div class="slide-bg-art"></div>
+        </div>
+        <div class="swiper-slide slide-4">
+          <div class="slide-bg-art"></div>
+        </div>
+        <div class="swiper-slide slide-5">
+          <div class="slide-bg-art"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-dots" id="customPagination">
+      <button class="dot active" onclick="jumpToSlide(0)">1</button>
+      <button class="dot" onclick="jumpToSlide(1)">2</button>
+      <button class="dot" onclick="jumpToSlide(2)">3</button>
+      <button class="dot" onclick="jumpToSlide(3)">4</button>
+      <button class="dot" onclick="jumpToSlide(4)">5</button>
+    </div>
+    
+  </div>
+  
+  <div class="gold-strip"></div>
+  <div class="intro-banner">
+    <div class="intro-scene">
+      <div class="water-layer"><div class="ripple r1"></div><div class="ripple r2"></div><div class="ripple r3"></div></div>
+      <div class="light-rays"></div>
+      <div class="particles"><span class="p p1"></span><span class="p p2"></span><span class="p p3"></span><span class="p p4"></span><span class="p p5"></span><span class="p p6"></span></div>
+      <div class="intro-content">
+        <div class="intro-quote-wrap"><span class="intro-deco-line left"></span><span class="intro-icon">〜</span><span class="intro-deco-line right"></span></div>
+        <h2 class="intro-quote" id="banner-quote">我在<em>水与光</em>之间寻找污染的痕迹，<br>也在<em>山野</em>之间寻找自己。</h2>
+        <p class="intro-sub" data-i18n="banner_sub">厦门大学 · 环境与生态学院 · 水体污染监测研究</p>
+        <div class="intro-tags">
+          <span class="itag" data-i18n="tag1">💧 水体监测</span><span class="itag" data-i18n="tag2">🛰 遥感技术</span><span class="itag" data-i18n="tag3">🌿 生态保护</span><span class="itag" data-i18n="tag4">🏔 山野徒步</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-about" class="section-page">
+  <div class="page-layout-wrapper">
+    <aside class="global-sidebar">
+      <div class="sidebar-title" data-i18n="side_title_nav">导航窗格</div>
+      <a href="#about-profile" class="active-side" data-i18n="side_about_p1">个人信息</a>
+      <a href="#about-intro" data-i18n="side_about_p2">关于我</a>
+      <a href="#about-skills" data-i18n="side_about_p3">技能与工具</a>
+    </aside>
+    <div class="page-main-content">
+      <div class="page-title-bar"><h1 data-i18n="nav_about">团队成员</h1><p>Team Members</p></div>
+      <div class="card" id="about-profile">
+        <div class="card-body">
+          <div class="profile-grid">
+            <div class="profile-photo" data-i18n="photo_placeholder">你</div>
+            <div>
+              <div class="profile-name" data-i18n="my_name">你的名字</div>
+              <div class="profile-degree" data-i18n="my_degree">硕士研究生 · 环境科学与工程 · 厦门大学环境与生态学院</div>
+              <div class="info-row"><span class="info-l" data-i18n="lbl_advisor">导师</span><span class="info-v" data-i18n="val_advisor">某某教授</span></div>
+              <div class="info-row"><span class="info-l" data-i18n="lbl_enroll">入学</span><span class="info-v" data-i18n="val_enroll">2023 年 9 月</span></div>
+              <div class="info-row"><span class="info-l" data-i18n="lbl_email">邮箱</span><span class="info-v"><a href="mailto:yourmail@stu.xmu.edu.cn">yourmail@stu.xmu.edu.cn</a></span></div>
+              <div class="info-row"><span class="info-l" data-i18n="lbl_addr">地址</span><span class="info-v" data-i18n="val_addr">福建省厦门市思明区厦门大学</span></div>
+              <div class="kw-wrap">
+                <span class="kw" data-i18n="kw1">水体监测</span><span class="kw" data-i18n="kw2">遥感技术</span><span class="kw" data-i18n="kw3">环境科学</span>
+                <span class="kw">Python</span><span class="kw">ArcGIS</span><span class="kw" data-i18n="kw4">生态保护</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="about-intro">
+        <div class="card-head" data-i18n="side_about_p2">关于我</div>
+        <div class="card-body" style="font-size:14px;color:#444;line-height:1.9" id="about-me-desc">
+          <p style="margin-bottom:12px">你好！我是来自厦门大学环境与生态学院的研究生，专业方向为环境科学与工程，目前在某某教授课题组开展研究工作。</p>
+          <p style="margin-bottom:12px">我的研究聚焦于水体污染监测与评估，综合运用遥感影像分析、水质理化检测和数据驱动模型，探索近海及内陆水体污染的时空规律与驱动机制。</p>
+          <p>在科研之外，我喜欢用镜头记录野外调研时的风景，也热衷于山野徒步。我相信，真正理解自然，需要既有数据的严谨，也有脚踏大地的温度。</p>
+        </div>
+      </div>
+      <div class="card" id="about-skills">
+        <div class="card-head" data-i18n="side_about_p3">技能与工具</div>
+        <div class="card-body">
+          <div class="tl-item"><div class="tl-year" data-i18n="sk1">编程语言</div><div><div class="tl-sub">Python · R · MATLAB</div></div></div>
+          <div class="tl-item"><div class="tl-year" data-i18n="sk2">专业软件</div><div><div class="tl-sub">ArcGIS · ENVI · QGIS · Origin · SPSS</div></div></div>
+          <div class="tl-item"><div class="tl-year" data-i18n="sk3">语言能力</div><div><div class="tl-sub" data-i18n="sk3_detail">普通话（母语）· 英语（CET-6，可阅读英文文献及撰写英文摘要）</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-edu" class="section-page">
+  <div class="page-layout-wrapper">
+    <aside class="global-sidebar">
+      <div class="sidebar-title" data-i18n="side_title_nav">导航窗格</div>
+      <a href="#edu-degree" class="active-side" data-i18n="side_edu_p1">学历经历</a>
+      <a href="#edu-course" data-i18n="side_edu_p2">主修课程</a>
+    </aside>
+    <div class="page-main-content">
+      <div class="page-title-bar"><h1 data-i18n="nav_edu">线下活动</h1><p>Offline Events</p></div>
+      <div class="card" id="edu-degree">
+        <div class="card-head" data-i18n="side_edu_p1">学历经历</div>
+        <div class="card-body">
+          <div class="tl-item">
+            <div class="tl-year" data-i18n="edu1_year">2023 — 至今</div>
+            <div><div class="tl-title" data-i18n="edu1_school">厦门大学</div><div class="tl-sub" id="edu1_sub">环境与生态学院 · 环境科学与工程 · 硕士研究生<br>导师：某某教授 · 研究方向：水体污染监测与评估</div><span class="tl-tag" data-i18n="tag_studying">在读</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2019 — 2023</div>
+            <div><div class="tl-title" data-i18n="edu2_school">某某大学</div><div class="tl-sub" id="edu2_sub">某某学院 · 环境工程 · 工学学士<br>GPA：3.8 / 4.0 · 毕业论文：《某某题目》</div><span class="tl-tag" data-i18n="tag_grad">优秀毕业生</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year" data-i18n="edu3_year">2022 夏</div>
+            <div><div class="tl-title" data-i18n="edu3_school">某某大学（访学）</div><div class="tl-sub" id="edu3_sub">暑期学校 · 国际交流项目<br>完成 XX 课程，与来自20余国学生共同学习</div><span class="tl-tag" data-i18n="tag_inter">国际交流</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="edu-course">
+        <div class="card-head" data-i18n="side_edu_p2">主修课程</div>
+        <div class="card-body">
+          <div class="tl-item"><div class="tl-year" data-i18n="course_grad">研究生</div><div><div class="tl-sub" data-i18n="course_grad_det">环境监测与评价 · 水污染控制 · 遥感原理与应用 · 环境统计学 · 科技论文写作</div></div></div>
+          <div class="tl-item"><div class="tl-year" data-i18n="course_under">本科</div><div><div class="tl-sub" data-i18n="course_under_det">环境化学 · 水力学 · 生态学 · 地理信息系统 · 环境规划与管理 · 大气污染控制工程</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-exp" class="section-page">
+  <div class="page-layout-wrapper">
+    <aside class="global-sidebar">
+      <div class="sidebar-title" data-i18n="side_title_nav">导航窗格</div>
+      <a href="#exp-research" class="active-side" data-i18n="side_exp_p1">科研经历</a>
+      <a href="#exp-social" data-i18n="side_exp_p2">社会经历</a>
+    </aside>
+    <div class="page-main-content">
+      <div class="page-title-bar"><h1 data-i18n="nav_exp">研究方向</h1><p>Research Fields</p></div>
+      <div class="card" id="exp-research">
+        <div class="card-head" data-i18n="side_exp_p1">科研经历</div>
+        <div class="card-body">
+          <div class="tl-item">
+            <div class="tl-year" data-i18n="exp1_year">2023.09 — 至今</div>
+            <div><div class="tl-title" data-i18n="exp1_title">研究助理 · 厦门大学 XX 课题组</div><div class="tl-sub" data-i18n="exp1_sub">参与国家自然科学基金项目「某某项目名称」，负责野外采样与实验室分析、数据处理与可视化，协助完成两篇论文的实验部分及图表制作。</div><span class="tl-tag" data-i18n="tag_nsfc">国家自科基金</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2023.06 — 08</div>
+            <div><div class="tl-title" data-i18n="exp2_title">科研实习生 · 某某研究院环境监测部门</div><div class="tl-sub" data-i18n="exp2_sub">参与区域大气污染监测项目，独立完成某某模块数据分析，撰写专项 analysis 报告两份，获优秀实习生评价。</div><span class="tl-tag" data-i18n="tag_best_intern">优秀实习生</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="exp-social">
+        <div class="card-head" data-i18n="side_exp_p2">社会经历</div>
+        <div class="card-body">
+          <div class="tl-item">
+            <div class="tl-year">2021.09 — 2022.06</div>
+            <div><div class="tl-title" data-i18n="exp3_title">学生会副主席 · 某某大学某某学院</div><div class="tl-sub" data-i18n="exp3_sub">负责组织大型活动5场，参与人数逾千人；协调各部门日常工作，获评「优秀学生干部」。</div><span class="tl-tag" data-i18n="tag_leader">优秀学生干部</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2020.09 — 2022.06</div>
+            <div><div class="tl-title" data-i18n="exp4_title">环保志愿者队长 · 某某大学绿色环保协会</div><div class="tl-sub" data-i18n="exp4_sub">组织开展河道清洁、环保宣讲等活动共12次，累计参与人次超600人，获评「校级优秀社团」。</div><span class="tl-tag" data-i18n="tag_club">校级优秀社团</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-research" class="section-page">
+  <div class="page-layout-wrapper">
+    <aside class="global-sidebar">
+      <div class="sidebar-title" data-i18n="side_title_nav">导航窗格</div>
+      <a href="#res-fields" class="active-side" data-i18n="side_res_p1">主要研究领域</a>
+      <a href="#res-projects" data-i18n="side_res_p2">当前研究项目</a>
+    </aside>
+    <div class="page-main-content">
+      <div class="page-title-bar"><h1 data-i18n="nav_research">研究成果</h1><p>Research Outputs</p></div>
+      <div class="card" id="res-fields">
+        <div class="card-head" data-i18n="side_res_p1">主要研究领域</div>
+        <div class="card-body">
+          <div class="res-grid">
+            <div class="res-box">
+              <div class="res-box-icon">💧</div>
+              <div class="res-box-title" data-i18n="field1_title">水体污染监测</div>
+              <div class="res-box-desc" data-i18n="field1_desc">基于多源遥感影像与地面实测数据，研究近海及内陆水体水质的时空动态变化规律，探索污染物浓度反演算法与快速评估方法。</div>
+            </div>
+            <div class="res-box">
+              <div class="res-box-icon">🛰</div>
+              <div class="res-box-title" data-i18n="field2_title">遥感与地理信息</div>
+              <div class="res-box-desc" data-i18n="field2_desc">综合运用 Sentinel、Landsat 等卫星数据，结合 GIS 空间分析技术，开展大范围水环境变化监测与生态评估。</div>
+            </div>
+            <div class="res-box">
+              <div class="res-box-icon">🤖</div>
+              <div class="res-box-title" data-i18n="field3_title">环境大数据分析</div>
+              <div class="res-box-desc" data-i18n="field3_desc">应用机器学习与深度学习方法处理多维环境数据，提升水质预测精度与污染溯源能力。</div>
+            </div>
+            <div class="res-box">
+              <div class="res-box-icon">🌿</div>
+              <div class="res-box-title" data-i18n="field4_title">污染物迁移转化</div>
+              <div class="res-box-desc" data-i18n="field4_desc">研究重金属及新兴污染物在水–沉积物–生物界面的迁移转化行为，评估其生态风险与健康效应。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="res-projects">
+        <div class="card-head" data-i18n="side_res_p2">当前研究项目</div>
+        <div class="card-body">
+          <div class="tl-item"><div class="tl-year" data-i18n="proj1_year">2023 — 至今</div><div><div class="tl-title" data-i18n="proj1_title">国家自然科学基金项目</div><div class="tl-sub" data-i18n="proj1_sub">「某某项目名称」· 参与角色：研究助理<br>负责野外采样设计、水质数据采集与遥感数据预处理。</div><span class="tl-tag" data-i18n="tag_ongoing">在研</span></div></div>
+          <div class="tl-item"><div class="tl-year">2022</div><div><div class="tl-title" data-i18n="proj2_title">本科毕业设计</div><div class="tl-sub" data-i18n="proj2_sub">《某某题目》· 指导教师：某某教授<br>基于 XX 方法对 YY 地区水体污染进行评估与溯源分析。</div><span class="tl-tag" data-i18n="tag_finished">已完成</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-pub" class="section-page">
+  <div class="page-layout-wrapper">
+    <aside class="global-sidebar">
+      <div class="sidebar-title" data-i18n="side_title_nav">导航窗格</div>
+      <a href="#pub-papers" class="active-side" data-i18n="side_pub_p1">学术论文</a>
+      <a href="#pub-patents" data-i18n="side_pub_p2">专利</a>
+      <a href="#pub-awards" data-i18n="side_pub_p3">竞赛与荣誉</a>
+    </aside>
+    <div class="page-main-content">
+      <div class="page-title-bar"><h1 data-i18n="nav_pub">NEG新闻</h1><p>NEG News</p></div>
+      <div class="card" id="pub-papers">
+        <div class="card-head" data-i18n="side_pub_p1">学术论文</div>
+        <div class="card-body">
+          <div class="pub-row"><span class="pub-n">1</span><div><div class="pub-title" data-i18n="paper1_title">某某论文题目：关于 XX 水体污染物迁移机制的研究</div><div class="pub-authors" id="paper1_auth"><strong>你的名字</strong>，合作者A，合作者B，某某教授</div><span class="pub-tag">Under Review · 2024</span></div></div>
+          <div class="pub-row"><span class="pub-n">2</span><div><div class="pub-title" data-i18n="paper2_title">某某论文题目：基于遥感的近海水质动态监测方法</div><div class="pub-authors" id="paper2_auth">合作者A，<strong>你的名字</strong>，某某教授</div><span class="pub-tag">Environmental Science & Technology · 2023</span></div></div>
+        </div>
+      </div>
+      <div class="card" id="pub-patents">
+        <div class="card-head" data-i18n="side_pub_p2">专利</div>
+        <div class="card-body">
+          <div class="pub-row"><span class="pub-n">1</span><div><div class="pub-title" data-i18n="patent1_title">某某发明专利：一种用于 XX 的检测装置及方法</div><div class="pub-authors" id="patent1_auth">某某教授，<strong>你的名字</strong> · 申请号：202XXXXXXXXX</div><span class="pub-tag" data-i18n="tag_patent">发明专利 · 已授权</span></div></div>
+        </div>
+      </div>
+      <div class="card" id="pub-awards">
+        <div class="card-head" data-i18n="side_pub_p3">竞赛与荣誉</div>
+        <div class="card-body">
+          <div class="pub-row"><span class="pub-n">1</span><div><div class="pub-title" data-i18n="award1_title">全国大学生环境科学竞赛 · 全国一等奖</div><div class="pub-authors" id="award1_auth">厦门大学代表队 · 参赛题目：《某某》</div><span class="pub-tag" data-i18n="tag_award">竞赛获奖 · 2022</span></div></div>
+          <div class="pub-row"><span class="pub-n">2</span><div><div class="pub-title" data-i18n="award2_title">某某奖学金</div><div class="pub-authors" id="award2_auth">厦门大学 · 2023—2024 学年</div><span class="pub-tag" data-i18n="tag_honor">荣誉奖项</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-hobby" class="section-page">
+  <div class="page-layout-wrapper">
+    <aside class="global-sidebar">
+      <div class="sidebar-title" data-i18n="side_title_nav">导航窗格</div>
+      <a href="#hobby-life" class="active-side" data-i18n="side_hobby_p1">生活爱好</a>
+    </aside>
+    <div class="page-main-content">
+      <div class="page-title-bar"><h1 data-i18n="nav_hobby">兴趣爱好</h1><p>Hobbies & Interests</p></div>
+      <div class="card" id="hobby-life">
+        <div class="card-head" data-i18n="side_hobby_p1">生活爱好</div>
+        <div class="card-body">
+          <div class="hobby-grid">
+            <div class="hobby-card"><div class="hobby-icon">📷</div><div class="hobby-name" data-i18n="hb1_n">摄影</div><div class="hobby-desc" data-i18n="hb1_d">热爱用镜头记录野外调研时遇到的风景与生态瞬间</div></div>
+            <div class="hobby-card"><div class="hobby-icon">🏔️</div><div class="hobby-name" data-i18n="hb2_n">户外徒步</div><div class="hobby-desc" data-i18n="hb2_d">相信脚踏大地才能真正理解自然与环境</div></div>
+            <div class="hobby-card"><div class="hobby-icon">📚</div><div class="hobby-name" data-i18n="hb3_n">阅读</div><div class="hobby-desc" data-i18n="hb3_d">偏爱自然文学与科学史，最近在读《寂静的春天》</div></div>
+            <div class="hobby-card"><div class="hobby-icon">🎸</div><div class="hobby-name" data-i18n="hb4_n">吉他</div><div class="hobby-desc" data-i18n="hb4_d">自学指弹，偶尔在宿舍楼道里弹给自己听</div></div>
+            <div class="hobby-card"><div class="hobby-icon">🏃</div><div class="hobby-name" data-i18n="hb5_n">跑步</div><div class="hobby-desc" data-i18n="hb5_d">每周沿厦大操场跑步，享受早晨的安静</div></div>
+            <div class="hobby-card"><div class="hobby-icon">✈️</div><div class="hobby-name" data-i18n="hb6_n">旅行</div><div class="hobby-desc" data-i18n="hb6_d">去过的地方大多和水有关：海边、湿地、溪流</div></div>
+            <div class="hobby-card"><div class="hobby-icon">🍳</div><div class="hobby-name" data-i18n="hb7_n">烹饪</div><div class="hobby-desc" data-i18n="hb7_d">喜欢做闽南家常菜，实验室聚餐经常负责下厨</div></div>
+            <div class="hobby-card"><div class="hobby-icon">🎬</div><div class="hobby-name" data-i18n="hb8_n">纪录片</div><div class="hobby-desc" data-i18n="hb8_d">BBC 自然系列的忠实观众，《蓝色星球》看了三遍</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-contact" class="section-page">
+  <div class="page-layout-wrapper">
+    <aside class="global-sidebar">
+      <div class="sidebar-title" data-i18n="side_title_nav">导航窗格</div>
+      <a href="#contact-info" class="active-side" data-i18n="side_contact_p1">联系方式</a>
+    </aside>
+    <div class="page-main-content">
+      <div class="page-title-bar"><h1 data-i18n="nav_contact">联系我们</h1><p>Contact Us</p></div>
+      <div class="card" id="contact-info">
+        <div class="card-head" data-i18n="side_contact_p1">联系方式</div>
+        <div class="card-body">
+          <div class="tl-item"><div class="tl-year">邮箱</div><div><div class="tl-sub"><a href="mailto:yourmail@stu.xmu.edu.cn">yourmail@stu.xmu.edu.cn</a></div></div></div>
+          <div class="tl-item"><div class="tl-year">地址</div><div><div class="tl-sub">福建省厦门市思明区厦门大学</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="site-footer">
+  <div class="footer-bar"></div>
+  <p>© 2024 你的名字 · 厦门大学环境与生态学院 · <a href="mailto:yourmail@stu.xmu.edu.cn">yourmail@stu.xmu.edu.cn</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+// ── 导航栏滚动与动态沉浸式控制 ──
+var header = document.getElementById('mainHeader');
+
+// 监听页面向下滚动
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+// ── 页面切换 ──
+var navMap = { home:'nav-home', about:'nav-about', edu:'nav-edu', exp:'nav-exp', research:'nav-research', pub:'nav-pub', hobby:'nav-hobby', contact:'nav-contact' };
+
+function showPage(id) {
+  document.getElementById('home-screen').style.display = id==='home' ? 'block' : 'none';
+  
+  ['about','edu','exp','research','pub','hobby','contact'].forEach(function(p){
+    document.getElementById('page-'+p).classList.toggle('visible', p===id);
+  });
+  
+  Object.keys(navMap).forEach(function(k){
+    document.getElementById(navMap[k]).classList.toggle('active', k===id);
+  });
+  
+  window.scrollTo({top:0, behavior:'smooth'});
+  
+  // 💡 智能判断逻辑：如果当前不在“首页”，为了防止透明导航栏与白色背景重叠，强制导航变回实心白底！
+  if (id !== 'home') {
+    header.classList.add('force-solid');
+  } else {
+    header.classList.remove('force-solid');
+    // 回到首页时，强制触发一次滚动判断，确保在顶端时导航能恢复全透明（同时触发logo切换）
+    window.dispatchEvent(new Event('scroll'));
+  }
+
+  if(id === 'home' && window.mySwiperInstance) {
+    window.mySwiperInstance.update();
+  }
+}
+
+// ── 纯图片轮播配置 ──
+var swiperConfig = {
+  loop: true,
+  speed: 1000,
+  effect: 'fade',
+  autoplay: {
+    delay: 4500,
+    disableOnInteraction: false,
+  },
+  on: {
+    slideChange: function () {
+      var realIndex = this.realIndex;
+      var dots = document.querySelectorAll('#customPagination .dot');
+      dots.forEach(function(dot, idx){
+        dot.classList.toggle('active', idx === realIndex);
+      });
+    }
+  }
+};
+
+if (typeof Swiper === 'function') {
+  window.mySwiperInstance = new Swiper('.mySwiper', swiperConfig);
+}
+
+function jumpToSlide(index) {
+  if(window.mySwiperInstance) {
+    window.mySwiperInstance.slideToLoop(index);
+  }
+}
+
+// ── 滚动监听 (Scroll Spy) ──
+document.addEventListener("DOMContentLoaded", function() {
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.id;
+        if (!id) return;
+        var activeLink = document.querySelector('.global-sidebar a[href="#' + id + '"]');
+        if (activeLink) {
+          var links = activeLink.closest('.global-sidebar').querySelectorAll('a');
+          links.forEach(function(l) { l.classList.remove('active-side'); });
+          activeLink.classList.add('active-side');
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' }); 
+
+  document.querySelectorAll('.card').forEach(function(card) {
+    observer.observe(card);
+  });
+});
+
+// ═════════ 语言国际化逻辑 ═════════
+const i18nTokens = {
+  zh: {
+    site_title: "新时代集团官网",
+    logo_name: "新时代集团",
+    nav_home: "新时代集团简介",
+    nav_about: "团队成员",
+    nav_edu: "线下活动",
+    nav_exp: "研究方向",
+    nav_research: "研究成果",
+    nav_pub: "NEG新闻",
+    nav_hobby: "兴趣爱好",
+    nav_contact: "联系我们",
+    lang_btn: "English",
+    search_placeholder: "搜索…",
+    
+    banner_quote: "我在<em>水与光</em>之间寻找污染的痕迹，<br>也在<em>山野</em>之间寻找自己。",
+    banner_sub: "厦门大学 · 环境与生态学院 · 水体污染监测研究",
+    tag1: "💧 水体监测", tag2: "🛰 遥感技术", tag3: "🌿 生态保护", tag4: "🏔 山野徒步",
+    
+    side_title_nav: "导航窗格",
+    side_about_p1: "个人信息", side_about_p2: "关于我", side_about_p3: "技能与工具",
+    side_edu_p1: "学历经历", side_edu_p2: "主修课程",
+    side_exp_p1: "科研经历", side_exp_p2: "社会经历",
+    side_res_p1: "主要研究领域", side_res_p2: "当前研究项目",
+    side_pub_p1: "学术论文", side_pub_p2: "专利", side_pub_p3: "竞赛与荣誉",
+    side_hobby_p1: "生活爱好",
+    side_contact_p1: "联系方式",
+
+    photo_placeholder: "你",
+    my_name: "你的名字",
+    my_degree: "硕士研究生 · 环境科学与工程 · 厦门大学环境与生态学院",
+    lbl_advisor: "导师", val_advisor: "某某教授",
+    lbl_enroll: "入学", val_enroll: "2023 年 9 月",
+    lbl_email: "邮箱", lbl_addr: "地址", val_addr: "福建省厦门市思明区厦门大学",
+    kw1: "水体监测", kw2: "遥感技术", kw3: "环境科学", kw4: "生态保护",
+    
+    about_me_desc: `<p style="margin-bottom:12px">你好！我是来自厦门大学环境与生态学院的研究生，专业方向为环境科学与工程，目前在某某教授课题组开展研究工作。</p>
+          <p style="margin-bottom:12px">我的研究聚焦于水体污染监测与评估，综合运用遥感影像分析、水质理化检测和数据驱动模型，探索近海及内陆水体污染的时空规律与驱动机制。</p>
+          <p>在科研之外，我喜欢用镜头记录野外调研时的风景，也热衷于山野徒步。我相信，真正理解自然，需要既有数据的严谨，也有脚踏大地的温度。</p>`,
+    
+    sk1: "编程语言", sk2: "专业软件", sk3: "语言能力",
+    sk3_detail: "普通话（母语）· 英语（CET-6，可阅读英文文献及撰写英文摘要）",
+    
+    edu1_year: "2023 — 至今", edu1_school: "厦门大学",
+    edu1_sub: "环境与生态学院 · 环境科学与工程 · 硕士研究生<br>导师：某某教授 · 研究方向：水体污染监测与评估",
+    edu2_school: "某某大学", edu2_sub: "某某学院 · 环境工程 · 工学学士<br>GPA：3.8 / 4.0 · 毕业论文：《某某题目》",
+    edu3_year: "2022 夏", edu3_school: "某某大学（访学）", edu3_sub: "暑期学校 · 国际交流项目<br>完成 XX 课程，与来自20余国学生共同学习",
+    tag_studying: "在读", tag_grad: "优秀毕业生", tag_inter: "国际交流",
+    course_grad: "研究生", course_grad_det: "环境监测与评价 · 水污染控制 · 遥感原理与应用 · 环境统计学 · 科技论文写作",
+    course_under: "本科", course_under_det: "环境化学 · 水力学 · 生态学 · 地理信息系统 · 环境规划与管理 · 大气污染控制工程",
+    
+    exp1_year: "2023.09 — 至今", exp1_title: "研究助理 · 厦门大学 XX 课题组",
+    exp1_sub: "参与国家自然科学基金项目「某某项目名称」，负责野外采样与实验室分析、数据处理与可视化，协助完成两篇论文的实验部分及图表制作。",
+    exp2_title: "科研实习生 · 某某研究院环境监测部门",
+    exp2_sub: "参与区域大气污染监测项目，独立完成某某模块数据分析，撰写专项 analysis 报告两份，获优秀实习生评价。",
+    exp3_title: "学生会副主席 · 某某大学某某学院",
+    exp3_sub: "负责组织大型活动5场，参与人数逾千人；协调各部门日常工作，获评「优秀学生干部」。",
+    exp4_title: "环保志愿者队长 · 某某大学绿色环保协会",
+    exp4_sub: "组织开展河道清洁、环保宣讲等活动共12次，累计参与人次超600人，获评「校级优秀社团」。",
+    tag_nsfc: "国家自科基金", tag_best_intern: "优秀实习生", tag_leader: "优秀学生干部", tag_club: "校级优秀社团",
+    
+    field1_title: "水体污染监测", field1_desc: "基于多源遥感影像与地面实测数据，研究近海及内陆水体水质的时空动态变化规律，探索污染物浓度反演算法与快速评估方法。",
+    field2_title: "遥感与地理信息", field2_desc: "综合运用 Sentinel、Landsat 等卫星数据，结合 GIS 空间分析技术，开展大范围水环境变化监测与生态评估。",
+    field3_title: "环境大数据分析", field3_desc: "应用机器学习与深度学习方法处理多维环境数据，提升水质预测精度与污染溯源能力。",
+    field4_title: "污染物迁移转化", field4_desc: "研究重金属及新兴污染物在水–沉积物–生物界面的迁移转化行为，评估其生态风险与健康效应。",
+    proj1_year: "2023 — 至今", proj1_title: "国家自然科学基金项目", proj1_sub: "「某某项目名称」· 参与角色：研究助理<br>负责野外采样设计、水质数据采集与遥感数据预处理。",
+    proj2_title: "本科毕业设计", proj2_sub: "《某某题目》· 指导教师：某某教授<br>基于 XX 方法对 YY 地区水体污染进行评估与溯源分析。",
+    tag_ongoing: "在研", tag_finished: "已完成",
+    
+    paper1_title: "某某论文题目：关于 XX 水体污染物迁移机制的研究",
+    paper1_auth: "<strong>你的名字</strong>，合作者A，合作者B，某某教授",
+    paper2_title: "某某论文题目：基于遥感的近海水质动态监测方法",
+    paper2_auth: "合作者A，<strong>你的名字</strong>，某某教授",
+    patent1_title: "某某发明专利：一种用于 XX 的检测装置及方法",
+    patent1_auth: "某某教授，<strong>你的名字</strong> · 申请号：202XXXXXXXXX",
+    award1_title: "全国大学生环境科学竞赛 · 全国一等奖",
+    award1_auth: "厦门大学代表队 · 参赛题目：《某某》",
+    award2_title: "某某奖学金", award2_auth: "厦门大学 · 2023—2024 学年",
+    tag_patent: "发明专利 · 已授权", tag_award: "竞赛获奖 · 2022", tag_honor: "荣誉奖项",
+    
+    hb1_n: "摄影", hb1_d: "热爱用镜头记录野外调研时遇到的风景与生态瞬间",
+    hb2_n: "户外徒步", hb2_d: "相信脚踏大地才能真正理解自然与环境",
+    hb3_n: "阅读", hb3_d: "偏爱自然文学与科学史，最近在读《寂静的春天》",
+    hb4_n: "吉他", hb4_d: "自学指弹，偶尔在宿舍楼道里弹给自己听",
+    hb5_n: "跑步", hb5_d: "每周沿厦大操场跑步，享受早晨的安静",
+    hb6_n: "旅行", hb6_d: "去过的地方大多和水有关：海边、湿地、溪流",
+    hb7_n: "烹饪", hb7_d: "喜欢做闽南家常菜，实验室聚餐经常负责下厨",
+    hb8_n: "纪录片", hb8_d: "BBC 自然系列的忠实观众，《蓝色星球》看了三遍",
+    footer_text: `© 2024 你的名字 · 厦门大学环境与生态学院 · <a href="mailto:yourmail@stu.xmu.edu.cn">yourmail@stu.xmu.edu.cn</a>`
+  },
+  en: {
+    site_title: "New Era Group",
+    logo_name: "New Era Group",
+    nav_home: "About NEG",
+    nav_about: "Team Members",
+    nav_edu: "Offline Events",
+    nav_exp: "Research Fields",
+    nav_research: "Research Outputs",
+    nav_pub: "NEG News",
+    nav_hobby: "Hobbies",
+    nav_contact: "Contact Us",
+    lang_btn: "中文",
+    search_placeholder: "Search…",
+    
+    banner_quote: "I look for traces of pollution between <em>water and light</em>,<br>and find myself among <em>mountains and fields</em>.",
+    banner_sub: "Xiamen University · College of Environment & Ecology · Water Pollution Monitoring",
+    tag1: "💧 Water Monitoring", tag2: "🛰 Remote Sensing", tag3: "🌿 Eco-Protection", tag4: "🏔 Hiking",
+    
+    side_title_nav: "Navigation",
+    side_about_p1: "Info", side_about_p2: "About Me", side_about_p3: "Skills",
+    side_edu_p1: "History", side_edu_p2: "Courses",
+    side_exp_p1: "Research", side_exp_p2: "Social",
+    side_res_p1: "Fields", side_res_p2: "Projects",
+    side_pub_p1: "Papers", side_pub_p2: "Patents", side_pub_p3: "Awards",
+    side_hobby_p1: "Interests",
+    side_contact_p1: "Contact Info",
+
+    photo_placeholder: "Photo",
+    my_name: "Your Name",
+    my_degree: "M.S. Student · Environmental Science & Engineering · Xiamen University",
+    lbl_advisor: "Advisor", val_advisor: "Prof. Someone",
+    lbl_enroll: "Enrollment", val_enroll: "Sept. 2023",
+    lbl_email: "Email", lbl_addr: "Address", val_addr: "Xiamen University, Siming District, Xiamen, Fujian",
+    kw1: "Water Monitoring", kw2: "Remote Sensing", kw3: "Env. Science", kw4: "Eco-Protection",
+    
+    about_me_desc: `<p style="margin-bottom:12px">Hello! I am a graduate student from the College of Environment and Ecology, Xiamen University, majoring in Environmental Science and Engineering. Currently, I am conducting research in Prof. Someone's group.</p>
+          <p style="margin-bottom:12px">My research focuses on water pollution monitoring and assessment. By integrating multi-source remote sensing images, water physical/chemical testing, and data-driven models, I explore the spatiotemporal patterns and driving mechanisms of pollution in coastal and inland water bodies.</p>
+          <p>Beyond research, I enjoy capturing landscape photography during fieldworks and trekking in the wild. I believe that truly understanding nature requires both the rigor of statistics and the warmth of keeping feet on the ground.</p>`,
+    
+    sk1: "Languages", sk2: "Software", sk3: "Languages",
+    sk3_detail: "Chinese (Native) · English (CET-6, proficient in reading literature and technical writing)",
+    
+    edu1_year: "2023 — Present", edu1_school: "Xiamen University",
+    edu1_sub: "College of Environment & Ecology · M.S. in Environmental Science<br>Advisor: Prof. Someone · Topic: Water Pollution Monitoring & Assessment",
+    edu2_school: "Some University", edu2_sub: "Some College · B.E. in Environmental Engineering<br>GPA: 3.8 / 4.0 · Thesis: 'Some Title Here'",
+    edu3_year: "Summer 2022", edu3_school: "Some University (Exchange)", edu3_sub: "Summer School · International Exchange Project<br>Completed XX course, studied with students from over 20 countries",
+    tag_studying: "Active", tag_grad: "Outstanding Grad", tag_inter: "International",
+    course_grad: "Graduate", course_grad_det: "Env. Monitoring & Assessment · Water Pollution Control · Remote Sensing Applications · Env. Statistics · Thesis Writing",
+    course_under: "Undergrad", course_under_det: "Environmental Chemistry · Hydraulics · Ecology · GIS · Env. Planning & Management · Air Pollution Control Engineering",
+    
+    exp1_year: "2023.09 — Present", exp1_title: "Research Assistant · XMU XX Lab Group",
+    exp1_sub: "Participated in the NSFC project 'Project Name Here'. Responsible for field sampling, laboratory analysis, data processing, and visualization. Assisted in compiling figures and experimental workflows for two papers.",
+    exp2_title: "Research Intern · Env. Monitoring Dept, Some Institute",
+    exp2_sub: "Involved in a regional air pollution tracking project. Independently performed data analysis for a specific module and authored two assessment reports. Rated as Excellent Intern.",
+    exp3_title: "Vice President · Student Union, Some College",
+    exp3_sub: "Organized 5 large-scale events with over 1,000 total participants. Coordinated cross-department operations. Awarded 'Outstanding Student Leader'.",
+    exp4_title: "Volunteer Team Leader · Green Environmental Association",
+    exp4_sub: "Organized 12 environmental campaigns including river clean-ups and public seminars, attracting over 600 participants. Awarded 'Excellent Campus Club'.",
+    tag_nsfc: "NSFC Project", tag_best_intern: "Excellent Intern", tag_leader: "Outstanding Leader", tag_club: "Excellent Club",
+    
+    field1_title: "Water Quality Monitoring", field1_desc: "Investigating the spatiotemporal dynamic shifts of coastal and inland water quality based on satellite imagery and ground truths. Advancing quantitative inversion algorithms.",
+    field2_title: "Remote Sensing & GIS", field2_desc: "Utilizing Sentinel and Landsat constellation records combined with GIS spatial statistics to conduct large-scale eco-environmental assessment.",
+    field3_title: "Environmental Big Data", field3_desc: "Deploying machine learning and deep learning methodologies to evaluate multi-dimensional environmental arrays, reinforcing forecasting and source tracking capabilities.",
+    field4_title: "Pollutant Transport", field4_desc: "Delineating migration and transformations of heavy metals and emerging contaminants across water-sediment-biota interfaces and quantifying eco-risks.",
+    proj1_year: "2023 — Present", proj1_title: "NSFC Research Project", proj1_sub: "'Project Title Placeholder' · Role: Research Assistant<br>Tasked with field sampling designs, water matrix profiling, and telemetry pre-processing.",
+    proj2_title: "Undergrad Graduation Design", proj2_sub: "'Design Title Placeholder' · Advisor: Prof. Someone<br>Applied XX metrics to evaluate and trace water pollution profiles in YY district.",
+    tag_ongoing: "Ongoing", tag_finished: "Completed",
+    
+    paper1_title: "Paper Title Placeholder: Research on Migration Mechanisms of XX Pollutants",
+    paper1_auth: "<strong>Your Name</strong>, Co-author A, Co-author B, Prof. Someone",
+    paper2_title: "Paper Title Placeholder: Remote Sensing-Based Dynamic Monitoring of Coastal Water Quality",
+    paper2_auth: "Co-author A, <strong>Your Name</strong>, Prof. Someone",
+    patent1_title: "Patent Title Placeholder: An Apparatus and Method for the Detection of XX",
+    patent1_auth: "Prof. Someone, <strong>Your Name</strong> · App No: 202XXXXXXXXX",
+    award1_title: "National Undergraduate Env. Science Competition · First Prize",
+    award1_auth: "XMU Team · Topic: 'Some Topic'",
+    award2_title: "Academic Scholarship", award2_auth: "Xiamen University · Academic Year 2023—2024",
+    tag_patent: "Patent · Authorized", tag_award: "Award · 2022", tag_honor: "Honorary Award",
+    
+    hb1_n: "Photography", hb1_d: "Capturing scenic landscapes and wildlife encounters during field surveys.",
+    hb2_n: "Trekking", hb2_d: "Believing that true understanding of ecology comes from walking upon the soil.",
+    hb3_n: "Reading", hb3_d: "Drawn to nature writing and history of science. Currently reading 'Silent Spring'.",
+    hb4_n: "Guitar", hb4_d: "Self-learning fingerstyle guitar, playing occasionally in the dorm hallway.",
+    hb5_n: "Running", hb5_d: "Running along the XMU track weekly, embracing quiet mornings.",
+    hb6_n: "Traveling", hb6_d: "Destinations are mostly aquatic: coastlines, wetlands, and mountain streams.",
+    hb7_n: "Cooking", hb7_d: "Enjoy preparing Southern Fujian home dishes; head chef during lab parties.",
+    hb8_n: "Documentaries", hb8_d: "Big fan of BBC Earth series; watched 'The Blue Planet' three times.",
+    footer_text: `© 2024 Your Name · XMU College of Environment & Ecology · <a href="mailto:yourmail@stu.xmu.edu.cn">yourmail@stu.xmu.edu.cn</a>`
+  }
+};
+
+let currentLanguage = 'zh';
+
+function updatePageLanguage() {
+  const tokens = i18nTokens[currentLanguage];
+  
+  // 1. 替换带有 data-i18n 属性的普通文本
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (tokens[key]) {
+      el.textContent = tokens[key];
+    }
+  });
+  
+  // 2. 替换需要保留或处理内部 HTML 标签的复杂文本
+  document.title = tokens['site_title'];
+  if(document.getElementById('logo-name')) document.getElementById('logo-name').textContent = tokens['logo_name'];
+  if(document.getElementById('banner-quote')) document.getElementById('banner-quote').innerHTML = tokens['banner_quote'];
+  if(document.getElementById('about-me-desc')) document.getElementById('about-me-desc').innerHTML = tokens['about_me_desc'];
+  if(document.getElementById('edu1_sub')) document.getElementById('edu1_sub').innerHTML = tokens['edu1_sub'];
+  if(document.getElementById('edu2_sub')) document.getElementById('edu2_sub').innerHTML = tokens['edu2_sub'];
+  if(document.getElementById('edu3_sub')) document.getElementById('edu3_sub').innerHTML = tokens['edu3_sub'];
+  if(document.getElementById('paper1_auth')) document.getElementById('paper1_auth').innerHTML = tokens['paper1_auth'];
+  if(document.getElementById('paper2_auth')) document.getElementById('paper2_auth').innerHTML = tokens['paper2_auth'];
+  if(document.getElementById('patent1_auth')) document.getElementById('patent1_auth').innerHTML = tokens['patent1_auth'];
+  if(document.getElementById('award1_auth')) document.getElementById('award1_auth').innerHTML = tokens['award1_auth'];
+  if(document.getElementById('award2_auth')) document.getElementById('award2_auth').innerHTML = tokens['award2_auth'];
+  if(document.getElementById('site-footer')) document.getElementById('site-footer').innerHTML = '<div class="footer-bar"></div><p>' + tokens['footer_text'] + '</p>';
+  
+  // 3. 替换输入框的提示占位符 (Placeholder)
+  const searchInput = document.getElementById('search-input');
+  if (searchInput) searchInput.setAttribute('placeholder', tokens['search_placeholder']);
+
+  // 4. 更新语言按钮文字
+  document.getElementById('lang-btn').textContent = tokens['lang_btn'];
+}
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === 'zh' ? 'en' : 'zh';
+  updatePageLanguage();
+}
+</script>
+</body>
+</html>

@@ -507,3 +507,11 @@ html:lang(zh) #scholarship-essay .scho-text :is(p:not(.essay-beat),li){
  .scholarship-feature .feature-link{margin-top:13px}
  .scholarship-feature .feature-credit{position:static;grid-area:3/1;padding:2px var(--gutter) 20px;max-width:none}
 }
+
+/* Give the shared desktop contact block a distinct visual scale. */
+@media (min-width:981px){
+  .site-footer .footer-main{gap:48px}
+  .site-footer .footer-logo{width:184px;height:184px}
+  .site-footer .footer-contact>p{font-size:68px;line-height:1.2}
+  .site-footer .footer-email{font-size:22px;margin-top:18px}
+}

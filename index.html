@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026120731">
+  <meta name="personal-site-version" content="2026120901">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="only light">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
@@ -15,8 +15,8 @@
   <link rel="icon" href="favicon.ico?v=2026120616" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="assets/logo/favicon-red.png?v=2026120616" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/logo/lyc_logo.webp" as="image">
-  <link rel="preload" href="assets/carousel/banner1-poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2026120731">
+  <link rel="preload" href="assets/carousel/hiking-rock-overlook.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=2026120901">
   <link rel="stylesheet" href="assets/mobile/player.css?v=2026120604">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120711">
   <script src="assets/languages/en.js?v=2026120731" defer></script>
@@ -119,10 +119,13 @@
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
   <main id="main" tabindex="-1">
     <div class="page" id="page-home" data-page="home">
-      <section class="hero" data-active-slide="1" aria-roledescription="carousel" aria-label="我的世界 · 影像轮播">
+      <section class="hero" data-active-slide="1" data-carousel-media="photo" aria-roledescription="carousel" aria-label="我的世界 · 影像轮播">
         <h1 class="sr-only">永超的个人数字空间</h1>
-        <div class="hero-image hero-video is-active">
-          <img class="hero-poster" src="assets/carousel/banner1-poster.jpg" width="2560" height="1440" alt="" decoding="async" fetchpriority="high">
+        <div class="hero-image is-active">
+          <img data-danmaku src="assets/carousel/hiking-rock-overlook.webp" width="1919" height="1079" alt="徒步者在岩檐下倚着栏杆俯瞰山谷" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-image hero-video" aria-hidden="true">
+          <img class="hero-poster" src="assets/carousel/banner1-poster.jpg" width="2560" height="1440" alt="" decoding="async" fetchpriority="auto">
           <video width="2560" height="1440" src="assets/carousel/faststart/banner1.mp4?v=bc5d2233ac15" poster="assets/carousel/banner1-poster.jpg" muted playsinline preload="metadata" aria-label="夜间演出现场"></video>
         </div>
         <div class="hero-image hero-video" aria-hidden="true">

@@ -297,7 +297,7 @@ dialog{padding:0;border:0;color:var(--ink);max-height:calc(100svh - 60px)}dialog
 /* On portrait phones, let the source frame define the carousel height. */
 @media (max-width:760px) and (orientation:portrait){
   .hero{height:auto;min-height:0;aspect-ratio:16 / 9}
-  .hero[data-active-slide="3"]{aspect-ratio:1920 / 1088}
+  .hero[data-active-slide="2"]{aspect-ratio:1920 / 1088}
 }
 @media (max-width:760px) and (orientation:portrait), (max-width:1000px) and (max-height:520px) and (pointer:coarse){
   .hero .hero-shade{background-size:100% clamp(74px,36%,110px),100% clamp(54px,30%,86px)}

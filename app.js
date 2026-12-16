@@ -248,8 +248,11 @@
     updateScroll();
   }
   function setExperienceChapter(selected) {
+    $('#experience-landing-heading').hidden = Boolean(selected);
+    $('#experience-landing-nav').hidden = Boolean(selected);
+    $('#experience-detail').hidden = !selected;
     $$('.experience-chapter').forEach(chapter => { chapter.hidden = chapter.id !== selected; });
-    $$('.experience-card').forEach(card => {
+    $$('.experience-detail-link').forEach(card => {
       if (card.getAttribute('aria-controls') === selected) card.setAttribute('aria-current', 'location');
       else card.removeAttribute('aria-current');
     });
@@ -289,8 +292,12 @@
     const conference = hash === 'experience-conference';
     if (conference || ['experience-before', 'experience-now', 'experience-next'].includes(hash)) {
       renderRoute('experience', false);
-      setExperienceChapter(conference ? 'experience-before' : hash);
-      requestAnimationFrame(() => scrollToElement(hash));
+      const chapter = conference ? 'experience-before' : hash;
+      setExperienceChapter(chapter);
+      requestAnimationFrame(() => {
+        if (conference) scrollToElement(hash);
+        else document.getElementById(chapter + '-title').focus({ preventScroll: true });
+      });
       return;
     }
     if (routes.includes(hash)) renderRoute(hash, focus);

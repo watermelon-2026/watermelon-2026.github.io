@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026121603">
+  <meta name="personal-site-version" content="2026121604">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="only light">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
@@ -16,12 +16,12 @@
   <link rel="icon" href="assets/logo/favicon-red.png?v=2026120616" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/logo/lyc_logo.webp" as="image">
   <link rel="preload" href="assets/carousel/banner1-poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2026121603">
+  <link rel="stylesheet" href="styles.css?v=2026121604">
   <link rel="stylesheet" href="assets/mobile/player.css?v=2026120604">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120711">
   <script src="assets/languages/en.js?v=2026121603" defer></script>
   <script src="site-language.js?v=2026120607" defer></script>
-  <script src="app.js?v=2026121603" defer></script>
+  <script src="app.js?v=2026121604" defer></script>
   <script src="assets/mobile/player-controls.js?v=2026120606" defer></script>
   <meta name="danmaku-api" content="https://lyc-space-danmaku.lycgosh.workers.dev">
   <script src="viewer-danmaku.js?v=2026120710" defer></script>
@@ -207,68 +207,76 @@
       <article class="personal-essay reading-wrap"><p class="essay-lead">嗨，我是永超。</p><p>目前是一名硕士研究生。学生时代正在接近尾声，我也开始为下一阶段留出空间。</p><p>过去做过科研、比赛、学生工作、志愿服务，也获得过一些认可。那些经历都真实地构成了我。只是最近，我开始更认真地分辨：哪些是我真正喜欢的，哪些是别人告诉我“应该”去做的。</p><p>喜欢记录，喜欢徒步，喜欢说唱现场里蹦、跳、喊、流汗的感觉。也喜欢动手，把脑中的东西一点点做出来。</p><p>这个网站会留下一些经历、尝试和还没有答案的问题。往后的我，也可以继续改变。</p><p class="essay-closing">只是现在，我更想知道自己真正想成为怎样的人。</p><a class="quiet-link" href="#experience"><span>我的经历</span><span>↗</span></a></article>
     </div>
     <div class="page" id="page-experience" data-page="experience" hidden>
-      <section class="page-heading reading-wrap"><p class="section-index">EXPERIENCES</p><h1>我的经历</h1><p class="page-deck">一些走过的地方与阶段。</p></section>
-      <nav class="experience-index reading-wrap" aria-label="经历目录">
+      <section class="page-heading reading-wrap" id="experience-landing-heading"><p class="section-index">EXPERIENCES</p><h1>我的经历</h1><p class="page-deck">一些走过的地方与阶段。</p></section>
+      <nav class="experience-index reading-wrap" id="experience-landing-nav" aria-label="经历目录">
         <a class="experience-card experience-card--before" href="#experience-before" aria-controls="experience-before">
-          <div class="experience-card-rail"><span class="experience-card-no">01</span><strong>过去</strong><span class="experience-card-en">BEFORE</span></div>
-          <div class="experience-card-cover"><img src="assets/experience/conference-cover.webp" alt="" width="720" height="540" decoding="async"><span class="experience-card-caption">本科时光</span><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
+          <div class="experience-card-rail"><span class="experience-card-no">01</span><strong>认真走过的路。</strong><span class="experience-card-en">BEFORE</span></div>
+          <div class="experience-card-cover"><img src="assets/experience/conference-cover.webp" alt="" width="720" height="540" loading="lazy" decoding="async"><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
         </a>
         <a class="experience-card experience-card--now" href="#experience-now" aria-controls="experience-now">
-          <div class="experience-card-rail"><span class="experience-card-no">02</span><strong>现在</strong><span class="experience-card-en">NOW</span></div>
-          <div class="experience-card-cover"><img src="assets/experience/cruise-cover.webp" alt="" width="720" height="540" decoding="async"><span class="experience-card-caption">读研与出海</span><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
+          <div class="experience-card-rail"><span class="experience-card-no">02</span><strong>慢慢认识自己。</strong><span class="experience-card-en">NOW</span></div>
+          <div class="experience-card-cover"><img src="assets/experience/cruise-cover.webp" alt="" width="720" height="540" loading="lazy" decoding="async"><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
         </a>
         <a class="experience-card experience-card--next" href="#experience-next" aria-controls="experience-next">
-          <div class="experience-card-rail"><span class="experience-card-no">03</span><strong>下一站</strong><span class="experience-card-en">NEXT</span></div>
-          <div class="experience-card-cover"><span class="experience-horizon" aria-hidden="true"></span><span class="experience-card-caption">毕业之后</span><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
+          <div class="experience-card-rail"><span class="experience-card-no">03</span><strong>给探索留一点空间。</strong><span class="experience-card-en">NEXT</span></div>
+          <div class="experience-card-cover"><span class="experience-horizon" aria-hidden="true"></span><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
         </a>
       </nav>
-      <section class="experience-chapter" id="experience-before" aria-labelledby="experience-before-title" hidden>
-        <header class="experience-chapter-copy reading-wrap">
+      <div class="experience-detail wide-wrap" id="experience-detail" hidden>
+        <nav class="experience-detail-nav" aria-label="经历目录">
           <a class="experience-back" href="#experience"><span aria-hidden="true">←</span> <span>返回经历目录</span></a>
-          <p class="section-index">01 / BEFORE</p>
-          <h2 id="experience-before-title">认真走过的路。</h2>
-          <p>科研、比赛、学生工作、志愿服务、大创。那时投入过很多事情，也曾很在意成绩、排名和外界的认可。</p>
-        </header>
-      <section class="sea-experience conference-experience reading-wrap" id="experience-conference" aria-labelledby="conference-title">
-        <p class="section-index">学术交流</p>
-        <h2 id="conference-title">本科时的一次学术报告</h2>
-        <figure class="sea-photo">
-          <button class="image-open" type="button" data-image="assets/experience/fuzhou-soil-water-conservation-2023.jpg" data-caption="第四届中国水土保持学术大会 · 土壤侵蚀分会场 · 2023.12 · 福州" aria-label="放大本科会议报告照片">
+          <a class="experience-detail-link" href="#experience-before" aria-controls="experience-before"><span class="window-index">01 / BEFORE</span><strong>认真走过的路。</strong></a>
+          <a class="experience-detail-link" href="#experience-now" aria-controls="experience-now"><span class="window-index">02 / NOW</span><strong>慢慢认识自己。</strong></a>
+          <a class="experience-detail-link" href="#experience-next" aria-controls="experience-next"><span class="window-index">03 / NEXT</span><strong>给探索留一点空间。</strong></a>
+        </nav>
+        <section class="experience-chapter" id="experience-before" aria-labelledby="experience-before-title" hidden>
+          <article class="experience-record" id="experience-conference" aria-labelledby="conference-title">
+            <div class="experience-record-copy">
+              <header class="experience-chapter-copy">
+                <p class="section-index">01 / BEFORE</p>
+                <h2 id="experience-before-title" tabindex="-1">认真走过的路。</h2>
+                <p>科研、比赛、学生工作、志愿服务、大创。那时投入过很多事情，也曾很在意成绩、排名和外界的认可。</p>
+              </header>
+              <p class="section-index">学术交流</p>
+              <h3 id="conference-title">本科时的一次学术报告</h3>
+              <p class="experience-record-meta"><span>第四届中国水土保持学术大会 · 土壤侵蚀分会场</span> <span>· <time datetime="2023-12">2023.12</time> · <span>福州</span></span><br><span>报告题目：基于解析几何的土壤质地判定算法优化研究</span></p>
+            </div>
+            <figure class="sea-photo">
+              <button class="image-open" type="button" data-image="assets/experience/fuzhou-soil-water-conservation-2023.jpg" data-caption="第四届中国水土保持学术大会 · 土壤侵蚀分会场 · 2023.12 · 福州" aria-label="放大本科会议报告照片">
             <img src="assets/experience/fuzhou-soil-water-conservation-2023.jpg" width="2048" height="1536" loading="lazy" decoding="async" alt="李永超在讲台上报告，屏幕上是基于解析几何的土壤质地判定算法优化研究">
             <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </button>
-          <figcaption><span>第四届中国水土保持学术大会 · 土壤侵蚀分会场</span> <span>· <time datetime="2023-12">2023.12</time> · <span>福州</span></span><br><span>报告题目：基于解析几何的土壤质地判定算法优化研究</span></figcaption>
-        </figure>
-      </section>
-      </section>
-      <section class="experience-chapter" id="experience-now" aria-labelledby="experience-now-title" hidden>
-        <header class="experience-chapter-copy reading-wrap">
-          <a class="experience-back" href="#experience"><span aria-hidden="true">←</span> <span>返回经历目录</span></a>
-          <p class="section-index">02 / NOW</p>
-          <h2 id="experience-now-title">慢慢认识自己。</h2>
-          <p>过去一年左右，开始真正静下心来回看自己的选择。已经更清楚自己不想要什么，也还在寻找真正想要的生活。</p>
-        </header>
-      <section class="sea-experience reading-wrap" aria-labelledby="sea-experience-title">
-        <p class="section-index">出海经历</p>
-        <h2 id="sea-experience-title">厦门湾航次</h2>
-        <figure class="sea-photo">
-          <button class="image-open" type="button" data-image="assets/experience/xiamen-bay-2026-07-16.webp" data-caption="厦门湾航次 · 2026.07.16" aria-label="放大厦门湾航次照片">
+            </figure>
+          </article>
+        </section>
+        <section class="experience-chapter" id="experience-now" aria-labelledby="experience-now-title" hidden>
+          <article class="experience-record" id="experience-cruise" aria-labelledby="sea-experience-title">
+            <div class="experience-record-copy">
+              <header class="experience-chapter-copy">
+                <p class="section-index">02 / NOW</p>
+                <h2 id="experience-now-title" tabindex="-1">慢慢认识自己。</h2>
+                <p>过去一年左右，开始真正静下心来回看自己的选择。已经更清楚自己不想要什么，也还在寻找真正想要的生活。</p>
+              </header>
+              <p class="section-index">出海经历</p>
+              <h3 id="sea-experience-title">厦门湾航次</h3>
+              <p class="experience-record-meta">厦门湾航次 · <time datetime="2026-07-16">2026.07.16</time></p>
+            </div>
+            <figure class="sea-photo">
+              <button class="image-open" type="button" data-image="assets/experience/xiamen-bay-2026-07-16.webp" data-caption="厦门湾航次 · 2026.07.16" aria-label="放大厦门湾航次照片">
             <img src="assets/experience/xiamen-bay-2026-07-16.webp" width="2048" height="1536" loading="lazy" decoding="async" alt="厦门湾航次中，有人在甲板上作业，船后可见海面和尾浪">
             <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </button>
-          <figcaption>厦门湾航次 · <time datetime="2026-07-16">2026.07.16</time></figcaption>
-        </figure>
-      </section>
-      </section>
-      <section class="experience-chapter" id="experience-next" aria-labelledby="experience-next-title" hidden>
-        <header class="experience-chapter-copy reading-wrap">
-          <a class="experience-back" href="#experience"><span aria-hidden="true">←</span> <span>返回经历目录</span></a>
-          <p class="section-index">03 / NEXT</p>
-          <h2 id="experience-next-title">给探索留一点空间。</h2>
-          <p>完成眼前的论文，期待结束学生身份、经济独立，也准备认真探索下一阶段的方向。</p>
-        </header>
-
-      </section>
+            </figure>
+          </article>
+        </section>
+        <section class="experience-chapter" id="experience-next" aria-labelledby="experience-next-title" hidden>
+          <header class="experience-chapter-copy">
+            <p class="section-index">03 / NEXT</p>
+            <h2 id="experience-next-title" tabindex="-1">给探索留一点空间。</h2>
+            <p>完成眼前的论文，期待结束学生身份、经济独立，也准备认真探索下一阶段的方向。</p>
+          </header>
+        </section>
+      </div>
     </div>
     <div class="page" id="page-things" data-page="things" hidden>
       <section class="page-heading reading-wrap"><p class="section-index">THINGS I'VE DONE</p><h1>我做过的事</h1><p class="page-deck">一些认真投入过的事情。</p></section>

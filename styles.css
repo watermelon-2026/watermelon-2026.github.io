@@ -784,30 +784,24 @@ html:lang(en) #feature-title{letter-spacing:-.035em;text-wrap:balance}
   .experience-detail .experience-chapter-copy{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 
-/* Experience landing: a quiet handwritten heading above three angled chapter covers. */
-#page-experience>#experience-landing-heading{
-  padding-top:clamp(112px,9vw,154px);
-  padding-bottom:clamp(30px,4vw,52px);
-  text-align:center;
-}
+/* Experience landing title and three object-shaped chapter links. */
+#page-experience>#experience-landing-heading{padding-top:clamp(112px,9vw,154px);padding-bottom:clamp(33px,4vw,54px);text-align:center}
 #experience-landing-heading h1{margin:0;font:500 clamp(43px,5.15vw,74px)/1.18 var(--sans);letter-spacing:.035em}
 html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var(--sans);font-weight:400}
-@media(min-width:681px){
-  #experience-landing-nav{--chapter-slant:clamp(25px,3vw,49px);width:min(1110px,calc(100% - var(--gutter)*2));padding-inline:calc(var(--chapter-slant) / 2);gap:clamp(12px,1.65vw,24px)}
-  #experience-landing-nav .experience-card{
-    grid-template-columns:clamp(67px,7.6vw,104px) minmax(0,1fr);
-    height:clamp(391px,35vw,552px);aspect-ratio:auto;
-    margin-inline:calc(var(--chapter-slant) / -2);
-    border-radius:0;
-    clip-path:polygon(var(--chapter-slant) 0,100% 0,calc(100% - var(--chapter-slant)) 100%,0 100%);
-  }
-  #experience-landing-nav .experience-card-rail{border-radius:0;padding-left:calc(4px + var(--chapter-slant) * .65);padding-top:22px}
-  #experience-landing-nav .experience-card-cover{border-radius:0;clip-path:polygon(var(--chapter-slant) 0,100% 0,100% 100%,0 100%)}
-  #experience-landing-nav .experience-card-arrow{right:calc(var(--chapter-slant) + 13px)}
-  #experience-landing-nav .experience-card:focus-visible{background:#6a2639;outline:none}
-  #experience-landing-nav .experience-card:focus-visible .experience-card-arrow{box-shadow:0 0 0 2px white;border-radius:3px}
+.experience-portals{width:min(1110px,calc(100% - var(--gutter)*2));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(18px,3vw,46px);padding-bottom:clamp(60px,8vw,104px)}
+.experience-object{display:grid;justify-items:center;grid-template-rows:auto auto;min-width:0;gap:10px;border-radius:4px;text-align:center}
+.experience-object-art{display:block;width:100%;height:auto;aspect-ratio:320/430;overflow:visible}
+.experience-object-title{font:600 clamp(16px,1.48vw,21px)/1.5 var(--sans);letter-spacing:.04em}
+.experience-object:hover .experience-object-title,.experience-object:focus-visible .experience-object-title{color:var(--signature)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .experience-object-art{transition:transform .24s ease}
+  .experience-object:hover .experience-object-art{transform:translateY(-5px)}
 }
-
+@media(max-width:680px){
+  .experience-portals{grid-template-columns:1fr;gap:15px}
+  .experience-object{grid-template-columns:clamp(96px,36vw,148px) minmax(0,1fr);grid-template-rows:auto;align-items:center;justify-items:start;gap:18px;padding:5px 3px 12px;text-align:left;border-bottom:1px solid var(--line);border-radius:0}
+  .experience-object-title{font-size:clamp(17px,4.8vw,21px)}
+}
 /* Consistent parent navigation; generic close buttons and back-to-top stay distinct. */
 .site-icon-defs{position:absolute}
 .site-parent-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:2px 4px 2px 0;color:var(--signature);font:600 14px/1.35 var(--sans);text-decoration:none}
@@ -847,35 +841,4 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   .experience-detail .experience-record-meta{margin-top:6px;font-size:17px;line-height:1.6}
   .experience-detail .experience-record-date{margin-top:10px;font-size:14px;line-height:1.55}
   .experience-detail .experience-record .sea-photo .image-open img{height:min(365px,75cqw)}
-}
-
-/* Motifs sit outside the slanted cards, away from the original photographs. */
-.experience-card-stage{position:relative;min-width:0;display:grid;isolation:isolate}
-.experience-card-stage > .experience-card{z-index:1}
-.experience-frame-paper,.experience-frame-lens,.experience-frame-window{display:none;pointer-events:none}
-@media(min-width:681px){
-  #page-experience>#experience-landing-heading{padding-bottom:clamp(91px,7.5vw,113px)}
-  #experience-landing-nav .experience-card-stage{margin-inline:calc(var(--chapter-slant) / -2)}
-  #experience-landing-nav .experience-card-stage > .experience-card{margin-inline:0}
-  .experience-frame-paper,.experience-frame-lens,.experience-frame-window{display:block;position:absolute}
-  .experience-frame-paper{
-    z-index:0;inset:-19px 24% -23px -22px;
-    transform:rotate(-4.5deg);
-    background:repeating-linear-gradient(18deg,#75492812 0 1px,transparent 1px 5px),linear-gradient(150deg,#ead1a9,#d0aa82 66%,#be926a);
-    clip-path:polygon(5% 3%,11% 1%,18% 3%,26% 0,33% 2%,41% .5%,49% 3%,57% 1%,65% 2%,75% 0,83% 2%,90% 1%,100% 3%,100% 98%,91% 96%,83% 99%,76% 97%,68% 99%,60% 97%,51% 100%,43% 98%,35% 99%,27% 97%,18% 99%,11% 97%,3% 99%,1% 96%,4% 91%,1% 85%,4% 79%,2% 73%,4% 67%,1% 60%,4% 54%,2% 48%,5% 41%,3% 36%,5% 30%,2% 23%,5% 17%,3% 11%);
-  }
-  .experience-frame-lens{
-    z-index:0;top:-86px;right:18%;width:65px;aspect-ratio:1;
-    border:4px solid #897659;border-radius:50%;
-    background:linear-gradient(135deg,#f4eee2 2%,#e3edf1 53%,#f4ede2 100%);
-    box-shadow:0 6px 16px #2a212625,inset 0 0 0 3px #fff8;
-  }
-  .experience-frame-lens::before{content:"";position:absolute;inset:9px;border:1px solid #fff;border-radius:50%;opacity:.8}
-  .experience-frame-lens::after{content:"";position:absolute;left:84%;top:84%;width:43px;height:9px;border-radius:2px 6px 6px 2px;transform:rotate(43deg);transform-origin:left center;background:linear-gradient(#b4a082,#7d6a51)}
-  .experience-frame-window{z-index:0;width:clamp(64px,7.8vw,142px);height:auto;right:calc(-1 * clamp(52px,6.4vw,116px));top:15%;filter:drop-shadow(0 7px 12px #30222e28);transform:rotate(4deg)}
-}
-@media(min-width:681px) and (max-width:1160px){
-  #experience-landing-nav{width:calc(100% - clamp(122px,14vw,172px))}
-  .experience-frame-paper{left:-12px}
-  .experience-frame-window{right:-53px;width:72px}
 }

@@ -842,3 +842,10 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   .experience-detail .experience-record-date{margin-top:10px;font-size:14px;line-height:1.55}
   .experience-detail .experience-record .sea-photo .image-open img{height:min(365px,75cqw)}
 }
+
+/* Give the object-shaped directory the full width of the marked desktop area. */
+@media(min-width:681px){
+  #experience-landing-nav.experience-portals{width:min(1520px,calc(100% - clamp(42px,8vw,140px)));gap:clamp(18px,3vw,46px)}
+  #page-experience>#experience-landing-heading{padding-bottom:clamp(31px,3vw,43px)}
+  .experience-object-title{font-size:clamp(17px,1.55vw,24px)}
+}

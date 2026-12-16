@@ -823,3 +823,6 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   .experience-record .sea-photo .image-open{width:auto;max-width:100%}
   .experience-record .sea-photo .image-open img{width:auto;height:min(450px,75cqw);max-width:100%;object-fit:contain}
 }
+
+/* A separate, quiet time line beneath the report text. */
+.experience-record-date{margin-top:11px;color:var(--secondary);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}

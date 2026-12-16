@@ -1,6 +1,14 @@
 'use strict';
 
 const siteEnglish = {
+  "学术交流": "Academic Exchange",
+  "本科时的一次学术报告": "A Conference Talk as an Undergraduate",
+  "第四届中国水土保持学术大会 · 土壤侵蚀分会场": "4th China Academic Conference on Soil and Water Conservation · Soil Erosion Session",
+  "第四届中国水土保持学术大会 · 土壤侵蚀分会场 · 2023.12 · 福州": "4th China Academic Conference on Soil and Water Conservation · Soil Erosion Session · Dec 2023 · Fuzhou",
+  "福州": "Fuzhou",
+  "放大本科会议报告照片": "Enlarge the undergraduate conference photo",
+  "李永超在讲台上报告，屏幕上是基于解析几何的土壤质地判定算法优化研究": "Yongchao Li speaking at the podium with his soil texture classification presentation on the screen",
+  "报告题目：基于解析几何的土壤质地判定算法优化研究": "Talk: Improving Soil Texture Classification Using Analytic Geometry",
   "出海经历": "Fieldwork at Sea",
   "厦门湾航次": "Xiamen Bay Cruise",
   "厦门湾航次 ·": "Xiamen Bay Cruise ·",

@@ -278,6 +278,11 @@
   function readHash(focus = false) {
     const hash = window.location.hash.slice(1);
     if (hash === 'life') { renderRoute('experience', focus); return; }
+    if (hash === 'experience-conference') {
+      renderRoute('experience', focus);
+      requestAnimationFrame(() => scrollToElement(hash));
+      return;
+    }
     if (routes.includes(hash)) renderRoute(hash, focus);
     else if (hash.startsWith('scho-') && document.getElementById(hash)) {
       renderRoute('scholarship', focus);

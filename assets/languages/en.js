@@ -10,7 +10,7 @@ const siteEnglish = {
   "读研与出海": "Graduate studies & fieldwork",
   "毕业之后": "After graduation",
   "学术交流": "Academic Exchange",
-  "本科时的一次学术报告": "A Conference Talk as an Undergraduate",
+  "本科时我已经在学术会议上做过报告": "I had already given a talk at an academic conference as an undergraduate",
   "第四届中国水土保持学术大会 · 土壤侵蚀分会场": "4th China Academic Conference on Soil and Water Conservation · Soil Erosion Session",
   "第四届中国水土保持学术大会 · 土壤侵蚀分会场 · 2023.12 · 福州": "4th China Academic Conference on Soil and Water Conservation · Soil Erosion Session · Dec 2023 · Fuzhou",
   "福州": "Fuzhou",

@@ -771,11 +771,11 @@ html:lang(en) #feature-title{letter-spacing:-.035em;text-wrap:balance}
 /* Let sidebar covers span their column, fading vertically into the chapter text. */
 .experience-detail-description{display:none}
 @media(min-width:901px){
-  .experience-detail{width:min(1560px,calc(100% - var(--gutter)*2));grid-template-columns:minmax(245px,27fr) minmax(0,73fr);column-gap:clamp(22px,3.4vw,52px)}
+  .experience-detail{width:calc(100% - clamp(48px,3.8vw,72px));grid-template-columns:minmax(245px,35fr) minmax(0,65fr);column-gap:clamp(22px,2.5vw,48px)}
   .experience-detail-nav{padding-right:clamp(8px,1vw,15px)}
   .experience-detail-link,.experience-detail-link:last-child{--sidebar-ink:#252227;display:flex;flex-direction:column;width:100%;background:var(--sidebar-ink)}
   .experience-detail-link[aria-current=location]{--sidebar-ink:#44232d;background:var(--sidebar-ink)}
-  .experience-detail-cover{order:-1;height:clamp(76px,8vw,120px);width:100%;border-radius:10px 10px 0 0}
+  .experience-detail-cover{order:-1;height:clamp(86px,8.4vw,152px);width:100%;border-radius:10px 10px 0 0}
   .experience-detail-cover::after{content:"";inset:36% 0 0;background:linear-gradient(to bottom,transparent,var(--sidebar-ink));pointer-events:none}
   .experience-detail-label{position:relative;padding:5px clamp(13px,1.35vw,20px) 13px;gap:5px}
   .experience-detail-label::after{content:"↗";position:absolute;right:14px;top:7px;font-size:14px;color:#eee1e6}

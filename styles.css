@@ -783,3 +783,27 @@ html:lang(en) #feature-title{letter-spacing:-.035em;text-wrap:balance}
   .experience-detail-link[aria-current=location] .experience-detail-description{display:block;font-size:clamp(13px,.95vw,15px);line-height:1.65;color:#fff1f4;margin-top:3px}
   .experience-detail .experience-chapter-copy{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+
+/* Experience landing: a quiet handwritten heading above three angled chapter covers. */
+#page-experience>#experience-landing-heading{
+  padding-top:clamp(112px,9vw,154px);
+  padding-bottom:clamp(30px,4vw,52px);
+  text-align:center;
+}
+#experience-landing-heading h1{margin:0;font:500 clamp(43px,5.15vw,74px)/1.18 var(--sans);letter-spacing:.035em}
+html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var(--sans);font-weight:400}
+@media(min-width:681px){
+  #experience-landing-nav{--chapter-slant:clamp(25px,3vw,49px);width:min(1110px,calc(100% - var(--gutter)*2));padding-inline:calc(var(--chapter-slant) / 2);gap:clamp(12px,1.65vw,24px)}
+  #experience-landing-nav .experience-card{
+    grid-template-columns:clamp(67px,7.6vw,104px) minmax(0,1fr);
+    height:clamp(391px,35vw,552px);aspect-ratio:auto;
+    margin-inline:calc(var(--chapter-slant) / -2);
+    border-radius:0;
+    clip-path:polygon(var(--chapter-slant) 0,100% 0,calc(100% - var(--chapter-slant)) 100%,0 100%);
+  }
+  #experience-landing-nav .experience-card-rail{border-radius:0;padding-left:calc(4px + var(--chapter-slant) * .65);padding-top:22px}
+  #experience-landing-nav .experience-card-cover{border-radius:0;clip-path:polygon(var(--chapter-slant) 0,100% 0,100% 100%,0 100%)}
+  #experience-landing-nav .experience-card-arrow{right:calc(var(--chapter-slant) + 13px)}
+  #experience-landing-nav .experience-card:focus-visible{background:#6a2639;outline:none}
+  #experience-landing-nav .experience-card:focus-visible .experience-card-arrow{box-shadow:0 0 0 2px white;border-radius:3px}
+}

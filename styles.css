@@ -826,3 +826,14 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
 
 /* A separate, quiet time line beneath the report text. */
 .experience-record-date{margin-top:11px;color:var(--secondary);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+
+/* Chapter detail: cluster the copy and photo and keep the return control quiet. */
+.experience-detail-nav .site-parent-link{font-size:17px;color:#56585e}
+.experience-detail-nav .site-parent-link .site-parent-icon{color:inherit;background:#f3f3f4;border-color:#e1e1e3}
+.experience-detail-nav .site-parent-link:hover,.experience-detail-nav .site-parent-link:focus-visible{color:#36383d}
+.experience-detail-nav .site-parent-link:hover .site-parent-icon,.experience-detail-nav .site-parent-link:focus-visible .site-parent-icon{background:#e9e9ec;border-color:#d5d5d9}
+@media(min-width:901px){
+  .experience-detail .experience-record{width:min(100%,950px);margin-inline:auto;grid-template-columns:minmax(0,35fr) minmax(0,65fr);column-gap:clamp(14px,1.35vw,26px)}
+  .experience-detail .experience-record .sea-photo{justify-content:flex-start}
+  .experience-detail-nav .experience-detail-cover{height:clamp(105px,10vw,184px)}
+}

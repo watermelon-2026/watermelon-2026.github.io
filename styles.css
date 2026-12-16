@@ -838,32 +838,44 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   .experience-detail-nav .experience-detail-cover{height:clamp(105px,10vw,184px)}
 }
 
-/* Visual motifs for the three experience covers. The original photos stay intact. */
-#experience-landing-nav .experience-paper-cover{
-  background:
-    radial-gradient(ellipse at 9% 20%,#f8ead2 0%,transparent 60%),
-    repeating-linear-gradient(25deg,#46372413 0 1px,transparent 1px 5px),
-    linear-gradient(154deg,#e6ca9e,#c4a176 58%,#7a5c48);
+/* Match the NEG offline recap's typography and spacing. Cap at the annotated height. */
+@media(min-width:901px){
+  .experience-detail .experience-record{width:min(100%,697px);grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(14px,2vw,30px)}
+  .experience-detail .experience-record-copy{font-family:Inter,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;text-align:left}
+  .experience-detail .experience-record-copy h3{margin:0;font-family:inherit;font-size:20px;font-weight:700;line-height:1.4;text-wrap:initial}
+  #experience-conference #conference-title{text-wrap:initial}
+  .experience-detail .experience-record-meta{margin-top:6px;font-size:17px;line-height:1.6}
+  .experience-detail .experience-record-date{margin-top:10px;font-size:14px;line-height:1.55}
+  .experience-detail .experience-record .sea-photo .image-open img{height:min(310px,75cqw)}
 }
-#experience-landing-nav .experience-paper-cover > img{
-  object-position:5% 60%;
-  clip-path:polygon(21% 5%,27% 4%,34% 5%,42% 2%,51% 3%,58% 1%,67% 3%,76% 2%,84% 4%,91% 2%,100% 4%,100% 100%,7% 100%,11% 96%,9% 92%,15% 86%,13% 82%,18% 76%,15% 72%,21% 64%,17% 59%,24% 52%,20% 47%,26% 41%,22% 36%,29% 30%,24% 25%,28% 20%,23% 14%,26% 10%);
+
+/* Motifs sit outside the slanted cards, away from the original photographs. */
+.experience-card-stage{position:relative;min-width:0;display:grid;isolation:isolate}
+.experience-card-stage > .experience-card{z-index:1}
+.experience-frame-paper,.experience-frame-lens,.experience-frame-window{display:none;pointer-events:none}
+@media(min-width:681px){
+  #page-experience>#experience-landing-heading{padding-bottom:clamp(91px,7.5vw,113px)}
+  #experience-landing-nav .experience-card-stage{margin-inline:calc(var(--chapter-slant) / -2)}
+  #experience-landing-nav .experience-card-stage > .experience-card{margin-inline:0}
+  .experience-frame-paper,.experience-frame-lens,.experience-frame-window{display:block;position:absolute}
+  .experience-frame-paper{
+    z-index:0;inset:-19px 24% -23px -22px;
+    transform:rotate(-4.5deg);
+    background:repeating-linear-gradient(18deg,#75492812 0 1px,transparent 1px 5px),linear-gradient(150deg,#ead1a9,#d0aa82 66%,#be926a);
+    clip-path:polygon(5% 3%,11% 1%,18% 3%,26% 0,33% 2%,41% .5%,49% 3%,57% 1%,65% 2%,75% 0,83% 2%,90% 1%,100% 3%,100% 98%,91% 96%,83% 99%,76% 97%,68% 99%,60% 97%,51% 100%,43% 98%,35% 99%,27% 97%,18% 99%,11% 97%,3% 99%,1% 96%,4% 91%,1% 85%,4% 79%,2% 73%,4% 67%,1% 60%,4% 54%,2% 48%,5% 41%,3% 36%,5% 30%,2% 23%,5% 17%,3% 11%);
+  }
+  .experience-frame-lens{
+    z-index:0;top:-86px;right:18%;width:65px;aspect-ratio:1;
+    border:4px solid #897659;border-radius:50%;
+    background:linear-gradient(135deg,#f4eee2 2%,#e3edf1 53%,#f4ede2 100%);
+    box-shadow:0 6px 16px #2a212625,inset 0 0 0 3px #fff8;
+  }
+  .experience-frame-lens::before{content:"";position:absolute;inset:9px;border:1px solid #fff;border-radius:50%;opacity:.8}
+  .experience-frame-lens::after{content:"";position:absolute;left:84%;top:84%;width:43px;height:9px;border-radius:2px 6px 6px 2px;transform:rotate(43deg);transform-origin:left center;background:linear-gradient(#b4a082,#7d6a51)}
+  .experience-frame-window{z-index:0;width:clamp(64px,7.8vw,142px);height:auto;right:calc(-1 * clamp(52px,6.4vw,116px));top:15%;filter:drop-shadow(0 7px 12px #30222e28);transform:rotate(4deg)}
 }
-#experience-landing-nav .experience-paper-cover::after{inset:63% 0 0;background:linear-gradient(transparent,#231b26d6)}
-#experience-landing-nav .experience-lens-cover{--lens-r:clamp(34px,4.2vw,75px);--lens-x:49%;--lens-y:57%;background:#193142}
-#experience-landing-nav .experience-lens-cover img{object-position:25% 55%}
-#experience-landing-nav .experience-lens-base{transform:none}
-.experience-lens-image{position:absolute;inset:0;z-index:1;clip-path:circle(var(--lens-r) at var(--lens-x) var(--lens-y));pointer-events:none}
-#experience-landing-nav .experience-lens-image img{transform:scale(1.48);transform-origin:var(--lens-x) var(--lens-y);filter:brightness(1.12) contrast(1.035)}
-.experience-lens-frame{position:absolute;z-index:2;left:var(--lens-x);top:var(--lens-y);width:calc(2 * var(--lens-r));aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #e9dbbc;border-radius:50%;box-shadow:0 2px 16px #081827a6,inset 0 1px 9px #f4e4be58;pointer-events:none}
-.experience-lens-frame::before{content:"";position:absolute;inset:4px;border:1px solid #fff0ca8c;border-radius:50%}
-.experience-lens-frame::after{content:"";position:absolute;top:84%;left:84%;width:52%;height:clamp(7px,.7vw,12px);transform:rotate(47deg);transform-origin:left center;border-radius:2px 8px 8px 2px;box-shadow:1px 2px 5px #0a1727aa;background:linear-gradient(180deg,#eddbb7,#997957)}
-#experience-landing-nav .experience-card-arrow{z-index:4}
-#experience-landing-nav .experience-window-cover{background:radial-gradient(ellipse at 62% 42%,#713c4d,#3d263e 47%,#211c30 85%)}
-.experience-window-view{position:absolute;inset:9% 12%;width:76%;height:82%;filter:drop-shadow(0 10px 14px #150e2155);pointer-events:none}
-#experience-landing-nav .experience-window-cover::after{inset:79% 0 0;background:linear-gradient(transparent,#201828db)}
-@media(max-width:680px){
-  #experience-landing-nav .experience-lens-cover{--lens-r:clamp(24px,7vw,40px);--lens-y:47%}
-  #experience-landing-nav .experience-lens-frame{border-width:2px}
-  .experience-window-view{inset:4% 12%;height:92%}
+@media(min-width:681px) and (max-width:1160px){
+  #experience-landing-nav{width:calc(100% - clamp(122px,14vw,172px))}
+  .experience-frame-paper{left:-12px}
+  .experience-frame-window{right:-53px;width:72px}
 }

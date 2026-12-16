@@ -838,15 +838,15 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   .experience-detail-nav .experience-detail-cover{height:clamp(105px,10vw,184px)}
 }
 
-/* Match the NEG offline recap's typography and spacing. Cap at the annotated height. */
+/* Keep the NEG typography, with separate text and photo zones from the annotated layout. */
 @media(min-width:901px){
-  .experience-detail .experience-record{width:min(100%,697px);grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(14px,2vw,30px)}
+  .experience-detail .experience-record{width:min(100%,1136px);grid-template-columns:minmax(0,43fr) minmax(0,57fr);column-gap:clamp(30px,5.45vw,104px)}
   .experience-detail .experience-record-copy{font-family:Inter,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;text-align:left}
   .experience-detail .experience-record-copy h3{margin:0;font-family:inherit;font-size:20px;font-weight:700;line-height:1.4;text-wrap:initial}
   #experience-conference #conference-title{text-wrap:initial}
   .experience-detail .experience-record-meta{margin-top:6px;font-size:17px;line-height:1.6}
   .experience-detail .experience-record-date{margin-top:10px;font-size:14px;line-height:1.55}
-  .experience-detail .experience-record .sea-photo .image-open img{height:min(310px,75cqw)}
+  .experience-detail .experience-record .sea-photo .image-open img{height:min(365px,75cqw)}
 }
 
 /* Motifs sit outside the slanted cards, away from the original photographs. */

@@ -771,7 +771,7 @@ html:lang(en) #feature-title{letter-spacing:-.035em;text-wrap:balance}
 /* Let sidebar covers span their column, fading vertically into the chapter text. */
 .experience-detail-description{display:none}
 @media(min-width:901px){
-  .experience-detail{width:calc(100% - clamp(48px,3.8vw,72px));grid-template-columns:minmax(245px,35fr) minmax(0,65fr);column-gap:clamp(22px,2.5vw,48px)}
+  .experience-detail{width:calc(100% - clamp(96px,7.6vw,144px));grid-template-columns:minmax(224px,30fr) minmax(0,70fr);column-gap:clamp(22px,2.5vw,48px)}
   .experience-detail-nav{padding-right:clamp(8px,1vw,15px)}
   .experience-detail-link,.experience-detail-link:last-child{--sidebar-ink:#252227;display:flex;flex-direction:column;width:100%;background:var(--sidebar-ink)}
   .experience-detail-link[aria-current=location]{--sidebar-ink:#44232d;background:var(--sidebar-ink)}
@@ -816,3 +816,10 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
 .site-parent-link:hover .site-parent-icon,.site-parent-link:focus-visible .site-parent-icon{border-color:#deabb5;background:#f7e3e8}
 #experience-conference{border-top:0;padding-top:0}
 #experience-conference #conference-title{margin-top:0}
+
+/* Keep the two chapter photos equally tall without cropping either original. */
+@media(min-width:901px){
+  .experience-record .sea-photo{container-type:inline-size;display:flex;justify-content:flex-end}
+  .experience-record .sea-photo .image-open{width:auto;max-width:100%}
+  .experience-record .sea-photo .image-open img{width:auto;height:min(450px,75cqw);max-width:100%;object-fit:contain}
+}

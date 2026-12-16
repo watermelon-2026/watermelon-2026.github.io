@@ -1,6 +1,14 @@
 'use strict';
 
 const siteEnglish = {
+  "经历目录": "Experience chapters",
+  "返回经历目录": "Back to chapters",
+  "过去": "Past",
+  "现在": "Present",
+  "下一站": "Next",
+  "本科时光": "Undergraduate years",
+  "读研与出海": "Graduate studies & fieldwork",
+  "毕业之后": "After graduation",
   "学术交流": "Academic Exchange",
   "本科时的一次学术报告": "A Conference Talk as an Undergraduate",
   "第四届中国水土保持学术大会 · 土壤侵蚀分会场": "4th China Academic Conference on Soil and Water Conservation · Soil Erosion Session",

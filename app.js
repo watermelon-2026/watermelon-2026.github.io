@@ -247,9 +247,17 @@
     syncViewerControls();
     updateScroll();
   }
+  function setExperienceChapter(selected) {
+    $$('.experience-chapter').forEach(chapter => { chapter.hidden = chapter.id !== selected; });
+    $$('.experience-card').forEach(card => {
+      if (card.getAttribute('aria-controls') === selected) card.setAttribute('aria-current', 'location');
+      else card.removeAttribute('aria-current');
+    });
+  }
   function renderRoute(route, focus = false) {
     if (!routes.includes(route)) route = 'home';
     state.route = route;
+    if (route === 'experience') setExperienceChapter(null);
     document.body.dataset.route = route;
     $$('.page').forEach(page => { page.hidden = page.dataset.page !== route; });
     const activeNav = route === 'recognition' ? 'experience' : route;
@@ -278,8 +286,10 @@
   function readHash(focus = false) {
     const hash = window.location.hash.slice(1);
     if (hash === 'life') { renderRoute('experience', focus); return; }
-    if (hash === 'experience-conference') {
-      renderRoute('experience', focus);
+    const conference = hash === 'experience-conference';
+    if (conference || ['experience-before', 'experience-now', 'experience-next'].includes(hash)) {
+      renderRoute('experience', false);
+      setExperienceChapter(conference ? 'experience-before' : hash);
       requestAnimationFrame(() => scrollToElement(hash));
       return;
     }

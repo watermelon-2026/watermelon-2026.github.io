@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026121612">
+  <meta name="personal-site-version" content="2026121613">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="only light">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
@@ -16,7 +16,7 @@
   <link rel="icon" href="assets/logo/favicon-red.png?v=2026120616" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/logo/lyc_logo.webp" as="image">
   <link rel="preload" href="assets/carousel/banner1-poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2026121612">
+  <link rel="stylesheet" href="styles.css?v=2026121613">
   <link rel="stylesheet" href="assets/mobile/player.css?v=2026120604">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120711">
   <script src="assets/languages/en.js?v=2026121605" defer></script>
@@ -212,15 +212,34 @@
       <nav class="experience-index reading-wrap" id="experience-landing-nav" aria-label="经历目录">
         <a class="experience-card experience-card--before" href="#experience-before" aria-controls="experience-before">
           <div class="experience-card-rail"><span class="experience-card-no">01</span><strong>认真走过的路。</strong><span class="experience-card-en">BEFORE</span></div>
-          <div class="experience-card-cover"><img src="assets/experience/conference-cover.webp" alt="" width="720" height="540" loading="lazy" decoding="async"><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
+          <div class="experience-card-cover experience-paper-cover"><img src="assets/experience/conference-cover.webp" alt="" width="720" height="540" loading="lazy" decoding="async"><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
         </a>
         <a class="experience-card experience-card--now" href="#experience-now" aria-controls="experience-now">
           <div class="experience-card-rail"><span class="experience-card-no">02</span><strong>慢慢认识自己。</strong><span class="experience-card-en">NOW</span></div>
-          <div class="experience-card-cover"><img src="assets/experience/cruise-cover.webp" alt="" width="720" height="540" loading="lazy" decoding="async"><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
+          <div class="experience-card-cover experience-lens-cover"><img class="experience-lens-base" src="assets/experience/cruise-cover.webp" alt="" width="720" height="540" loading="lazy" decoding="async"><span class="experience-lens-image" aria-hidden="true"><img src="assets/experience/cruise-cover.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></span><span class="experience-lens-frame" aria-hidden="true"></span><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
         </a>
         <a class="experience-card experience-card--next" href="#experience-next" aria-controls="experience-next">
           <div class="experience-card-rail"><span class="experience-card-no">03</span><strong>给探索留一点空间。</strong><span class="experience-card-en">NEXT</span></div>
-          <div class="experience-card-cover"><span class="experience-horizon" aria-hidden="true"></span><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
+          <div class="experience-card-cover experience-window-cover">
+            <svg class="experience-window-view" viewBox="0 0 220 344" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="window-sky" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#27354f"/><stop offset=".53" stop-color="#ad677b"/><stop offset="1" stop-color="#f7be8d"/></linearGradient>
+                <clipPath id="window-opening"><path d="M32 298V107a78 78 0 1 1 156 0v191Z"/></clipPath>
+              </defs>
+              <path d="M19 311V106a91 91 0 1 1 182 0v205Z" fill="#1a1722" stroke="#d29a82" stroke-opacity=".64" stroke-width="1.4"/>
+              <g clip-path="url(#window-opening)">
+                <rect x="28" y="25" width="164" height="279" fill="url(#window-sky)"/>
+                <circle cx="144" cy="134" r="21" fill="#ffe1a5"/>
+                <path d="M28 224q35-33 66-28t103-31v143H28Z" fill="#7a4c6b"/>
+                <path d="M25 255q42-33 77-24t97-26v106H25Z" fill="#543953"/>
+                <path d="M25 276q53-23 94-13t78-15v62H25Z" fill="#333149"/>
+                <path d="M27 299q49-31 105-20t63-8v33H27Z" fill="#292437"/>
+                <path d="M41 119 82 40M47 165l67-134" stroke="#fff3df" stroke-width="2" opacity=".13" fill="none"/>
+              </g>
+              <path d="M32 298V107a78 78 0 1 1 156 0v191ZM110 29v269M32 175h156" stroke="#e0a68a" stroke-width="2.2" fill="none"/>
+              <path d="M110 32v264M34 175h152" stroke="#3a2433" stroke-width="4.5" fill="none"/>
+              <path d="M14 310h192v10H14Z" fill="#bd826f"/><path d="M16 312h188" stroke="#ffccaa" stroke-opacity=".65" fill="none"/>
+            </svg><span class="experience-card-arrow" aria-hidden="true">↗</span></div>
         </a>
       </nav>
       <div class="experience-detail wide-wrap" id="experience-detail" hidden>

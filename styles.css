@@ -837,3 +837,33 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   .experience-detail .experience-record .sea-photo{justify-content:flex-start}
   .experience-detail-nav .experience-detail-cover{height:clamp(105px,10vw,184px)}
 }
+
+/* Visual motifs for the three experience covers. The original photos stay intact. */
+#experience-landing-nav .experience-paper-cover{
+  background:
+    radial-gradient(ellipse at 9% 20%,#f8ead2 0%,transparent 60%),
+    repeating-linear-gradient(25deg,#46372413 0 1px,transparent 1px 5px),
+    linear-gradient(154deg,#e6ca9e,#c4a176 58%,#7a5c48);
+}
+#experience-landing-nav .experience-paper-cover > img{
+  object-position:5% 60%;
+  clip-path:polygon(21% 5%,27% 4%,34% 5%,42% 2%,51% 3%,58% 1%,67% 3%,76% 2%,84% 4%,91% 2%,100% 4%,100% 100%,7% 100%,11% 96%,9% 92%,15% 86%,13% 82%,18% 76%,15% 72%,21% 64%,17% 59%,24% 52%,20% 47%,26% 41%,22% 36%,29% 30%,24% 25%,28% 20%,23% 14%,26% 10%);
+}
+#experience-landing-nav .experience-paper-cover::after{inset:63% 0 0;background:linear-gradient(transparent,#231b26d6)}
+#experience-landing-nav .experience-lens-cover{--lens-r:clamp(34px,4.2vw,75px);--lens-x:49%;--lens-y:57%;background:#193142}
+#experience-landing-nav .experience-lens-cover img{object-position:25% 55%}
+#experience-landing-nav .experience-lens-base{transform:none}
+.experience-lens-image{position:absolute;inset:0;z-index:1;clip-path:circle(var(--lens-r) at var(--lens-x) var(--lens-y));pointer-events:none}
+#experience-landing-nav .experience-lens-image img{transform:scale(1.48);transform-origin:var(--lens-x) var(--lens-y);filter:brightness(1.12) contrast(1.035)}
+.experience-lens-frame{position:absolute;z-index:2;left:var(--lens-x);top:var(--lens-y);width:calc(2 * var(--lens-r));aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #e9dbbc;border-radius:50%;box-shadow:0 2px 16px #081827a6,inset 0 1px 9px #f4e4be58;pointer-events:none}
+.experience-lens-frame::before{content:"";position:absolute;inset:4px;border:1px solid #fff0ca8c;border-radius:50%}
+.experience-lens-frame::after{content:"";position:absolute;top:84%;left:84%;width:52%;height:clamp(7px,.7vw,12px);transform:rotate(47deg);transform-origin:left center;border-radius:2px 8px 8px 2px;box-shadow:1px 2px 5px #0a1727aa;background:linear-gradient(180deg,#eddbb7,#997957)}
+#experience-landing-nav .experience-card-arrow{z-index:4}
+#experience-landing-nav .experience-window-cover{background:radial-gradient(ellipse at 62% 42%,#713c4d,#3d263e 47%,#211c30 85%)}
+.experience-window-view{position:absolute;inset:9% 12%;width:76%;height:82%;filter:drop-shadow(0 10px 14px #150e2155);pointer-events:none}
+#experience-landing-nav .experience-window-cover::after{inset:79% 0 0;background:linear-gradient(transparent,#201828db)}
+@media(max-width:680px){
+  #experience-landing-nav .experience-lens-cover{--lens-r:clamp(24px,7vw,40px);--lens-y:47%}
+  #experience-landing-nav .experience-lens-frame{border-width:2px}
+  .experience-window-view{inset:4% 12%;height:92%}
+}

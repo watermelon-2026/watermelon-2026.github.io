@@ -807,3 +807,12 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   #experience-landing-nav .experience-card:focus-visible{background:#6a2639;outline:none}
   #experience-landing-nav .experience-card:focus-visible .experience-card-arrow{box-shadow:0 0 0 2px white;border-radius:3px}
 }
+
+/* Consistent parent navigation; generic close buttons and back-to-top stay distinct. */
+.site-icon-defs{position:absolute}
+.site-parent-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:2px 4px 2px 0;color:var(--signature);font:600 14px/1.35 var(--sans);text-decoration:none}
+.site-parent-icon{display:grid;flex:0 0 36px;place-items:center;width:36px;height:36px;border:1px solid #ecdde0;border-radius:50%;background:#fbf2f4;color:var(--signature)}
+.site-parent-link:hover{text-decoration:none;color:#900a23}
+.site-parent-link:hover .site-parent-icon,.site-parent-link:focus-visible .site-parent-icon{border-color:#deabb5;background:#f7e3e8}
+#experience-conference{border-top:0;padding-top:0}
+#experience-conference #conference-title{margin-top:0}

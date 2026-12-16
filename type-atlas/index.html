@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从纪录片片头、视频字幕和独立海报里，找一种适合你的排字方式。">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://watermelon-2026.github.io/type-atlas/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<title>Type Atlas 字体设计灵感库</title>
+<script src="assets/cases.js" defer></script><script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#gallery-title">跳到案例</a>
+<header class="top">
+ <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36"><span>Type Atlas<small>字体设计灵感库</small></span></a>
+ <nav aria-label="图库"><button class="top-tab" id="all" aria-pressed="true">全部案例</button><button class="top-tab" id="saved" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏 <span id="saved-count"></span></button></nav>
+</header>
+<main class="shell">
+<aside class="side" aria-label="介绍和筛选">
+ <div class="intro">
+ <div class="eyebrow">TYPE STUDIES <span></span> VOL. 01</div>
+ <h1>让文字，<br>先开口。</h1>
+ <p>从视频片头、字幕和海报中，找一种适合自己的排字方式。</p>
+ </div>
+ <div class="search-row"><label class="search"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">搜索案例</span><input type="search" id="query" placeholder="搜索案例、用法、手法"></label><button class="random" id="random" title="随机看一例" aria-label="随机看一例">⤨</button></div>
+ <div id="facets"></div>
+ <p class="side-note">这里收的是排字方法，不是字体下载。<br><a href="#" id="about-link">关于本图集 ↗</a></p>
+</aside>
+<section class="gallery-area" aria-labelledby="gallery-title">
+ <div class="toolbar"><div><h2 id="gallery-title" tabindex="-1">全部案例</h2><span id="count" aria-live="polite"></span></div><div class="tools"><button id="clear" hidden>重置筛选</button><label class="sort"><span class="sr-only">排序</span><select id="sort"><option value="curated">精选顺序</option><option value="new">收录顺序</option><option value="name">标题顺序</option></select></label></div></div>
+ <div id="gallery" class="masonry"></div>
+ <div id="empty" class="empty" hidden><h3>这一页暂时空着。</h3><p id="empty-note"></p><button id="empty-reset">回到全部案例</button></div>
+ <noscript>请启用 JavaScript 浏览及筛选案例。</noscript>
+ <footer><span>TYPE ATLAS / 字体设计灵感库</span><a href="../figure-atlas/">逛逛 Figure Atlas ↗</a></footer>
+</section>
+</main>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+</body>
+</html>

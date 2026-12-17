@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026121701">
+  <meta name="personal-site-version" content="2026121702">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="only light">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
@@ -16,12 +16,12 @@
   <link rel="icon" href="assets/logo/favicon-red.png?v=2026120616" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/logo/lyc_logo.webp" as="image">
   <link rel="preload" href="assets/carousel/banner1-poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2026121701">
+  <link rel="stylesheet" href="styles.css?v=2026121702">
   <link rel="stylesheet" href="assets/mobile/player.css?v=2026120604">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120711">
-  <script src="assets/languages/en.js?v=2026121701" defer></script>
+  <script src="assets/languages/en.js?v=2026121702" defer></script>
   <script src="site-language.js?v=2026120607" defer></script>
-  <script src="app.js?v=2026121604" defer></script>
+  <script src="app.js?v=2026121702" defer></script>
   <script src="assets/mobile/player-controls.js?v=2026120606" defer></script>
   <meta name="danmaku-api" content="https://lyc-space-danmaku.lycgosh.workers.dev">
   <script src="viewer-danmaku.js?v=2026120710" defer></script>
@@ -357,8 +357,44 @@
       </div>
     </div>
     <div class="page" id="page-things" data-page="things" hidden>
-      <section class="page-heading reading-wrap"><p class="section-index">THINGS I'VE DONE</p><h1>我做过的事</h1><p class="page-deck">一些认真投入过的事情。</p></section>
-      <section class="work-list reading-wrap" aria-label="做过的事情"><button class="work-row" data-dialog="design"><span class="index-number">01</span><span class="work-copy"><span class="window-index">MADE / 大四</span><strong>年会的视觉与物料设计</strong><span>中国土壤学会土壤侵蚀与水土保持专业委员会2024年学术年会</span></span><span class="index-arrow" aria-hidden="true">↗</span></button><div class="archive-space"><span class="window-index">TO BE CONTINUED</span><p>其他记录，慢慢整理。</p></div></section>
+      <div class="work-index-wrap">
+        <aside class="work-index-aside" aria-labelledby="work-index-title">
+          <p class="section-index">THINGS I'VE DONE</p>
+          <h1 id="work-index-title">我做过的事</h1>
+          <p class="work-index-deck">一些认真投入过的事情。</p>
+          <nav class="work-index-nav" aria-label="作品分类">
+            <button type="button" data-work-filter="all" aria-pressed="true"><span>全部作品</span><span class="work-index-count" aria-hidden="true">01</span></button>
+            <button type="button" data-work-filter="visual" aria-pressed="false"><span>视觉设计</span><span class="work-index-count" aria-hidden="true">01</span></button>
+          </nav>
+        </aside>
+        <section class="work-gallery" id="work-gallery" aria-labelledby="work-gallery-title">
+          <h2 class="work-visually-hidden" id="work-gallery-title">作品集</h2>
+          <div class="work-grid" id="work-grid">
+            <article class="work-card" data-work-category="visual">
+              <a id="annual-meeting-work-card" href="#things-annual-meeting" aria-labelledby="annual-meeting-work-title">
+                <div class="work-card-cover">
+                  <img src="assets/projects/soil-annual-meeting-2024-visual.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="work-card-caption">
+                  <div><p class="work-card-meta"><span aria-hidden="true">01 / </span><span>视觉设计</span><span aria-hidden="true"> · </span><time datetime="2024">2024</time></p>
+                  <h3 id="annual-meeting-work-title">年会的视觉与物料设计</h3></div>
+                  <svg class="work-card-arrow" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+                </div>
+              </a>
+            </article>
+          </div>
+        </section>
+        <article class="work-project" id="work-project" aria-labelledby="project-title" hidden>
+          <a class="site-parent-link work-project-back" href="#things"><span class="site-parent-icon" aria-hidden="true"><svg width="18" height="18" focusable="false"><use href="#site-icon-parent"/></svg></span><span>返回作品集</span></a>
+          <header class="work-project-header"><p class="section-index">01 / 2024</p><h2 id="project-title" tabindex="-1">从脑中的想法，<br>到会场里的旗帜。</h2></header>
+          <div class="project-credit"><span>贵州 · 贵阳</span><time datetime="2024-08-12">2024.08.12–15</time></div>
+          <div class="project-media" role="group" aria-label="年会主视觉与现场工作照">
+      <figure><button class="image-open" type="button" data-image="assets/projects/soil-annual-meeting-2024-visual.jpg" data-caption="会议主视觉 · 会场实拍" aria-label="放大会议主视觉"><img src="assets/projects/soil-annual-meeting-2024-visual.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="蓝紫色会议主视觉在会场入口展示，底部有贵阳地标线稿"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><figcaption>会议主视觉 · 会场实拍</figcaption></figure>
+      <figure><button class="image-open" type="button" data-image="assets/projects/soil-annual-meeting-2024-work.jpg" data-caption="年会现场工作照" aria-label="放大年会现场工作照"><img src="assets/projects/soil-annual-meeting-2024-work.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="李永超佩戴工作证坐在会场工作台前，向镜头竖起双拇指"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><figcaption>年会现场工作照</figcaption></figure>
+    </div>
+          <div class="work-project-copy"><p>大四时，我负责了中国土壤学会土壤侵蚀与水土保持专业委员会2024年学术年会的全部视觉与物料设计。</p><p>真正有满足感的是：设计被打印出来，旗帜在会场飘扬，脑中的东西进入了现实。</p><p>我喜欢把想法真正做出来。</p></div>
+        </article>
+      </div>
     </div>
     <div class="page" id="page-recognition" data-page="recognition" hidden>
       <section class="page-heading reading-wrap"><p class="section-index">PAST RECOGNITION</p><h1>一些过往的认可</h1><p class="page-deck">那时的我真的很努力。</p></section>
@@ -531,13 +567,7 @@
     </div>
     <div class="footer-bottom"><span>© 2026 YONGCHAO</span><div><button data-top>回到顶部 ↑</button></div></div>
   </footer>
-  <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-title"><button class="dialog-close" data-close aria-label="关闭详情">×</button><p class="window-index">MADE / 视觉与物料设计</p><h2 id="project-title">从脑中的想法，<br>到会场里的旗帜。</h2><p>大四时，我负责了中国土壤学会土壤侵蚀与水土保持专业委员会2024年学术年会的全部视觉与物料设计。</p><p>真正有满足感的是：设计被打印出来，旗帜在会场飘扬，脑中的东西进入了现实。</p><p>我喜欢把想法真正做出来。</p>
-    <div class="project-credit"><span>贵州 · 贵阳</span><time datetime="2024-08-12">2024.08.12–15</time></div>
-    <div class="project-media" role="group" aria-label="年会主视觉与现场工作照">
-      <figure><button class="image-open" type="button" data-image="assets/projects/soil-annual-meeting-2024-visual.jpg" data-caption="会议主视觉 · 会场实拍" aria-label="放大会议主视觉"><img src="assets/projects/soil-annual-meeting-2024-visual.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="蓝紫色会议主视觉在会场入口展示，底部有贵阳地标线稿"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><figcaption>会议主视觉 · 会场实拍</figcaption></figure>
-      <figure><button class="image-open" type="button" data-image="assets/projects/soil-annual-meeting-2024-work.jpg" data-caption="年会现场工作照" aria-label="放大年会现场工作照"><img src="assets/projects/soil-annual-meeting-2024-work.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="李永超佩戴工作证坐在会场工作台前，向镜头竖起双拇指"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><figcaption>年会现场工作照</figcaption></figure>
-    </div>
-    <button class="site-parent-link" type="button" data-close><span class="site-parent-icon" aria-hidden="true"><svg width="18" height="18" focusable="false"><use href="#site-icon-parent"/></svg></span><span>回到页面</span></button></dialog>
+
   <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-caption"><button class="dialog-close" data-close aria-label="关闭图片">×</button><img id="full-image" alt=""><p id="image-caption"></p></dialog>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
     <symbol id="danmaku-glyph" viewBox="0 0 24 24">

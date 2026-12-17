@@ -287,5 +287,10 @@ const siteEnglish = {
   "放大会议主视觉": "Enlarge the conference key visual",
   "放大年会现场工作照": "Enlarge the on-site work photo",
   "蓝紫色会议主视觉在会场入口展示，底部有贵阳地标线稿": "The blue and purple conference key visual at the venue, with line drawings of Guiyang landmarks along the bottom",
-  "李永超佩戴工作证坐在会场工作台前，向镜头竖起双拇指": "Li Yongchao at the conference worktable, wearing a staff pass and giving two thumbs up"
+  "李永超佩戴工作证坐在会场工作台前，向镜头竖起双拇指": "Li Yongchao at the conference worktable, wearing a staff pass and giving two thumbs up",
+  "作品分类": "Filter projects by category",
+  "全部作品": "All projects",
+  "视觉设计": "Visual design",
+  "作品集": "Portfolio",
+  "返回作品集": "Back to portfolio"
 };

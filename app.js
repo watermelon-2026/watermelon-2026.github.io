@@ -228,8 +228,54 @@
       if (viewer.open) viewer.close(); else finishFullscreen();
     }
   }
+  const workGallery = $('#work-gallery');
+  const workProject = $('#work-project');
+  const workCard = $('#annual-meeting-work-card');
+  let workScroll = null;
+  let workCategory = 'all';
+
+  function setWorkFilter(category) {
+    workCategory = category;
+    $$('[data-work-category]').forEach(card => {
+      card.hidden = category !== 'all' && card.dataset.workCategory !== category;
+    });
+    $$('[data-work-filter]').forEach(button => {
+      const type = button.dataset.workFilter;
+      button.setAttribute('aria-pressed', String(type === category));
+      const count = $$('[data-work-category]').filter(card => type === 'all' || card.dataset.workCategory === type).length;
+      $('.work-index-count', button).textContent = String(count).padStart(2, '0');
+    });
+  }
+
+  function setWorkView(showProject, returnToGallery) {
+    workGallery.hidden = showProject;
+    workProject.hidden = !showProject;
+    if (showProject) {
+      requestAnimationFrame(() => {
+        if (window.location.hash === '#things-annual-meeting') $('#project-title').focus({ preventScroll: true });
+      });
+    } else if (returnToGallery) {
+      const scroll = workScroll;
+      workScroll = null;
+      requestAnimationFrame(() => {
+        if (window.location.hash !== '#things') return;
+        if (scroll !== null) window.scrollTo({ top: scroll, behavior: 'instant' });
+        if (!workCard.closest('[hidden]')) workCard.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  workCard.addEventListener('click', event => {
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) workScroll = window.scrollY;
+  });
+  $$('[data-work-filter]').forEach(button => button.addEventListener('click', () => {
+    setWorkFilter(button.dataset.workFilter);
+    if (window.location.hash !== '#things') window.location.hash = 'things';
+  }));
+  setWorkFilter(workCategory);
+
   function updateTitle() {
-    const title = titles[state.route];
+    const title = state.route === 'things' && !workProject.hidden ? '年会的视觉与物料设计' : titles[state.route];
     document.title = title ? text(title) + ' · YongChao Space' : 'YongChao Space';
   }
   function updateLanguage() {
@@ -261,6 +307,10 @@
     if (!routes.includes(route)) route = 'home';
     state.route = route;
     if (route === 'experience') setExperienceChapter(null);
+    if (route === 'things') {
+      const showProject = window.location.hash === '#things-annual-meeting';
+      setWorkView(showProject, !showProject && !workProject.hidden);
+    }
     document.body.dataset.route = route;
     $$('.page').forEach(page => { page.hidden = page.dataset.page !== route; });
     const activeNav = route === 'recognition' ? 'experience' : route;
@@ -288,6 +338,7 @@
   }
   function readHash(focus = false) {
     const hash = window.location.hash.slice(1);
+    if (hash === 'things-annual-meeting') { renderRoute('things', false); return; }
     if (hash === 'life') { renderRoute('experience', focus); return; }
     const conference = hash === 'experience-conference';
     if (conference || ['experience-before', 'experience-now', 'experience-next'].includes(hash)) {
@@ -330,7 +381,6 @@
       }
       return;
     }
-    if (event.target.closest('[data-dialog="design"]')) { openDialog($('#project-dialog')); return; }
     const photo = event.target.closest('[data-image]');
     if (photo) {
       $('#full-image').src = photo.dataset.image;

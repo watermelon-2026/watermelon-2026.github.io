@@ -849,3 +849,18 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   #page-experience>#experience-landing-heading{padding-bottom:clamp(31px,3vw,43px)}
   .experience-object-title{font-size:clamp(17px,1.55vw,24px)}
 }
+
+/* Annual meeting portfolio: keep the on-site key visual and work photo uncropped. */
+#project-dialog{width:min(1040px,calc(100% - 40px))}
+#project-dialog>p:not(.window-index){max-width:70ch}
+.project-credit{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 23px;font-size:13px;color:var(--secondary)}
+.project-credit time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.project-media{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:clamp(16px,2.6vw,28px);margin:0 0 28px}
+.project-media figure{min-width:0;margin:0}
+.project-media .image-open{border:0;background:none;border-radius:8px}
+.project-media .image-open img{width:100%;height:auto}
+.project-media figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--secondary)}
+@media(max-width:700px){
+  #project-dialog{width:calc(100% - 24px)}
+  .project-media{grid-template-columns:minmax(0,1fr)}
+}

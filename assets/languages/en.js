@@ -276,5 +276,16 @@ const siteEnglish = {
   "暂时没发出去，请稍后再试。": "The comment could not be sent. Please try again shortly.",
   "没有收到保存确认，请稍后检查。": "Saving could not be confirmed. Please check again shortly.",
   "已保存": "Saved",
-  "网络暂不可用，请稍后再试。": "The connection is unavailable. Please try again shortly."
+  "网络暂不可用，请稍后再试。": "The connection is unavailable. Please try again shortly.",
+  "中国土壤学会土壤侵蚀与水土保持专业委员会2024年学术年会": "2024 Annual Academic Meeting of the Soil Erosion and Water Conservation Committee, Soil Science Society of China",
+  "大四时，我负责了中国土壤学会土壤侵蚀与水土保持专业委员会2024年学术年会的全部视觉与物料设计。": "In my senior year, I was responsible for the visual identity and event materials for the 2024 Annual Academic Meeting of the Soil Erosion and Water Conservation Committee of the Soil Science Society of China.",
+  "贵州 · 贵阳": "Guiyang, Guizhou",
+  "2024.08.12–15": "August 12–15, 2024",
+  "年会主视觉与现场工作照": "Conference key visual and on-site work photo",
+  "会议主视觉 · 会场实拍": "Key visual on display at the venue",
+  "年会现场工作照": "On-site work photo",
+  "放大会议主视觉": "Enlarge the conference key visual",
+  "放大年会现场工作照": "Enlarge the on-site work photo",
+  "蓝紫色会议主视觉在会场入口展示，底部有贵阳地标线稿": "The blue and purple conference key visual at the venue, with line drawings of Guiyang landmarks along the bottom",
+  "李永超佩戴工作证坐在会场工作台前，向镜头竖起双拇指": "Li Yongchao at the conference worktable, wearing a staff pass and giving two thumbs up"
 };

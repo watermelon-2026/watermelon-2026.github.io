@@ -933,3 +933,36 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
 .project-collection-grid figcaption{margin-top:7px;color:var(--secondary);font-size:13px;line-height:1.48}
 @media(max-width:950px){.project-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.project-collection-grid .image-open>span{top:7px;right:7px;width:27px;height:27px}}
+
+/* Annual-meeting detail: uniform cover tiles, with the originals in the lightbox. */
+#work-project{max-width:1260px;container-type:inline-size}
+#work-project .project-cover-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  gap:clamp(15px,2vw,24px) clamp(10px,1.2vw,16px)
+}
+@container (min-width:540px){#work-project .project-cover-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:790px){#work-project .project-cover-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (min-width:1050px){#work-project .project-cover-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#work-project .project-cover-grid .image-open{
+  display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:0;border-radius:7px;
+  background:#edeef1;isolation:isolate
+}
+#work-project .project-cover-grid .image-open img{
+  display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:var(--cover-position,50% 50%)
+}
+#work-project .project-cover-document .image-open{background:linear-gradient(145deg,#e2e7ef,#f1f2f4)}
+#work-project .project-cover-document .image-open img{object-fit:contain}
+#work-project [data-image$="-visual.jpg"]{--cover-position:50% 63%}
+#work-project [data-image$="-work.jpg"]{--cover-position:50% 42%}
+#work-project [data-image$="outdoor-board.webp"]{--cover-position:50% 61%}
+#work-project .project-cover-grid .image-open>span{
+  top:auto;right:6px;bottom:6px;width:24px;height:24px;display:grid;place-items:center;
+  background:#101820b8;border-radius:5px;line-height:1;pointer-events:none
+}
+#work-project .project-cover-grid .image-open>span svg{width:14px;height:14px}
+#work-project .project-cover-grid .image-open:focus-visible{outline:2px solid var(--signature);outline-offset:3px}
+#work-project .project-cover-grid figcaption{
+  margin:7px 0 0;color:var(--ink);font:500 clamp(13px,1vw,15px)/1.45 var(--sans)
+}
+#work-project .project-collection{margin-top:clamp(29px,3.6vw,51px)}
+#work-project .project-collection-group{margin-top:clamp(18px,2.25vw,31px)}

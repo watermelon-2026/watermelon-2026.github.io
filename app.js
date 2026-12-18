@@ -366,6 +366,128 @@
       document.body.classList.add('modal-open');
     }
   }
+  const workViewer = $('#work-image-viewer');
+  const workFrame = $('.work-view-frame', workViewer);
+  const workImage = $('.work-view-image', workViewer);
+  const workPhotos = $$('#work-project [data-image]');
+  const zoomOut = $('[data-work-view="out"]', workViewer);
+  const zoomIn = $('[data-work-view="in"]', workViewer);
+  const zoomReset = $('[data-work-view="reset"]', workViewer);
+  let workIndex = 0, scale = 1, panX = 0, panY = 0, fittedW = 0, fittedH = 0, gesture = null;
+
+  function paintWorkImage() {
+    const maxX = Math.max(0, (fittedW * scale - workFrame.clientWidth) / 2);
+    const maxY = Math.max(0, (fittedH * scale - workFrame.clientHeight) / 2);
+    panX = Math.max(-maxX, Math.min(maxX, panX));
+    panY = Math.max(-maxY, Math.min(maxY, panY));
+    workImage.style.transform = 'translate(-50%, -50%) translate(' + panX + 'px, ' + panY + 'px) scale(' + scale + ')';
+    workFrame.classList.toggle('is-zoomed', scale > 1);
+    zoomOut.disabled = scale <= 1;
+    zoomIn.disabled = scale >= 4;
+    zoomReset.textContent = Math.round(scale * 100) + '%';
+  }
+  function fitWorkImage() {
+    if (!workViewer.open) return;
+    const source = workPhotos[workIndex].querySelector('img');
+    const w = Number(source.getAttribute('width'));
+    const h = Number(source.getAttribute('height'));
+    const ratio = Math.min(workFrame.clientWidth / w, workFrame.clientHeight / h, 1);
+    fittedW = w * ratio;
+    fittedH = h * ratio;
+    workImage.style.width = fittedW + 'px';
+    workImage.style.height = fittedH + 'px';
+    paintWorkImage();
+  }
+  function showWorkPhoto(index) {
+    workIndex = (index + workPhotos.length) % workPhotos.length;
+    const source = workPhotos[workIndex];
+    scale = 1; panX = 0; panY = 0;
+    const caption = source.dataset.caption;
+    workImage.alt = source.querySelector('img').alt || caption;
+    workImage.src = source.dataset.image;
+    $('#work-view-caption').textContent = caption;
+    $('.work-view-count', workViewer).textContent = (workIndex + 1) + ' / ' + workPhotos.length;
+    fitWorkImage();
+  }
+  function zoomWorkImage(next, originX = 0, originY = 0) {
+    next = Math.max(1, Math.min(4, next));
+    if (next === 1) {
+      panX = 0; panY = 0;
+    } else {
+      const factor = next / scale;
+      panX = originX + (panX - originX) * factor;
+      panY = originY + (panY - originY) * factor;
+    }
+    scale = next;
+    paintWorkImage();
+  }
+  function openWorkPhoto(photo, index) {
+    const english = document.documentElement.lang === 'en';
+    for (const control of $$('[data-en]', workViewer)) {
+      if (!control.dataset.zh) control.dataset.zh = control.getAttribute('aria-label');
+      const label = english ? control.dataset.en : control.dataset.zh;
+      control.setAttribute('aria-label', label);
+      if (control.tagName === 'BUTTON') control.title = label;
+    }
+    showWorkPhoto(index);
+    openDialog(workViewer);
+    fitWorkImage();
+    workViewer.addEventListener('close', () => photo.focus({ preventScroll: true }), { once: true });
+  }
+  const doWorkAction = {
+    prev: () => showWorkPhoto(workIndex - 1),
+    next: () => showWorkPhoto(workIndex + 1),
+    in: () => zoomWorkImage(scale * 1.25),
+    out: () => zoomWorkImage(scale / 1.25),
+    reset: () => zoomWorkImage(1)
+  };
+  workViewer.addEventListener('click', event => {
+    const action = event.target.closest('[data-work-view]')?.dataset.workView;
+    if (action) doWorkAction[action]();
+  });
+  workViewer.addEventListener('keydown', event => {
+    const action = { ArrowLeft: 'prev', ArrowRight: 'next', '+': 'in', '=': 'in', '-': 'out', '0': 'reset' }[event.key];
+    if (!action || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    doWorkAction[action]();
+  });
+  workFrame.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || !event.deltaY) return;
+    event.preventDefault();
+    const rect = workFrame.getBoundingClientRect();
+    zoomWorkImage(scale * (event.deltaY < 0 ? 1.12 : 1 / 1.12),
+      event.clientX - rect.left - rect.width / 2, event.clientY - rect.top - rect.height / 2);
+  }, { passive: false });
+  workFrame.addEventListener('dblclick', event => {
+    const rect = workFrame.getBoundingClientRect();
+    zoomWorkImage(scale > 1 ? 1 : 2, event.clientX - rect.left - rect.width / 2, event.clientY - rect.top - rect.height / 2);
+  });
+  workFrame.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || (scale === 1 && event.pointerType === 'mouse')) return;
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, panX, panY, dragging: scale > 1 };
+    workFrame.setPointerCapture(event.pointerId);
+    workFrame.classList.toggle('is-dragging', gesture.dragging);
+  });
+  workFrame.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId || !gesture.dragging) return;
+    panX = gesture.panX + event.clientX - gesture.x;
+    panY = gesture.panY + event.clientY - gesture.y;
+    paintWorkImage();
+  });
+  function endWorkGesture(event) {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+    if (event.type === 'pointerup' && !gesture.dragging && Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showWorkPhoto(workIndex + (dx < 0 ? 1 : -1));
+    }
+    gesture = null;
+    workFrame.classList.remove('is-dragging');
+  }
+  workFrame.addEventListener('pointerup', endWorkGesture);
+  workFrame.addEventListener('pointercancel', endWorkGesture);
+  workFrame.addEventListener('lostpointercapture', endWorkGesture);
+  if ('ResizeObserver' in window) new ResizeObserver(fitWorkImage).observe(workFrame);
+  else window.addEventListener('resize', fitWorkImage);
   document.addEventListener('click', event => {
     const jump = event.target.closest('[data-scroll]');
     if (jump) { event.preventDefault(); scrollToElement(jump.dataset.scroll); return; }
@@ -383,6 +505,8 @@
     }
     const photo = event.target.closest('[data-image]');
     if (photo) {
+      const workPhoto = workPhotos.indexOf(photo);
+      if (workPhoto >= 0) { openWorkPhoto(photo, workPhoto); return; }
       $('#full-image').src = photo.dataset.image;
       $('#full-image').alt = photo.dataset.caption;
       $('#image-caption').textContent = photo.dataset.caption;

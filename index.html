@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026121801">
+  <meta name="personal-site-version" content="2026121802">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="only light">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
@@ -16,12 +16,12 @@
   <link rel="icon" href="assets/logo/favicon-red.png?v=2026120616" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/logo/lyc_logo.webp" as="image">
   <link rel="preload" href="assets/carousel/banner1-poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2026121801">
+  <link rel="stylesheet" href="styles.css?v=2026121802">
   <link rel="stylesheet" href="assets/mobile/player.css?v=2026120604">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120711">
   <script src="assets/languages/en.js?v=2026121703" defer></script>
   <script src="site-language.js?v=2026120607" defer></script>
-  <script src="app.js?v=2026121702" defer></script>
+  <script src="app.js?v=2026121802" defer></script>
   <script src="assets/mobile/player-controls.js?v=2026120606" defer></script>
   <meta name="danmaku-api" content="https://lyc-space-danmaku.lycgosh.workers.dev">
   <script src="viewer-danmaku.js?v=2026120710" defer></script>
@@ -590,6 +590,24 @@
   </footer>
 
   <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-caption"><button class="dialog-close" data-close aria-label="关闭图片">×</button><img id="full-image" alt=""><p id="image-caption"></p></dialog>
+
+  <dialog id="work-image-viewer" class="work-image-viewer" aria-labelledby="work-view-caption">
+    <div class="work-view-header">
+      <span class="work-view-count" aria-live="polite"></span>
+      <div class="work-view-tools" role="group" aria-label="图片工具" data-en="Image controls">
+        <button type="button" data-work-view="out" aria-label="缩小" data-en="Zoom out"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+        <button type="button" data-work-view="reset" aria-label="恢复全图" data-en="Fit image">100%</button>
+        <button type="button" data-work-view="in" aria-label="放大" data-en="Zoom in"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button type="button" data-close aria-label="关闭图片" data-en="Close image" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="work-view-body">
+      <button type="button" data-work-view="prev" aria-label="上一张" data-en="Previous image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="work-view-frame"><img class="work-view-image" alt="" draggable="false"></div>
+      <button type="button" data-work-view="next" aria-label="下一张" data-en="Next image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <p id="work-view-caption" aria-live="polite"></p>
+  </dialog>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
     <symbol id="danmaku-glyph" viewBox="0 0 24 24">
       <text x="1" y="18" fill="currentColor" font-size="17" font-weight="550">弹</text>

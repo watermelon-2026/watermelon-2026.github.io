@@ -966,3 +966,38 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
 }
 #work-project .project-collection{margin-top:clamp(29px,3.6vw,51px)}
 #work-project .project-collection-group{margin-top:clamp(18px,2.25vw,31px)}
+
+/* The work gallery is independent of the single-image dialogs elsewhere. */
+.work-image-viewer{
+  width:min(1440px,calc(100% - 40px));max-width:none;height:min(900px,calc(100dvh - 44px));max-height:none;
+  background:#151619;color:#fff;border-radius:14px;overflow:hidden
+}
+.work-image-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.work-image-viewer::backdrop{background:#111216cc}
+.work-view-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px 8px 17px}
+.work-view-count{white-space:nowrap;color:#d5d8de;font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums}
+.work-view-tools{display:flex;align-items:center;gap:3px}
+.work-image-viewer button{
+  display:grid;place-items:center;color:#fff;width:44px;height:44px;border:0;border-radius:8px;background:#ffffff13;
+  padding:0;line-height:1;cursor:pointer
+}
+.work-image-viewer button:hover{background:#ffffff29}
+.work-image-viewer button:disabled{opacity:.4;cursor:default}
+.work-image-viewer button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.work-image-viewer [data-work-view="reset"]{width:62px;font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums}
+.work-image-viewer [data-close]{margin-left:5px}
+.work-view-body{min-height:0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:0 10px}
+.work-view-frame{position:relative;overflow:hidden;align-self:stretch;min-height:0;background:#0e0f12;touch-action:none;user-select:none;cursor:zoom-in}
+.work-view-frame.is-zoomed{cursor:grab}
+.work-view-frame.is-dragging{cursor:grabbing}
+.work-view-image{display:block;position:absolute;top:50%;left:50%;max-width:none;max-height:none;object-fit:contain;pointer-events:none}
+#work-view-caption{padding:11px 16px 13px;text-align:center;color:#ebedf2;font:500 14px/1.45 var(--sans)}
+@media(max-width:650px){
+  .work-image-viewer{width:calc(100% - 16px);height:calc(100dvh - 24px);border-radius:10px}
+  .work-view-header{padding-inline:10px 7px}
+  .work-view-body{position:relative;display:block;padding:0}
+  .work-view-frame{width:100%;height:100%}
+  .work-view-body>button{position:absolute;bottom:8px;z-index:1;background:#27292ce8}
+  .work-view-body>[data-work-view="prev"]{left:8px}
+  .work-view-body>[data-work-view="next"]{right:8px}
+}

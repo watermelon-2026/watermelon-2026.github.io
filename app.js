@@ -233,7 +233,7 @@
   const workBack = $('#work-index-back');
   const workDetails = {
     'things-annual-meeting': {article:workProject, card:$('#annual-meeting-work-card'), heading:$('#project-title'), title:'年会的视觉与物料设计'},
-    'things-sharing': {article:$('#work-sharing'), card:$('#sharing-work-card'), heading:$('#work-sharing-title'), title:'我的分享'},
+    'things-sharing': {article:$('#work-sharing'), card:$('#sharing-work-card'), heading:$('#work-sharing-title'), title:'我的分享专栏'},
     'things-talk-scientific-visualization': {article:$('#work-talk'), card:$('#scientific-visualization-work-card'), heading:$('#work-talk-title'), title:'AI时代，科学可视化的核心素养、灵感与二创', parent:'things-sharing', rootCard:$('#sharing-work-card')}
   };
   let workScroll = null, sharingScroll = null, workCategory = 'all', workReturnCard = null, activeWorkDetail = null;

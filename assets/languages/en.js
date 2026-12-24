@@ -335,7 +335,7 @@ const siteEnglish = {
   "PDF · 10 页 · 4.5 MB": "PDF · 10 pages · 4.5 MB",
   "汇报幻灯片": "Presentation slides",
   "幻灯片翻页": "Slide navigation",
-  "我的分享": "Things I've shared",
+  "我的分享专栏": "Things I've shared",
   "返回分享目录": "Back to sharing archive",
   "查看分享 ↗": "View share ↗",
   "下载 PDF ↓": "Download PDF ↓",

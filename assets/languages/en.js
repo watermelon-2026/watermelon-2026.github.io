@@ -342,5 +342,6 @@ const siteEnglish = {
   "配套资料": "Resources",
   "矢量图复刻 Prompt": "Vector figure recreation prompt",
   "查看 Prompt ↗": "View prompt ↗",
-  "下载 TXT ↓": "Download TXT ↓"
+  "下载 TXT ↓": "Download TXT ↓",
+  "科研绘图灵感库 · Figure Atlas": "Figure Atlas · scientific visualization gallery"
 };

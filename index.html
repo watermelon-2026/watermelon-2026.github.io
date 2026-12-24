@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026122408">
+  <meta name="personal-site-version" content="2026122409">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="only light">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
@@ -16,12 +16,12 @@
   <link rel="icon" href="assets/logo/favicon-red.png?v=2026120616" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/logo/lyc_logo.webp" as="image">
   <link rel="preload" href="assets/carousel/banner1-poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2026122405">
+  <link rel="stylesheet" href="styles.css?v=2026122409">
   <link rel="stylesheet" href="assets/mobile/player.css?v=2026120604">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120711">
-  <script src="assets/languages/en.js?v=2026122408" defer></script>
+  <script src="assets/languages/en.js?v=2026122409" defer></script>
   <script src="site-language.js?v=2026120607" defer></script>
-  <script src="app.js?v=2026122406" defer></script>
+  <script src="app.js?v=2026122409" defer></script>
   <script src="assets/mobile/player-controls.js?v=2026120606" defer></script>
   <meta name="danmaku-api" content="https://lyc-space-danmaku.lycgosh.workers.dev">
   <script src="viewer-danmaku.js?v=2026120710" defer></script>
@@ -364,9 +364,10 @@
           <h1 id="work-index-title">我做过的事</h1>
           <p class="work-index-deck">一些认真投入过的事情。</p>
           <nav class="work-index-nav" aria-label="作品分类">
-            <button type="button" data-work-filter="all" aria-pressed="true"><span>全部作品</span><span class="work-index-count" aria-hidden="true">02</span></button>
+            <button type="button" data-work-filter="all" aria-pressed="true"><span>全部作品</span><span class="work-index-count" aria-hidden="true">03</span></button>
             <button type="button" data-work-filter="visual" aria-pressed="false"><span>视觉设计</span><span class="work-index-count" aria-hidden="true">01</span></button>
             <button type="button" data-work-filter="talk" aria-pressed="false"><span>我的分享专栏</span><span class="work-index-count" aria-hidden="true">01</span></button>
+            <button type="button" data-work-filter="fieldwork" aria-pressed="false"><span>出海科考</span><span class="work-index-count" aria-hidden="true">01</span></button>
           </nav>
         </aside>
         <section class="work-gallery" id="work-gallery" aria-labelledby="work-gallery-title">
@@ -392,6 +393,12 @@
                   <div><h3 id="sharing-work-title">我的分享专栏</h3></div>
                   <svg class="work-card-arrow" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
                 </div>
+              </a>
+            </article>
+            <article class="work-card work-card-voyages" data-work-category="fieldwork">
+              <a id="voyages-work-card" href="#things-voyages" aria-labelledby="voyages-work-title">
+                <div class="work-card-cover"><img src="assets/voyages/voyage-01.webp" width="1131" height="626" alt="" loading="lazy" decoding="async"></div>
+                <div class="work-card-caption"><div><h3 id="voyages-work-title">出海科考</h3></div><svg class="work-card-arrow" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></div>
               </a>
             </article>
           </div>
@@ -455,6 +462,77 @@
             </div>
           </section>
         </article>
+        <article class="work-project work-voyages" id="work-voyages" aria-labelledby="work-voyages-title" hidden>
+          <header class="voyage-heading"><p class="section-index">FIELDWORK / 2024–2026</p><h2 id="work-voyages-title" tabindex="-1">三年科考足迹</h2><p>硕士期间，作为科考队员参与的航次。</p></header>
+          <div class="voyage-layout">
+            <section class="voyage-log" aria-label="航次记录" data-voyage-carousel>
+              <div class="voyage-slides">
+                <div class="voyage-slide" >
+                  <ol class="voyage-list" start="1">
+                    <li><span class="voyage-no">01</span><div><p><span class="voyage-date">2024年11月</span> <span>基金委2024年度台湾海峡科学考察共享航次 · 秋季航次</span></p></div><span class="voyage-days">19<span>天</span></span></li>
+                    <li><span class="voyage-no">02</span><div><p><span class="voyage-date">2025年01月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20250109</small></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">03</span><div><p><span class="voyage-date">2025年04月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20250424</small></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">04</span><div><p><span class="voyage-date">2025年05月</span> <span>漳江口—东山湾共享航次</span></p></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">05</span><div><p><span class="voyage-date">2025年07月</span> <span>基金委2025年度台湾海峡科学考察共享航次 · 夏季航段</span></p></div><span class="voyage-days">8<span>天</span></span></li>
+                    <li><span class="voyage-no">06</span><div><p><span class="voyage-date">2025年11月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20251117</small></div><span class="voyage-days">2<span>天</span></span></li>
+                  </ol>
+                  <div class="voyage-photos voyage-photos-single">
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-01.webp" data-caption="2024年11月秋季台海航次" aria-label="放大图片"><img src="assets/voyages/voyage-01.webp" alt="" loading="lazy" decoding="async"></button><figcaption>2024年11月秋季台海航次</figcaption></figure>
+                  </div>
+                </div>
+                <div class="voyage-slide" hidden>
+                  <ol class="voyage-list" start="2">
+                    <li><span class="voyage-no">02</span><div><p><span class="voyage-date">2025年01月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20250109</small></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">03</span><div><p><span class="voyage-date">2025年04月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20250424</small></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">04</span><div><p><span class="voyage-date">2025年05月</span> <span>漳江口—东山湾共享航次</span></p></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">05</span><div><p><span class="voyage-date">2025年07月</span> <span>基金委2025年度台湾海峡科学考察共享航次 · 夏季航段</span></p></div><span class="voyage-days">8<span>天</span></span></li>
+                    <li><span class="voyage-no">06</span><div><p><span class="voyage-date">2025年11月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20251117</small></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">07</span><div><p><span class="voyage-date">2025年11月–12月</span> <span>基金委2025年度台湾海峡科学考察共享航次 · 秋季航段</span></p></div><span class="voyage-days">9<span>天</span></span></li>
+                  </ol>
+                  <div class="voyage-photos voyage-photos-six">
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-02.webp" data-caption="JREB_20250109" aria-label="放大图片"><img src="assets/voyages/voyage-02.webp" alt="" loading="lazy" decoding="async"></button><figcaption>JREB_20250109</figcaption></figure>
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-03.webp" data-caption="JREB_20250424" aria-label="放大图片"><img src="assets/voyages/voyage-03.webp" alt="" loading="lazy" decoding="async"></button><figcaption>JREB_20250424</figcaption></figure>
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-04.webp" data-caption="5月漳江口—东山湾共享航次" aria-label="放大图片"><img src="assets/voyages/voyage-04.webp" alt="" loading="lazy" decoding="async"></button><figcaption>5月漳江口—东山湾共享航次</figcaption></figure>
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-05.webp" data-caption="7月夏季台海航次" aria-label="放大图片"><img src="assets/voyages/voyage-05.webp" alt="" loading="lazy" decoding="async"></button><figcaption>7月夏季台海航次</figcaption></figure>
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-06.webp" data-caption="JREB_20251117" aria-label="放大图片"><img src="assets/voyages/voyage-06.webp" alt="" loading="lazy" decoding="async"></button><figcaption>JREB_20251117</figcaption></figure>
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-07.webp" data-caption="11–12月秋季台海航次" aria-label="放大图片"><img src="assets/voyages/voyage-07.webp" alt="" loading="lazy" decoding="async"></button><figcaption>11–12月秋季台海航次</figcaption></figure>
+                  </div>
+                </div>
+                <div class="voyage-slide" hidden>
+                  <ol class="voyage-list" start="7">
+                    <li><span class="voyage-no">07</span><div><p><span class="voyage-date">2025年11月–12月</span> <span>基金委2025年度台湾海峡科学考察共享航次 · 秋季航段</span></p></div><span class="voyage-days">9<span>天</span></span></li>
+                    <li><span class="voyage-no">08</span><div><p><span class="voyage-date">2026年01月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20260107</small></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">09</span><div><p><span class="voyage-date">2026年03月</span> <span>漳江口—东山湾共享航次</span></p></div><span class="voyage-days">3<span>天</span></span></li>
+                    <li><span class="voyage-no">10</span><div><p><span class="voyage-date">2026年04月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20260416</small></div><span class="voyage-days">2<span>天</span></span></li>
+                    <li><span class="voyage-no">11</span><div><p><span class="voyage-date">2026年07月</span> <span>九龙江口—厦门湾共享航次</span></p><small>JREB_20260715</small></div><span class="voyage-days">2<span>天</span></span></li>
+                  </ol>
+                  <div class="voyage-photos voyage-photos-four">
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-08.webp" data-caption="JREB_20260107" aria-label="放大图片"><img src="assets/voyages/voyage-08.webp" alt="" loading="lazy" decoding="async"></button><figcaption>JREB_20260107</figcaption></figure>
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-09.webp" data-caption="2026年3月漳江口—东山湾共享航次" aria-label="放大图片"><img src="assets/voyages/voyage-09.webp" alt="" loading="lazy" decoding="async"></button><figcaption>2026年3月漳江口—东山湾共享航次</figcaption></figure>
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-10.webp" data-caption="JREB_20260416" aria-label="放大图片"><img src="assets/voyages/voyage-10.webp" alt="" loading="lazy" decoding="async"></button><figcaption>JREB_20260416</figcaption></figure>
+                    <figure><button type="button" class="voyage-photo" data-image="assets/voyages/voyage-11.webp" data-caption="JREB_20260715" aria-label="放大图片"><img src="assets/voyages/voyage-11.webp" alt="" loading="lazy" decoding="async"></button><figcaption>JREB_20260715</figcaption></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="voyage-controls" role="group" aria-label="航次轮播">
+                <button type="button" data-voyage-action="prev" aria-label="上一张">‹</button>
+                <span class="voyage-position">01 / 03</span>
+                <button type="button" data-voyage-action="next" aria-label="下一张">›</button>
+                <button type="button" data-voyage-action="toggle" aria-label="暂停轮播" title="暂停轮播">Ⅱ</button>
+              </div>
+            </section>
+            <section class="voyage-map-area" aria-label="科考航线">
+              <div class="voyage-metrics">
+                <div><strong>3</strong><span>年硕士期间</span></div>
+                <div><strong>11</strong><span>个科考航次</span></div>
+                <div><strong>53</strong><span>天海上作业</span></div>
+              </div>
+              <div class="voyage-map-frame"><video id="voyage-map" poster="assets/voyages/map-poster.webp" loop muted playsinline preload="metadata" aria-label="三年科考航线示意动画"><source src="assets/voyages/map-loop.webm" type="video/webm"><source src="assets/voyages/map-loop.mp4" type="video/mp4"></video></div>
+              <div class="voyage-map-caption"><span>台湾海峡 · 九龙江口—厦门湾 · 漳江口—东山湾</span><button id="voyage-map-toggle" type="button" aria-label="暂停地图动画" title="暂停地图动画">Ⅱ</button></div>
+              <p class="voyage-map-note">航线为根据站位资料绘制的示意图，非实际 GPS 航迹，不用于导航。海岸线数据：GSHHG（Wessel &amp; Smith）；站位参考厦门大学 CEES 与 T-SMART 共享航次站位图。</p>
+            </section>
+          </div>
+        </article>
         <section class="work-project work-sharing" id="work-sharing" aria-labelledby="work-sharing-title" hidden>
           <header class="work-sharing-heading"><h2 id="work-sharing-title" tabindex="-1">我的分享专栏</h2></header>
           <div class="work-sharing-list">
@@ -480,22 +558,10 @@
               <h2 id="work-talk-title" tabindex="-1">AI时代，科学可视化的核心素养、灵感与二创</h2>
               <p class="work-talk-meta">硕士课题组「海之言」内部分享会 · 受邀报告</p>
               <p class="work-talk-abstract">在 AI 时代，科学可视化的关键不只是掌握绘图工具，更在于布局、配色和视觉叙事。这次分享结合自己的绘图经验，讨论渐变、字体、图幅尺寸、矢量化与 AI 二创，以及科研绘图灵感库 Figure Atlas 的建设。</p>
-              <div class="work-talk-links">
-                <a class="work-talk-pdf" target="_blank" rel="noopener noreferrer" href="assets/talks/scientific-visualization/slides.pdf"><span>在线浏览 PDF</span><span aria-hidden="true">↗</span></a>
-                <a class="work-talk-download" href="assets/talks/scientific-visualization/slides.pdf" download="AI时代_科学可视化的核心素养_灵感与二创.pdf"><span>下载 PDF</span><span aria-hidden="true">↓</span></a>
-              </div>
-              <p class="work-talk-meta">PDF · 10 页 · 4.5 MB</p>
-              <div class="work-talk-supplement">
-                <h3>配套资料</h3>
-                <p>矢量图复刻 Prompt</p>
-                <div class="work-sharing-entry-links">
-                  <a href="assets/talks/scientific-visualization/prompt-vector-recreation.txt" target="_blank" rel="noopener noreferrer">查看 Prompt ↗</a>
-                  <a href="assets/talks/scientific-visualization/prompt-vector-recreation.txt" download="prompt_矢量图复刻.txt">下载 TXT ↓</a>
-                  <a href="https://github.com/watermelon-2026/watermelon-2026.github.io/blob/main/assets/talks/scientific-visualization/prompt-vector-recreation.txt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
-                <div class="work-talk-links">
-                  <a class="work-talk-download" href="https://watermelon-2026.github.io/figure-atlas/" target="_blank" rel="noopener noreferrer"><span>科研绘图灵感库 · Figure Atlas</span><span aria-hidden="true">↗</span></a>
-                </div>
+              <div class="work-resources" aria-label="配套资料">
+                <div class="work-resource-row"><span class="work-resource-name">PDF</span><a class="work-resource-icon" href="assets/talks/scientific-visualization/slides.pdf" target="_blank" rel="noopener noreferrer" aria-label="在线浏览 PDF" title="在线浏览 PDF"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a><a class="work-resource-icon" href="assets/talks/scientific-visualization/slides.pdf" download="AI时代_科学可视化的核心素养_灵感与二创.pdf" aria-label="下载 PDF" title="下载 PDF"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></a><span class="work-resource-meta">10 页 · 4.5 MB</span></div>
+                <div class="work-resource-row"><span class="work-resource-name">Prompt</span><a class="work-resource-icon" href="assets/talks/scientific-visualization/prompt-vector-recreation.txt" target="_blank" rel="noopener noreferrer" aria-label="查看 Prompt" title="查看 Prompt"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a><a class="work-resource-icon" href="assets/talks/scientific-visualization/prompt-vector-recreation.txt" download="prompt_矢量图复刻.txt" aria-label="下载 TXT" title="下载 TXT"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></a><a class="work-resource-icon" href="https://github.com/watermelon-2026/watermelon-2026.github.io/blob/main/assets/talks/scientific-visualization/prompt-vector-recreation.txt" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub" title="查看 GitHub"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.55.1.75-.24.75-.53v-2.06c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.62 1.2 3.27.92.1-.72.39-1.2.71-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.11-.29-.5-1.42.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.55.23 2.68.12 2.97.71.78 1.14 1.78 1.14 3 0 4.27-2.61 5.21-5.09 5.49.4.35.76 1.04.76 2.08v3.03c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg></a></div>
+                <div class="work-resource-row"><a class="work-resource-atlas" href="https://watermelon-2026.github.io/figure-atlas/" target="_blank" rel="noopener noreferrer" aria-label="科研绘图灵感库 · Figure Atlas" title="科研绘图灵感库 · Figure Atlas"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg><span>Figure Atlas</span><span aria-hidden="true">↗</span></a></div>
               </div>
             </div>
             <section class="work-talk-viewer" aria-label="汇报幻灯片" data-talk-slides="assets/talks/scientific-visualization" data-talk-pages="10">

@@ -233,6 +233,7 @@
   const workBack = $('#work-index-back');
   const workDetails = {
     'things-annual-meeting': {article:workProject, card:$('#annual-meeting-work-card'), heading:$('#project-title'), title:'年会的视觉与物料设计'},
+    'things-voyages': {article:$('#work-voyages'), card:$('#voyages-work-card'), heading:$('#work-voyages-title'), title:'三年科考足迹'},
     'things-sharing': {article:$('#work-sharing'), card:$('#sharing-work-card'), heading:$('#work-sharing-title'), title:'我的分享专栏'},
     'things-talk-scientific-visualization': {article:$('#work-talk'), card:$('#scientific-visualization-work-card'), heading:$('#work-talk-title'), title:'AI时代，科学可视化的核心素养、灵感与二创', parent:'things-sharing', rootCard:$('#sharing-work-card')}
   };
@@ -324,6 +325,51 @@
     });
   });
 
+  // The two moving parts are independent, but only run while the voyage
+  // project is visible. The slide list and photos are ordinary webpage content.
+  const voyageRoot = $('#work-voyages'), voyageCarousel = $('[data-voyage-carousel]',voyageRoot);
+  const voyageSlides = $$('.voyage-slide',voyageCarousel), voyagePosition = $('.voyage-position',voyageCarousel);
+  const voyageToggle = $('[data-voyage-action="toggle"]',voyageCarousel);
+  const voyageMap = $('#voyage-map'), voyageMapToggle = $('#voyage-map-toggle');
+  let voyageIndex=0, voyageTimer=0, voyagePaused=motion.matches, voyageMapPaused=motion.matches, voyageHover=false;
+  const voyageVisible=()=>state.route==='things' && activeWorkDetail===workDetails['things-voyages'] && !document.hidden;
+  function showVoyage(n) {
+    voyageIndex=(n+voyageSlides.length)%voyageSlides.length;
+    voyageSlides.forEach((slide,i)=>{slide.hidden=i!==voyageIndex;});
+    voyagePosition.textContent=String(voyageIndex+1).padStart(2,'0')+' / '+String(voyageSlides.length).padStart(2,'0');
+    const current=voyageSlides[voyageIndex];
+    if(!motion.matches && current.animate) current.animate([{opacity:0.45,transform:'translateX(12px)'},{opacity:1,transform:'translateX(0)'}],{duration:360,easing:'ease-out'});
+  }
+  function syncVoyage() {
+    clearTimeout(voyageTimer);
+    if (voyageVisible() && !voyagePaused && !voyageHover && !voyageCarousel.contains(document.activeElement) && !document.querySelector('dialog[open]')) {
+      voyageTimer=setTimeout(()=>{if(voyageVisible() && !document.querySelector('dialog[open]'))showVoyage(voyageIndex+1);syncVoyage();},6500);
+    }
+    if (voyageVisible() && !voyageMapPaused) void voyageMap.play().catch(()=>{});
+    else voyageMap.pause();
+  }
+  function updateVoyageLabels() {
+    const a=text(voyagePaused?'继续轮播':'暂停轮播'),b=text(voyageMapPaused?'播放地图动画':'暂停地图动画');
+    voyageToggle.textContent=voyagePaused?'▶':'Ⅱ';voyageToggle.setAttribute('aria-label',a);voyageToggle.title=a;
+    voyageMapToggle.textContent=voyageMapPaused?'▶':'Ⅱ';voyageMapToggle.setAttribute('aria-label',b);voyageMapToggle.title=b;
+  }
+  voyageCarousel.addEventListener('click',event=>{
+    const a=event.target.closest('[data-voyage-action]')?.dataset.voyageAction;
+    if(a==='prev')showVoyage(voyageIndex-1);else if(a==='next')showVoyage(voyageIndex+1);
+    else if(a==='toggle'){voyagePaused=!voyagePaused;updateVoyageLabels();}
+    syncVoyage();
+  });
+  voyageCarousel.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){voyageHover=true;syncVoyage();}});
+  voyageCarousel.addEventListener('pointerleave',()=>{voyageHover=false;syncVoyage();});
+  voyageCarousel.addEventListener('focusin',syncVoyage);
+  voyageCarousel.addEventListener('focusout',()=>setTimeout(syncVoyage,0));
+  voyageMapToggle.addEventListener('click',()=>{voyageMapPaused=!voyageMapPaused;updateVoyageLabels();syncVoyage();});
+  document.addEventListener('visibilitychange',syncVoyage);
+  document.addEventListener('site-language-change',updateVoyageLabels);
+  motion.addEventListener?.('change',()=>{voyagePaused=motion.matches;voyageMapPaused=motion.matches;updateVoyageLabels();syncVoyage();});
+  $('#image-dialog').addEventListener('close',()=>setTimeout(syncVoyage,0));
+  updateVoyageLabels();
+
   function updateTitle() {
     const title = state.route === 'things' && activeWorkDetail ? activeWorkDetail.title : titles[state.route];
     document.title = title ? text(title) + ' · YongChao Space' : 'YongChao Space';
@@ -375,6 +421,7 @@
     updateTitle();
     updateScroll();
     startCarousel();
+    syncVoyage();
     if (focus) {
       const heading = $('#page-' + route + ' h1');
       heading.setAttribute('tabindex', '-1');

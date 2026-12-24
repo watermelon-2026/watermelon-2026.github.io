@@ -328,7 +328,7 @@ const siteEnglish = {
   "放大道旗近景": "Enlarge: Conference flag detail",
   "学术汇报与分享": "Talks & presentations",
   "AI时代，科学可视化的核心素养、灵感与二创": "Scientific visualization in the AI era: core skills, inspiration and creative adaptation",
-  "科研绘图专题分享": "Scientific visualization talk",
+  "硕士课题组「海之言」内部分享会 · 受邀报告": "Invited talk at Hai Zhi Yan (海之言), an internal sharing session of my master’s research group",
   "在 AI 时代，科学可视化的关键不只是掌握绘图工具，更在于布局、配色和视觉叙事。这次分享结合自己的绘图经验，讨论渐变、字体、图幅尺寸、矢量化与 AI 二创，以及科研绘图灵感库 Figure Atlas 的建设。": "Effective scientific visualization in the AI era is about more than mastering tools: it relies on composition, color and visual storytelling. Drawing on my own experience, this talk covers gradients, typography, figure dimensions, vectorization, AI-assisted creative adaptation, and the development of Figure Atlas.",
   "在线浏览 PDF": "View PDF",
   "下载 PDF": "Download PDF",

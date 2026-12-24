@@ -1015,6 +1015,19 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
 #page-things #project-title:focus{outline:none}
 @media(max-width:740px){#page-things .work-index-aside h1{font-size:32px}}
 
+/* A comfortably readable project introduction, with the date kept secondary. */
+#page-things .work-project-intro .project-credit{font-size:16px;line-height:1.55}
+#page-things .work-project-copy>p{
+  font-size:clamp(17px,1.25vw,22px);
+  line-height:1.8;
+  margin:12px 0;
+  color:#555552
+}
+@media(max-width:740px){
+  #page-things .work-project-intro .project-credit{font-size:14px}
+  #page-things .work-project-copy>p{font-size:17px;line-height:1.75}
+}
+
 /* Three portrait exhibition panels; rotate complete photographs within a
    fixed frame, never crop a portrait to fit a landscape cover. */
 #work-project .project-board-grid{
@@ -1030,8 +1043,12 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   color:var(--secondary);
   margin:0 0 13px
 }
-#work-project .project-board-slides{display:block}
-#work-project .project-board-slides figure{margin:0;min-width:0}
+#work-project .project-board-slides{
+  display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;
+  touch-action:pan-y;isolation:isolate
+}
+#work-project .project-board-slides figure{grid-area:1/1;margin:0;min-width:0;width:100%}
+#work-project .project-board-slides figure[inert]{pointer-events:none}
 #work-project .project-board-slides .image-open{
   aspect-ratio:3/4;
   background:#f2f3f5;
@@ -1039,10 +1056,8 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
 }
 #work-project .project-board-slides .image-open img{
   object-fit:contain;
-  object-position:50% 50%;
-  animation:project-board-reveal .32s ease both
+  object-position:50% 50%
 }
-@keyframes project-board-reveal{from{opacity:.35}to{opacity:1}}
 #work-project .project-board-slides figcaption{min-height:2.9em}
 #work-project .project-board-controls{
   display:flex;align-items:center;gap:8px;justify-content:center;
@@ -1060,7 +1075,7 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   #work-project .project-board-grid{grid-template-columns:minmax(0,1fr);gap:28px}
   #work-project .project-board{width:min(100%,420px);justify-self:center}
 }
-@media(prefers-reduced-motion:reduce){#work-project .project-board-slides .image-open img{animation:none}}
+
 
 /* The work gallery is independent of the single-image dialogs elsewhere. */
 .work-image-viewer{

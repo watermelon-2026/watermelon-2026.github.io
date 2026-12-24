@@ -377,6 +377,8 @@
     const counter = $('.project-board-position', board);
     const toggle = $('[data-board-action="toggle"]', board);
     let active = 0, inView = false, paused = motion.matches, hovering = false, timer = 0;
+    let transitionToken = 0, animations = [], touchStart = null, suppressClickUntil = 0;
+    const surface = $('.project-board-slides', board);
     const delay = 5300 + boardIndex * 900;
     const localize = label => window.siteLanguage?.text(label) || label;
     function updateToggle() {
@@ -385,17 +387,41 @@
       toggle.title = label;
       toggle.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
     }
+    function settleSlide() {
+      transitionToken++;
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+      slides.forEach((slide, i) => {
+        const isActive = i === active;
+        slide.hidden = !isActive;
+        slide.inert = !isActive;
+        if (isActive) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+      });
+    }
     function showSlide(index) {
-      active = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => { slide.hidden = i !== active; });
+      const previous = active, direction = index < previous ? -1 : 1;
+      const next = (index + slides.length) % slides.length;
+      settleSlide();
+      active = next;
       counter.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      if (previous === next || motion.matches || !slides[next].animate) { settleSlide(); return; }
+      const leaving = slides[previous], arriving = slides[next], token = transitionToken;
+      leaving.inert = true; leaving.setAttribute('aria-hidden', 'true');
+      arriving.hidden = false; arriving.inert = false; arriving.removeAttribute('aria-hidden');
+      const settings = {duration:450, easing:'cubic-bezier(.25,.8,.25,1)', fill:'both'};
+      animations = [
+        leaving.animate([{transform:'translateX(0)'},{transform:'translateX(' + (-direction * 100) + '%)'}], settings),
+        arriving.animate([{transform:'translateX(' + (direction * 100) + '%)'},{transform:'translateX(0)'}], settings)
+      ];
+      animations[1].onfinish = () => { if (transitionToken === token) settleSlide(); };
     }
     function schedule() {
       clearTimeout(timer);
-      if (paused || !inView || hovering || document.hidden || workProject.hidden ||
+      if (paused || !inView || hovering || touchStart || document.hidden || workProject.hidden ||
           workViewer.open || board.contains(document.activeElement)) return;
       timer = setTimeout(() => {
-        if (!paused && inView && !hovering && !document.hidden && !workProject.hidden &&
+        if (!paused && inView && !hovering && !touchStart && !document.hidden && !workProject.hidden &&
             !workViewer.open && !board.contains(document.activeElement)) showSlide(active + 1);
         schedule();
       }, delay);
@@ -408,6 +434,28 @@
       else if (action === 'toggle') { paused = !paused; updateToggle(); }
       schedule();
     });
+    // A horizontal finger gesture changes the displayed slide; a tap still
+    // opens the existing full-size viewer and vertical gestures scroll normally.
+    surface.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1) { touchStart = null; schedule(); return; }
+      touchStart = {x:event.touches[0].clientX, y:event.touches[0].clientY};
+      schedule();
+    }, {passive:true});
+    surface.addEventListener('touchend', event => {
+      if (touchStart && event.changedTouches.length) {
+        const touch = event.changedTouches[0], dx = touch.clientX-touchStart.x, dy = touch.clientY-touchStart.y;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > 1.4 * Math.abs(dy)) {
+          event.preventDefault();
+          suppressClickUntil = Date.now() + 450;
+          showSlide(active + (dx < 0 ? 1 : -1));
+        }
+      }
+      touchStart = null; schedule();
+    }, {passive:false});
+    surface.addEventListener('touchcancel', () => {touchStart = null; schedule();});
+    surface.addEventListener('click', event => {
+      if (Date.now() < suppressClickUntil) {event.preventDefault();event.stopPropagation();}
+    }, true);
     board.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; schedule(); } });
     board.addEventListener('pointerleave', () => { hovering = false; schedule(); });
     board.addEventListener('focusin', schedule);
@@ -415,9 +463,14 @@
     workViewer.addEventListener('close', () => setTimeout(schedule, 0));
     document.addEventListener('visibilitychange', schedule);
     document.addEventListener('site-language-change', updateToggle);
-    motion.addEventListener?.('change', () => { paused = motion.matches; updateToggle(); schedule(); });
+    motion.addEventListener?.('change', () => { paused = motion.matches; settleSlide(); updateToggle(); schedule(); });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { inView = entries[0].isIntersecting; schedule(); }, {threshold:0.25}).observe(board);
+      new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+        // Warm this board's originals before the first lateral transition.
+        if (inView) slides.forEach(slide => { $('img', slide).loading = 'eager'; });
+        schedule();
+      }, {threshold:0.25}).observe(board);
     } else { inView = true; schedule(); }
     showSlide(0); updateToggle();
   });

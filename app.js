@@ -233,9 +233,10 @@
   const workBack = $('#work-index-back');
   const workDetails = {
     'things-annual-meeting': {article:workProject, card:$('#annual-meeting-work-card'), heading:$('#project-title'), title:'年会的视觉与物料设计'},
-    'things-talk-scientific-visualization': {article:$('#work-talk'), card:$('#scientific-visualization-work-card'), heading:$('#work-talk-title'), title:'AI时代，科学可视化的核心素养、灵感与二创'}
+    'things-sharing': {article:$('#work-sharing'), card:$('#sharing-work-card'), heading:$('#work-sharing-title'), title:'我的分享'},
+    'things-talk-scientific-visualization': {article:$('#work-talk'), card:$('#scientific-visualization-work-card'), heading:$('#work-talk-title'), title:'AI时代，科学可视化的核心素养、灵感与二创', parent:'things-sharing', rootCard:$('#sharing-work-card')}
   };
-  let workScroll = null, workCategory = 'all', workReturnCard = null, activeWorkDetail = null;
+  let workScroll = null, sharingScroll = null, workCategory = 'all', workReturnCard = null, activeWorkDetail = null;
 
   function setWorkFilter(category) {
     workCategory = category;
@@ -250,15 +251,26 @@
     });
   }
 
+  function updateWorkBack() {
+    workBack.href = '#' + (activeWorkDetail?.parent || 'things');
+    $('span:last-child',workBack).textContent = text(activeWorkDetail?.parent ? '返回分享目录' : '返回作品集');
+  }
   function setWorkView(detail, returnToGallery) {
+    const previous = activeWorkDetail;
     activeWorkDetail = detail;
     workGallery.hidden = Boolean(detail);
     workBack.hidden = !detail;
+    updateWorkBack();
     Object.values(workDetails).forEach(entry => { entry.article.hidden = entry !== detail; });
     if (detail) {
-      workReturnCard = detail.card;
+      workReturnCard = detail.rootCard || detail.card;
       requestAnimationFrame(() => {
-        if (activeWorkDetail === detail) detail.heading.focus({ preventScroll: true });
+        if (activeWorkDetail !== detail) return;
+        if (detail === workDetails['things-sharing'] && previous?.parent === 'things-sharing') {
+          if (sharingScroll !== null) window.scrollTo({top:sharingScroll,behavior:'instant'});
+          sharingScroll = null;
+          previous.card.focus({preventScroll:true});
+        } else detail.heading.focus({ preventScroll: true });
       });
     } else if (returnToGallery) {
       const scroll = workScroll, card = workReturnCard;
@@ -273,9 +285,15 @@
 
   Object.values(workDetails).forEach(detail => detail.card.addEventListener('click', event => {
     if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-      workScroll = window.scrollY; workReturnCard = detail.card;
+      if (detail.parent) sharingScroll = window.scrollY;
+      else workScroll = window.scrollY;
+      workReturnCard = detail.rootCard || detail.card;
     }
   }));
+  $('#work-sharing').addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#things-talk-"]');
+    if(link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) sharingScroll=window.scrollY;
+  });
   $$('[data-work-filter]').forEach(button => button.addEventListener('click', () => {
     setWorkFilter(button.dataset.workFilter);
     if (window.location.hash !== '#things') window.location.hash = 'things';
@@ -312,6 +330,7 @@
   }
   function updateLanguage() {
     updateTitle();
+    updateWorkBack();
     setMenu(state.menu);
     syncSoundButton();
     slideButtons.forEach((button, index) => {

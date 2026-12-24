@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- On release, increment this version together with site-version.json. Version changed assets in their URLs. -->
-  <meta name="personal-site-version" content="2026122404">
+  <meta name="personal-site-version" content="2026122405">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="only light">
   <meta name="description" content="永超的个人数字空间，留下经历过、正在做，以及慢慢想明白的东西。">
@@ -16,12 +16,12 @@
   <link rel="icon" href="assets/logo/favicon-red.png?v=2026120616" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/logo/lyc_logo.webp" as="image">
   <link rel="preload" href="assets/carousel/banner1-poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2026122404">
+  <link rel="stylesheet" href="styles.css?v=2026122405">
   <link rel="stylesheet" href="assets/mobile/player.css?v=2026120604">
   <link rel="stylesheet" href="assets/mobile/home-carousel.css?v=2026120711">
-  <script src="assets/languages/en.js?v=2026122404" defer></script>
+  <script src="assets/languages/en.js?v=2026122405" defer></script>
   <script src="site-language.js?v=2026120607" defer></script>
-  <script src="app.js?v=2026122404" defer></script>
+  <script src="app.js?v=2026122405" defer></script>
   <script src="assets/mobile/player-controls.js?v=2026120606" defer></script>
   <meta name="danmaku-api" content="https://lyc-space-danmaku.lycgosh.workers.dev">
   <script src="viewer-danmaku.js?v=2026120710" defer></script>
@@ -366,7 +366,7 @@
           <nav class="work-index-nav" aria-label="作品分类">
             <button type="button" data-work-filter="all" aria-pressed="true"><span>全部作品</span><span class="work-index-count" aria-hidden="true">02</span></button>
             <button type="button" data-work-filter="visual" aria-pressed="false"><span>视觉设计</span><span class="work-index-count" aria-hidden="true">01</span></button>
-            <button type="button" data-work-filter="talk" aria-pressed="false"><span>学术汇报与分享</span><span class="work-index-count" aria-hidden="true">01</span></button>
+            <button type="button" data-work-filter="talk" aria-pressed="false"><span>我的分享</span><span class="work-index-count" aria-hidden="true">01</span></button>
           </nav>
         </aside>
         <section class="work-gallery" id="work-gallery" aria-labelledby="work-gallery-title">
@@ -384,12 +384,12 @@
               </a>
             </article>
             <article class="work-card work-card-talk" data-work-category="talk">
-              <a id="scientific-visualization-work-card" href="#things-talk-scientific-visualization" aria-labelledby="scientific-visualization-work-title">
+              <a id="sharing-work-card" href="#things-sharing" aria-labelledby="sharing-work-title">
                 <div class="work-card-cover">
                   <img src="assets/talks/scientific-visualization/slide-01.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
                 </div>
                 <div class="work-card-caption">
-                  <div><h3 id="scientific-visualization-work-title">AI时代，科学可视化的核心素养、灵感与二创</h3></div>
+                  <div><h3 id="sharing-work-title">我的分享</h3></div>
                   <svg class="work-card-arrow" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
                 </div>
               </a>
@@ -455,6 +455,24 @@
             </div>
           </section>
         </article>
+        <section class="work-project work-sharing" id="work-sharing" aria-labelledby="work-sharing-title" hidden>
+          <header class="work-sharing-heading"><h2 id="work-sharing-title" tabindex="-1">我的分享</h2></header>
+          <div class="work-sharing-list">
+            <article class="work-sharing-entry">
+              <a class="work-sharing-cover" href="#things-talk-scientific-visualization" aria-labelledby="scientific-visualization-work-title">
+                <img src="assets/talks/scientific-visualization/slide-01.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+              </a>
+              <div class="work-sharing-entry-copy">
+                <h3 id="scientific-visualization-work-title"><a id="scientific-visualization-work-card" href="#things-talk-scientific-visualization">AI时代，科学可视化的核心素养、灵感与二创</a></h3>
+                <p class="work-sharing-entry-meta">科研绘图专题分享</p>
+                <div class="work-sharing-entry-links">
+                  <a href="#things-talk-scientific-visualization">查看分享 ↗</a>
+                  <a href="assets/talks/scientific-visualization/slides.pdf" download="AI时代_科学可视化的核心素养_灵感与二创.pdf">下载 PDF ↓</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
         <article class="work-project work-talk" id="work-talk" aria-labelledby="work-talk-title" hidden>
           <div class="work-talk-layout">
             <div class="work-talk-copy">
@@ -467,6 +485,15 @@
                 <a class="work-talk-download" href="assets/talks/scientific-visualization/slides.pdf" download="AI时代_科学可视化的核心素养_灵感与二创.pdf"><span>下载 PDF</span><span aria-hidden="true">↓</span></a>
               </div>
               <p class="work-talk-meta">PDF · 10 页 · 4.5 MB</p>
+              <div class="work-talk-supplement">
+                <h3>配套资料</h3>
+                <p>矢量图复刻 Prompt</p>
+                <div class="work-sharing-entry-links">
+                  <a href="assets/talks/scientific-visualization/prompt-vector-recreation.txt" target="_blank" rel="noopener noreferrer">查看 Prompt ↗</a>
+                  <a href="assets/talks/scientific-visualization/prompt-vector-recreation.txt" download="prompt_矢量图复刻.txt">下载 TXT ↓</a>
+                  <a href="https://github.com/watermelon-2026/watermelon-2026.github.io/blob/main/assets/talks/scientific-visualization/prompt-vector-recreation.txt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
             </div>
             <section class="work-talk-viewer" aria-label="汇报幻灯片" data-talk-slides="assets/talks/scientific-visualization" data-talk-pages="10">
               <a class="work-talk-slide-frame" href="assets/talks/scientific-visualization/slides.pdf" target="_blank" rel="noopener noreferrer" aria-label="在线浏览 PDF">

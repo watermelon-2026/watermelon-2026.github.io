@@ -370,6 +370,57 @@
   const workFrame = $('.work-view-frame', workViewer);
   const workImage = $('.work-view-image', workViewer);
   const workPhotos = $$('#work-project [data-image]');
+  // Each portrait board is independent; pause outside the viewport, while
+  // interacting or viewing an original, or when reduced motion is requested.
+  $$('[data-project-board]').forEach((board, boardIndex) => {
+    const slides = $$('.project-board-slides > figure', board);
+    const counter = $('.project-board-position', board);
+    const toggle = $('[data-board-action="toggle"]', board);
+    let active = 0, inView = false, paused = motion.matches, hovering = false, timer = 0;
+    const delay = 5300 + boardIndex * 900;
+    const localize = label => window.siteLanguage?.text(label) || label;
+    function updateToggle() {
+      const label = localize(paused ? '继续轮播' : '暂停轮播');
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+      toggle.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
+    }
+    function showSlide(index) {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== active; });
+      counter.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || !inView || hovering || document.hidden || workProject.hidden ||
+          workViewer.open || board.contains(document.activeElement)) return;
+      timer = setTimeout(() => {
+        if (!paused && inView && !hovering && !document.hidden && !workProject.hidden &&
+            !workViewer.open && !board.contains(document.activeElement)) showSlide(active + 1);
+        schedule();
+      }, delay);
+    }
+    board.addEventListener('click', event => {
+      const action = event.target.closest('[data-board-action]')?.dataset.boardAction;
+      if (!action) return;
+      if (action === 'prev') showSlide(active - 1);
+      else if (action === 'next') showSlide(active + 1);
+      else if (action === 'toggle') { paused = !paused; updateToggle(); }
+      schedule();
+    });
+    board.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; schedule(); } });
+    board.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+    board.addEventListener('focusin', schedule);
+    board.addEventListener('focusout', () => setTimeout(schedule, 0));
+    workViewer.addEventListener('close', () => setTimeout(schedule, 0));
+    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('site-language-change', updateToggle);
+    motion.addEventListener?.('change', () => { paused = motion.matches; updateToggle(); schedule(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => { inView = entries[0].isIntersecting; schedule(); }, {threshold:0.25}).observe(board);
+    } else { inView = true; schedule(); }
+    showSlide(0); updateToggle();
+  });
   const zoomOut = $('[data-work-view="out"]', workViewer);
   const zoomIn = $('[data-work-view="in"]', workViewer);
   const zoomReset = $('[data-work-view="reset"]', workViewer);

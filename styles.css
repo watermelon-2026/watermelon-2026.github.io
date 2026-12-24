@@ -996,7 +996,7 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
    pages, scoped so the site's other editorial headings remain unchanged. */
 @font-face{
   font-family:"LYC Work Sans SC";
-  src:url("assets/fonts/work-sans-sc.ttf?v=2026122402") format("truetype");
+  src:url("assets/fonts/work-sans-sc.ttf?v=2026122404") format("truetype");
   font-weight:400 750;
   font-style:normal;
   font-display:swap
@@ -1076,6 +1076,32 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   #work-project .project-board{width:min(100%,420px);justify-self:center}
 }
 
+
+/* Shared back entry now lives above the sticky works index. */
+#page-things .work-index-back{display:inline-flex;margin:0 0 18px}
+#page-things #work-talk-title:focus{outline:none}
+#page-things .work-card-talk .work-card-cover{background:#0d0d0f}
+#page-things .work-talk{max-width:1260px;container-type:inline-size}
+#page-things .work-talk-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(26px,3vw,48px);align-items:start}
+#page-things .work-talk-copy{min-width:0}
+#page-things .work-talk h2{font-size:clamp(28px,2.6vw,44px);font-weight:650;line-height:1.4}
+#page-things .work-talk-meta{margin:14px 0;color:var(--secondary);font-size:14px;line-height:1.6}
+#page-things .work-talk-abstract{font-size:clamp(17px,1.15vw,20px);color:#555552;line-height:1.9;margin:22px 0}
+#page-things .work-talk-links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+#page-things .work-talk-links a{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 15px;border:1px solid var(--signature);border-radius:7px;font:650 14px/1.4 var(--sans)}
+#page-things .work-talk-pdf{color:#fff;background:var(--signature)}
+#page-things .work-talk-download{color:var(--signature)}
+#page-things .work-talk-links a:hover{opacity:.84}
+#page-things .work-talk-viewer{min-width:0}
+#page-things .work-talk-slide-frame{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#111}
+#page-things .work-talk-slide-frame img{width:100%;height:100%;object-fit:contain}
+#page-things .work-talk-slide-open{position:absolute;bottom:9px;right:9px;background:#111a;color:#fff;border-radius:5px;padding:3px 9px;font-size:16px}
+#page-things .work-talk-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0;font:550 14px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--secondary)}
+#page-things .work-talk-controls button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;color:var(--ink)}
+#page-things .work-talk-controls button:hover:not(:disabled){border-color:var(--signature);color:var(--signature)}
+#page-things .work-talk-controls button:disabled{opacity:.35;cursor:default}
+@container (max-width:700px){#page-things .work-talk-layout{grid-template-columns:minmax(0,1fr);gap:25px}}
+@media(max-width:740px){#page-things .work-index-nav{flex-wrap:wrap;gap:10px 16px}#page-things .work-index-back{margin-bottom:12px}}
 
 /* The work gallery is independent of the single-image dialogs elsewhere. */
 .work-image-viewer{

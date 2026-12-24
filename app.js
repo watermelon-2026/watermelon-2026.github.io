@@ -230,9 +230,12 @@
   }
   const workGallery = $('#work-gallery');
   const workProject = $('#work-project');
-  const workCard = $('#annual-meeting-work-card');
-  let workScroll = null;
-  let workCategory = 'all';
+  const workBack = $('#work-index-back');
+  const workDetails = {
+    'things-annual-meeting': {article:workProject, card:$('#annual-meeting-work-card'), heading:$('#project-title'), title:'年会的视觉与物料设计'},
+    'things-talk-scientific-visualization': {article:$('#work-talk'), card:$('#scientific-visualization-work-card'), heading:$('#work-talk-title'), title:'AI时代，科学可视化的核心素养、灵感与二创'}
+  };
+  let workScroll = null, workCategory = 'all', workReturnCard = null, activeWorkDetail = null;
 
   function setWorkFilter(category) {
     workCategory = category;
@@ -247,35 +250,64 @@
     });
   }
 
-  function setWorkView(showProject, returnToGallery) {
-    workGallery.hidden = showProject;
-    workProject.hidden = !showProject;
-    if (showProject) {
+  function setWorkView(detail, returnToGallery) {
+    activeWorkDetail = detail;
+    workGallery.hidden = Boolean(detail);
+    workBack.hidden = !detail;
+    Object.values(workDetails).forEach(entry => { entry.article.hidden = entry !== detail; });
+    if (detail) {
+      workReturnCard = detail.card;
       requestAnimationFrame(() => {
-        if (window.location.hash === '#things-annual-meeting') $('#project-title').focus({ preventScroll: true });
+        if (activeWorkDetail === detail) detail.heading.focus({ preventScroll: true });
       });
     } else if (returnToGallery) {
-      const scroll = workScroll;
+      const scroll = workScroll, card = workReturnCard;
       workScroll = null;
       requestAnimationFrame(() => {
         if (window.location.hash !== '#things') return;
         if (scroll !== null) window.scrollTo({ top: scroll, behavior: 'instant' });
-        if (!workCard.closest('[hidden]')) workCard.focus({ preventScroll: true });
+        if (card && !card.closest('[hidden]')) card.focus({ preventScroll: true });
       });
     }
   }
 
-  workCard.addEventListener('click', event => {
-    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) workScroll = window.scrollY;
-  });
+  Object.values(workDetails).forEach(detail => detail.card.addEventListener('click', event => {
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      workScroll = window.scrollY; workReturnCard = detail.card;
+    }
+  }));
   $$('[data-work-filter]').forEach(button => button.addEventListener('click', () => {
     setWorkFilter(button.dataset.workFilter);
     if (window.location.hash !== '#things') window.location.hash = 'things';
   }));
   setWorkFilter(workCategory);
 
+  // A lightweight slide preview works equally well in mobile browsers that do
+  // not embed PDFs. The public PDF itself stays intact and linked above it.
+  $$('[data-talk-slides]').forEach(viewer => {
+    const base = viewer.dataset.talkSlides, total = Number(viewer.dataset.talkPages);
+    const img = $('img', viewer), count = $('.work-talk-position',viewer);
+    const prev = $('[data-talk-action="prev"]',viewer), next = $('[data-talk-action="next"]',viewer);
+    let page = 1;
+    const url = n => base + '/slide-' + String(n).padStart(2,'0') + '.webp';
+    function show(n) {
+      page = Math.max(1,Math.min(total,n));
+      img.src = url(page);
+      count.textContent = String(page).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+      prev.disabled = page === 1; next.disabled = page === total;
+      if(page < total) { const preload = new Image(); preload.src = url(page+1); }
+    }
+    prev.addEventListener('click',()=>show(page-1));
+    next.addEventListener('click',()=>show(page+1));
+    viewer.addEventListener('keydown',event=>{
+      if(event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault(); show(page+(event.key==='ArrowLeft'?-1:1));
+      }
+    });
+  });
+
   function updateTitle() {
-    const title = state.route === 'things' && !workProject.hidden ? '年会的视觉与物料设计' : titles[state.route];
+    const title = state.route === 'things' && activeWorkDetail ? activeWorkDetail.title : titles[state.route];
     document.title = title ? text(title) + ' · YongChao Space' : 'YongChao Space';
   }
   function updateLanguage() {
@@ -308,8 +340,9 @@
     state.route = route;
     if (route === 'experience') setExperienceChapter(null);
     if (route === 'things') {
-      const showProject = window.location.hash === '#things-annual-meeting';
-      setWorkView(showProject, !showProject && !workProject.hidden);
+      const hash = window.location.hash.slice(1);
+      const detail = Object.hasOwn(workDetails, hash) ? workDetails[hash] : null;
+      setWorkView(detail, !detail && Boolean(activeWorkDetail));
     }
     document.body.dataset.route = route;
     $$('.page').forEach(page => { page.hidden = page.dataset.page !== route; });
@@ -338,7 +371,7 @@
   }
   function readHash(focus = false) {
     const hash = window.location.hash.slice(1);
-    if (hash === 'things-annual-meeting') { renderRoute('things', false); return; }
+    if (Object.hasOwn(workDetails, hash)) { renderRoute('things', false); return; }
     if (hash === 'life') { renderRoute('experience', focus); return; }
     const conference = hash === 'experience-conference';
     if (conference || ['experience-before', 'experience-now', 'experience-next'].includes(hash)) {

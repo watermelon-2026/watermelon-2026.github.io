@@ -1221,3 +1221,20 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   .work-view-body>[data-work-view="prev"]{left:8px}
   .work-view-body>[data-work-view="next"]{right:8px}
 }
+
+/* Neutral accents in the work catalogue and its detail screens. Keep the
+   site brand, original artworks, and the fieldwork data colours intact. */
+#page-things{--signature:#55585d}
+#page-things .work-index-back .site-parent-icon{
+  color:inherit;background:#f3f3f4;border-color:#e1e1e3
+}
+#page-things .work-index-back:is(:hover,:focus-visible){color:#36383d}
+#page-things .work-index-back:is(:hover,:focus-visible) .site-parent-icon{
+  background:#e9e9ec;border-color:#d5d5d9
+}
+#page-things :is(.work-resource-icon,.work-resource-atlas):hover{
+  background:#f1f1f2;color:#36383d
+}
+@media(forced-colors:none){
+  .main-nav a[href="#things"][aria-current="page"]{color:#55585d}
+}

@@ -1070,7 +1070,6 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
   color:var(--ink);line-height:1;padding:0
 }
 #work-project .project-board-controls button:hover{color:var(--signature);border-color:var(--signature)}
-#work-project .project-board-pause{margin-left:5px;font:600 13px/1 var(--sans)}
 @container (max-width:639px){
   #work-project .project-board-grid{grid-template-columns:minmax(0,1fr);gap:28px}
   #work-project .project-board{width:min(100%,420px);justify-self:center}
@@ -1182,8 +1181,8 @@ html:lang(zh) #experience-landing-heading h1{font-family:"LYC Essay Hand SC",var
 #page-things .voyage-map-caption{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;font-weight:600;line-height:1.6;margin:12px 0 8px}
 #page-things .voyage-map-note{font-size:12px;color:var(--secondary);line-height:1.65}
 #page-things .voyage-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:15px;font:600 13px/1.4 var(--sans);color:var(--secondary);font-variant-numeric:tabular-nums}
-#page-things :is(.voyage-controls button,#voyage-map-toggle){width:36px;height:36px;border:0;border-radius:50%;font:600 20px/1 var(--sans);color:#236e83;background:transparent;flex:none}
-#page-things :is(.voyage-controls button,#voyage-map-toggle):hover{background:#e7f3f5}
+#page-things .voyage-controls button{width:36px;height:36px;border:0;border-radius:50%;font:600 20px/1 var(--sans);color:#236e83;background:transparent;flex:none}
+#page-things .voyage-controls button:hover{background:#e7f3f5}
 @container(max-width:900px){#page-things .voyage-layout{grid-template-columns:minmax(0,1fr);gap:36px}#page-things .voyage-list{min-height:0}#page-things .voyage-photos{min-height:0}}
 @container(max-width:450px){#page-things .voyage-list li{grid-template-columns:22px minmax(0,1fr) auto;gap:6px}#page-things .voyage-photos-six{grid-template-columns:repeat(2,minmax(0,1fr))}#page-things .voyage-map-caption{font-size:13px}}
 

@@ -329,9 +329,8 @@
   // project is visible. The slide list and photos are ordinary webpage content.
   const voyageRoot = $('#work-voyages'), voyageCarousel = $('[data-voyage-carousel]',voyageRoot);
   const voyageSlides = $$('.voyage-slide',voyageCarousel), voyagePosition = $('.voyage-position',voyageCarousel);
-  const voyageToggle = $('[data-voyage-action="toggle"]',voyageCarousel);
-  const voyageMap = $('#voyage-map'), voyageMapToggle = $('#voyage-map-toggle');
-  let voyageIndex=0, voyageTimer=0, voyagePaused=motion.matches, voyageMapPaused=motion.matches, voyageHover=false;
+  const voyageMap = $('#voyage-map');
+  let voyageIndex=0, voyageTimer=0, voyageHover=false;
   const voyageVisible=()=>state.route==='things' && activeWorkDetail===workDetails['things-voyages'] && !document.hidden;
   function showVoyage(n) {
     voyageIndex=(n+voyageSlides.length)%voyageSlides.length;
@@ -342,33 +341,24 @@
   }
   function syncVoyage() {
     clearTimeout(voyageTimer);
-    if (voyageVisible() && !voyagePaused && !voyageHover && !voyageCarousel.contains(document.activeElement) && !document.querySelector('dialog[open]')) {
+    if (voyageVisible() && !motion.matches && !voyageHover && !voyageCarousel.contains(document.activeElement) && !document.querySelector('dialog[open]')) {
       voyageTimer=setTimeout(()=>{if(voyageVisible() && !document.querySelector('dialog[open]'))showVoyage(voyageIndex+1);syncVoyage();},6500);
     }
-    if (voyageVisible() && !voyageMapPaused) void voyageMap.play().catch(()=>{});
+    if (voyageVisible() && !motion.matches) void voyageMap.play().catch(()=>{});
     else voyageMap.pause();
-  }
-  function updateVoyageLabels() {
-    const a=text(voyagePaused?'继续轮播':'暂停轮播'),b=text(voyageMapPaused?'播放地图动画':'暂停地图动画');
-    voyageToggle.textContent=voyagePaused?'▶':'Ⅱ';voyageToggle.setAttribute('aria-label',a);voyageToggle.title=a;
-    voyageMapToggle.textContent=voyageMapPaused?'▶':'Ⅱ';voyageMapToggle.setAttribute('aria-label',b);voyageMapToggle.title=b;
   }
   voyageCarousel.addEventListener('click',event=>{
     const a=event.target.closest('[data-voyage-action]')?.dataset.voyageAction;
     if(a==='prev')showVoyage(voyageIndex-1);else if(a==='next')showVoyage(voyageIndex+1);
-    else if(a==='toggle'){voyagePaused=!voyagePaused;updateVoyageLabels();}
     syncVoyage();
   });
   voyageCarousel.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){voyageHover=true;syncVoyage();}});
   voyageCarousel.addEventListener('pointerleave',()=>{voyageHover=false;syncVoyage();});
   voyageCarousel.addEventListener('focusin',syncVoyage);
   voyageCarousel.addEventListener('focusout',()=>setTimeout(syncVoyage,0));
-  voyageMapToggle.addEventListener('click',()=>{voyageMapPaused=!voyageMapPaused;updateVoyageLabels();syncVoyage();});
   document.addEventListener('visibilitychange',syncVoyage);
-  document.addEventListener('site-language-change',updateVoyageLabels);
-  motion.addEventListener?.('change',()=>{voyagePaused=motion.matches;voyageMapPaused=motion.matches;updateVoyageLabels();syncVoyage();});
+  motion.addEventListener?.('change',syncVoyage);
   $('#image-dialog').addEventListener('close',()=>setTimeout(syncVoyage,0));
-  updateVoyageLabels();
 
   function updateTitle() {
     const title = state.route === 'things' && activeWorkDetail ? activeWorkDetail.title : titles[state.route];
@@ -474,18 +464,10 @@
   $$('[data-project-board]').forEach((board, boardIndex) => {
     const slides = $$('.project-board-slides > figure', board);
     const counter = $('.project-board-position', board);
-    const toggle = $('[data-board-action="toggle"]', board);
-    let active = 0, inView = false, paused = motion.matches, hovering = false, timer = 0;
+    let active = 0, inView = false, hovering = false, timer = 0;
     let transitionToken = 0, animations = [], touchStart = null, suppressClickUntil = 0;
     const surface = $('.project-board-slides', board);
     const delay = 5300 + boardIndex * 900;
-    const localize = label => window.siteLanguage?.text(label) || label;
-    function updateToggle() {
-      const label = localize(paused ? '继续轮播' : '暂停轮播');
-      toggle.setAttribute('aria-label', label);
-      toggle.title = label;
-      toggle.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
-    }
     function settleSlide() {
       transitionToken++;
       animations.forEach(animation => animation.cancel());
@@ -517,10 +499,10 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (paused || !inView || hovering || touchStart || document.hidden || workProject.hidden ||
+      if (motion.matches || !inView || hovering || touchStart || document.hidden || workProject.hidden ||
           workViewer.open || board.contains(document.activeElement)) return;
       timer = setTimeout(() => {
-        if (!paused && inView && !hovering && !touchStart && !document.hidden && !workProject.hidden &&
+        if (!motion.matches && inView && !hovering && !touchStart && !document.hidden && !workProject.hidden &&
             !workViewer.open && !board.contains(document.activeElement)) showSlide(active + 1);
         schedule();
       }, delay);
@@ -530,7 +512,6 @@
       if (!action) return;
       if (action === 'prev') showSlide(active - 1);
       else if (action === 'next') showSlide(active + 1);
-      else if (action === 'toggle') { paused = !paused; updateToggle(); }
       schedule();
     });
     // A horizontal finger gesture changes the displayed slide; a tap still
@@ -561,8 +542,7 @@
     board.addEventListener('focusout', () => setTimeout(schedule, 0));
     workViewer.addEventListener('close', () => setTimeout(schedule, 0));
     document.addEventListener('visibilitychange', schedule);
-    document.addEventListener('site-language-change', updateToggle);
-    motion.addEventListener?.('change', () => { paused = motion.matches; settleSlide(); updateToggle(); schedule(); });
+    motion.addEventListener?.('change', () => { settleSlide(); schedule(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
         inView = entries[0].isIntersecting;
@@ -571,7 +551,7 @@
         schedule();
       }, {threshold:0.25}).observe(board);
     } else { inView = true; schedule(); }
-    showSlide(0); updateToggle();
+    showSlide(0);
   });
   const zoomOut = $('[data-work-view="out"]', workViewer);
   const zoomIn = $('[data-work-view="in"]', workViewer);
